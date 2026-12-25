@@ -36,6 +36,22 @@ $$
 
 **Lecture 4, coming soon to YouTube.** Connect a battery to a long cable with nothing at its far end. A tenth of an ampere flows straight away, as if the cable were a 50 ohm resistor. Cut it open and there’s no resistor inside. So where do the 50 ohms come from?
 
+![Lecture 5: A wave that stands still](images/video_05_thumbnail.png)
+
+**Lecture 5, coming soon to YouTube.** Send five volts down a cable with nothing at its far end, and a voltmeter there reads ten. The cable has made an echo. Find out how big it is, then watch the wave and its echo add up to one that stands still.
+
+![Lecture 6: A short that looks open](images/video_06_thumbnail.png)
+
+**Lecture 6, coming soon to YouTube.** Join the two conductors at the end of a cable with a metal bar, and that end is a short circuit. But half a metre away, at 100 MHz, the source sees no connection at all. Find out why a load looks different through a cable, then follow the power.
+
+![Lecture 9: Transient to steady state](images/video_09_thumbnail.png)
+
+**Lecture 9, coming soon to YouTube.** Switch a battery onto a cable, and for a while the voltages make no sense: the load can even sit above the battery. That is the transient. Follow the echoes one by one, add them all up, and watch the steady state come out.
+
+![Lecture 10: Which way is uphill?](images/video_10_thumbnail.png)
+
+**Lecture 10, coming soon to YouTube.** You stand on a hillside in thick fog. One metre east takes you up 3 cm, one metre north takes you up 4 cm. Those two steps fix the climb in every direction. The reason is one arrow, the gradient.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -64,6 +80,42 @@ The key equations from a video on one page, with their units, the main takeaways
 
 **[Open the Video 4 cheat sheet (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_cheat_sheet.pdf)**
 
+### Video 5. Echoes: reflection and standing waves
+
+[![Cheat sheet for Video 5, Echoes: reflection and standing waves](images/video_05_cheat_sheet.png)](Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf)
+
+**[Open the Video 5 cheat sheet (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf)**
+
+### Video 6. A cable that changes what you see
+
+[![Cheat sheet for Video 6, A cable that changes what you see](images/video_06_cheat_sheet.png)](Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf)
+
+**[Open the Video 6 cheat sheet (PDF)](Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf)**
+
+### Video 7. The Smith chart is a map
+
+[![Cheat sheet for Video 7, The Smith chart is a map](images/video_07_cheat_sheet.png)](Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf)
+
+**[Open the Video 7 cheat sheet (PDF)](Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf)**
+
+### Video 8. Matching: making the echo vanish
+
+[![Cheat sheet for Video 8, Matching: making the echo vanish](images/video_08_cheat_sheet.png)](Video_08_Matching_Making_the_Echo_Vanish_cheat_sheet.pdf)
+
+**[Open the Video 8 cheat sheet (PDF)](Video_08_Matching_Making_the_Echo_Vanish_cheat_sheet.pdf)**
+
+### Video 9. Bouncing pulses
+
+[![Cheat sheet for Video 9, Bouncing pulses](images/video_09_cheat_sheet.png)](Video_09_Bouncing_Pulses_cheat_sheet.pdf)
+
+**[Open the Video 9 cheat sheet (PDF)](Video_09_Bouncing_Pulses_cheat_sheet.pdf)**
+
+### Video 10. Vectors, coordinates and the gradient
+
+[![Cheat sheet for Video 10, Vectors, coordinates and the gradient](images/video_10_cheat_sheet.png)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)
+
+**[Open the Video 10 cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)**
+
 ## All 30 lectures
 
 | Part | Videos | The question it answers |
@@ -91,17 +143,17 @@ The key equations from a video on one page, with their units, the main takeaways
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
 | 4 | **When a wire stops being a wire** <br> [Cheat sheet (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_cheat_sheet.pdf) | A cable is a long chain of tiny inductors and capacitors, so voltage takes time to arrive. | Characteristic impedance |
-| 5 | **Echoes: reflection and standing waves** | When the load and the line disagree, a reflected wave is the only way to satisfy both. | Reflection coefficient |
-| 6 | **A cable that changes what you see** | Look at a load through a length of cable and you see a different load. | Input impedance of a lossless line |
-| 7 | **The Smith chart is a map** | Every passive impedance fits inside one disk, and moving along a lossless cable is turning around its centre. | The map between impedance and reflection |
-| 8 | **Matching: making the echo vanish** | You cannot change the load, but you can add a second echo that cancels the first. | Quarter-wave transformer |
-| 9 | **Bouncing pulses** | A circuit reaches its final voltage by trading echoes. | The sum of the echoes |
+| 5 | **Echoes: reflection and standing waves** <br> [Cheat sheet (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf) | When the load and the line disagree, a reflected wave is the only way to satisfy both. | Reflection coefficient |
+| 6 | **A cable that changes what you see** <br> [Cheat sheet (PDF)](Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf) | Look at a load through a length of cable and you see a different load. | Input impedance of a lossless line |
+| 7 | **The Smith chart is a map** <br> [Cheat sheet (PDF)](Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf) | Every passive impedance fits inside one disk, and moving along a lossless cable is turning around its centre. | The map between impedance and reflection |
+| 8 | **Matching: making the echo vanish** <br> [Cheat sheet (PDF)](Video_08_Matching_Making_the_Echo_Vanish_cheat_sheet.pdf) | You cannot change the load, but you can add a second echo that cancels the first. | Quarter-wave transformer |
+| 9 | **Bouncing pulses** <br> [Cheat sheet (PDF)](Video_09_Bouncing_Pulses_cheat_sheet.pdf) | A circuit reaches its final voltage by trading echoes. | The sum of the echoes |
 
 ### C. Vector calculus
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 10 | **Vectors, coordinates and the gradient** | The gradient is the arrow that points straight uphill. | Gradient |
+| 10 | **Vectors, coordinates and the gradient** <br> [Cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf) | The gradient is the arrow that points straight uphill. | Gradient |
 | 11 | **Divergence: is there a source here?** | Put a tiny box in a flow. If more leaves than enters, there is a source inside. | Divergence as a measurement |
 | 12 | **Curl: does the field push you around a loop?** | Put a tiny paddle wheel in a flow. If it spins, there is curl. | Curl as a measurement |
 
@@ -153,7 +205,7 @@ The key equations from a video on one page, with their units, the main takeaways
 | 29 | **Reading an antenna: pattern, gain and link** | An antenna does not create power. It takes it from some directions and gives it to others. | Friis transmission formula |
 | 30 | **Steering a beam: apertures and arrays** | Many small sources agree in one direction and cancel in the others. | Array factor |
 
-The videos are being made in this order. Titles may change slightly as each one is finished.
+New videos are added as they are finished. Titles may change slightly as each one is finished.
 
 ## Textbook
 

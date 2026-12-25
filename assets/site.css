@@ -41,8 +41,12 @@ nav span a{margin-left:clamp(14px,2.4vw,30px)}
 .first{background:#23252a}
 .first img{border-radius:12px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,2.6vw,36px);margin-top:32px}
-/* Four cards sit two by two. */
-@media(min-width:821px){.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Three cards to a row. When the last row would have a gap, the first cards sit two to a row instead. */
+@media(min-width:1001px){
+  .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cards>*{grid-column:span 2}
+  .cards:has(>:nth-child(3n+2):last-child)>:nth-child(-n+2),.cards:has(>:nth-child(3n+1):last-child)>:nth-child(-n+4){grid-column:span 3}
+}
 .cards h3{margin-top:20px;font-size:23px}
 .cards .btn{margin-top:14px}
 .soon{color:var(--amber);font-weight:750}
