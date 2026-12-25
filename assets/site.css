@@ -49,6 +49,11 @@ nav span a{margin-left:clamp(14px,2.4vw,30px)}
 .sheets :focus-visible,.maxwell :focus-visible{outline-color:#1558b8}
 .paper{display:block;background:#fff;border:1px solid #d5d7dc}
 
+.homework{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,72px)}
+.homework ol{list-style:none;margin:0;padding:0}
+.homework li{border-top:3px solid var(--amber);padding:20px 0 28px}
+.files{display:flex;flex-wrap:wrap;gap:2px 18px}
+
 .maxwell{background:var(--amber);color:var(--dark)}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
 .four .tex{font-size:clamp(20px,1.75vw,25px);min-height:3.2em;display:flex;align-items:center}
@@ -72,6 +77,7 @@ footer p:last-child{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:end
 
 @media(max-width:1000px){.cards h3{font-size:20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.part{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){
+  .homework{grid-template-columns:minmax(0,1fr)}
   .part .tex{font-size:14px}
   .cards,footer{grid-template-columns:minmax(0,1fr)}
   footer p:last-child{justify-content:start}
