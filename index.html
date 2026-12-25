@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Applied Electromagnetics</title>
+<meta name="claude:search" content="Public home page of Applied Electromagnetics, a lecture course of 30 videos on fields, waves, Maxwell's equations and antennas. Visitors move a charge and watch the kink in its field travel out, open cheat sheets, and browse all lectures. Dark page with amber field lines.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free lecture course in 30 videos: Maxwell's four equations as pictures, then used to explain a cable, a fibre and an antenna. With one-page cheat sheets.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Applied Electromagnetics">
+<meta property="og:description" content="Maxwell's four equations as pictures. A lecture course in 30 videos, with one-page cheat sheets.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/video_01_thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="band">
+  <a class="brand" href="#top">Applied Electromagnetics</a>
+  <span><a href="#cheat-sheets">Cheat sheets</a><a href="#lectures">Lectures</a><a class="wide" href="https://github.com/tonylowgroup/Applied-Electromagnetics">GitHub</a></span>
+</nav>
+
+<main id="top">
+  <section class="hero band">
+    <canvas id="field" role="img" aria-label="Field lines of a positive charge. When the charge moves, a kink runs outward along the lines at the speed of light."></canvas>
+    <div class="intro">
+      <h1>Applied Electromagnetics</h1>
+      <p class="lead">See Maxwell’s four equations as pictures. Then use them to explain a cable, a fibre and an antenna.</p>
+      <p>A lecture course in 30 videos by Professor Nano, for undergraduates in electrical engineering and applied physics. You need some calculus and the idea of a vector.</p>
+      <p class="go"><a class="btn" href="#lectures">See all 30 lectures</a><a class="btn line" href="#cheat-sheets">Get the cheat sheets</a></p>
+    </div>
+    <div class="try">
+      <div><button id="move" type="button">Move the charge</button><button id="shake" type="button" aria-pressed="false">Shake it</button></div>
+      <p>Or drag it up and down. The field far away finds out later: the kink travels at the speed of light, slowed here a billion times. The charge’s own speed is exaggerated.</p>
+    </div>
+  </section>
+
+  <section class="first band">
+    <img src="images/video_01_thumbnail.png" width="1280" height="720" alt="Lecture 1: What is a field?">
+    <div>
+      <h2>Start with lecture 1</h2>
+      <p class="lead">Move one charge by twenty centimetres. Does a second charge, three metres away, feel it at the same instant, or later?</p>
+      <p>The answer shows what a field really is. By the end, the speed of light turns up in two numbers measured without any light.</p>
+      <p class="soon">Coming soon to YouTube</p>
+    </div>
+  </section>
+
+  <section class="sheets band" id="cheat-sheets">
+    <div class="head">
+      <div><h2>One page per lecture</h2>
+      <p>Each cheat sheet holds the key equations with their units, the main takeaways and numbers worth remembering. A new one is added here with each video.</p></div>
+      <a class="btn dark" href="Video_01_What_Is_a_Field_cheat_sheet.pdf">Lecture 1 cheat sheet (PDF)</a>
+    </div>
+    <a class="paper" href="Video_01_What_Is_a_Field_cheat_sheet.pdf"><img src="images/video_01_cheat_sheet.png" width="1637" height="1158" loading="lazy" alt="Cheat sheet for lecture 1, What is a field? Six equations with small pictures, takeaways, symbols and units."></a>
+  </section>
+
+  <section class="maxwell band">
+    <div><h2>Four equations, no longer just symbols</h2>
+    <p>Everything up to lecture 21 builds these, one picture at a time. Everything after it puts them to work.</p></div>
+    <div class="four">
+      <figure><div class="tex" data-tex="\nabla\cdot\mathbf{D}=\rho_v"></div><figcaption>Charge is where field lines begin and end</figcaption></figure>
+      <figure><div class="tex" data-tex="\nabla\cdot\mathbf{B}=0"></div><figcaption>Magnetic field lines never begin or end</figcaption></figure>
+      <figure><div class="tex" data-tex="\nabla\times\mathbf{E}=-\frac{\partial\mathbf{B}}{\partial t}"></div><figcaption>A changing magnetic field makes E swirl</figcaption></figure>
+      <figure><div class="tex" data-tex="\nabla\times\mathbf{H}=\mathbf{J}+\frac{\partial\mathbf{D}}{\partial t}"></div><figcaption>Current, or a changing D, makes H swirl</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="lectures band" id="lectures">
+    <h2>All 30 lectures</h2>
+    <p>Each one starts with something to watch and a prediction to make. The equation comes afterwards, as a summary of what you saw. The videos are being made in this order.</p>
+    <div class="jump"><a href="#part-a">Waves</a><a href="#part-b">Transmission lines</a><a href="#part-c">Vector calculus</a><a href="#part-d">Electrostatics</a><a href="#part-e">Magnetostatics</a><a href="#part-f">Maxwell’s equations</a><a href="#part-g">Plane waves</a><a href="#part-h">Boundaries and guides</a><a href="#part-i">Antennas</a></div>
+    <section class="part" id="part-a">
+      <header><h3>A. Waves</h3><p>What is a field, and how does a pattern travel?</p></header>
+      <ol start="1">
+        <li id="lecture-1">
+          <b class="num">1</b>
+          <div><h4>What is a field?</h4>
+            <p>A charge changes the space around it, and news of any change travels at a finite speed.</p>
+            <p><a href="Video_01_What_Is_a_Field_cheat_sheet.pdf">Cheat sheet (PDF)</a></p></div>
+          <figure><div class="tex" data-tex="\mathbf{E}=\hat{\mathbf{R}}\,\frac{q}{4\pi\varepsilon_0R^2}"></div><figcaption>Field of a point charge</figcaption></figure>
+        </li>
+        <li id="lecture-2">
+          <b class="num">2</b>
+          <div><h4>How a pattern travels</h4>
+            <p>In a wave the pattern moves, not the material.</p></div>
+          <figure><div class="tex" data-tex="y(x,t)=A\cos(\omega t-\beta x+\phi_0)"></div><figcaption>Travelling wave</figcaption></figure>
+        </li>
+        <li id="lecture-3">
+          <b class="num">3</b>
+          <div><h4>Phasors: freeze the spin</h4>
+            <p>Every sinusoid is the shadow of a rotating arrow.</p></div>
+          <figure><div class="tex" data-tex="v(t)=\mathrm{Re}\!\left[\tilde V e^{j\omega t}\right]"></div><figcaption>Phasor definition</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-b">
+      <header><h3>B. Transmission lines</h3><p>When does a wire stop being just a wire?</p></header>
+      <ol start="4">
+        <li id="lecture-4">
+          <b class="num">4</b>
+          <div><h4>When a wire stops being a wire</h4>
+            <p>A cable is a long chain of tiny inductors and capacitors, so voltage takes time to arrive.</p></div>
+          <figure><div class="tex" data-tex="Z_0=\sqrt{\frac{L&#x27;}{C&#x27;}}"></div><figcaption>Characteristic impedance, lossless line</figcaption></figure>
+        </li>
+        <li id="lecture-5">
+          <b class="num">5</b>
+          <div><h4>Echoes: reflection and standing waves</h4>
+            <p>When the load and the line disagree, a reflected wave is the only way to satisfy both.</p></div>
+          <figure><div class="tex" data-tex="\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}"></div><figcaption>Reflection coefficient</figcaption></figure>
+        </li>
+        <li id="lecture-6">
+          <b class="num">6</b>
+          <div><h4>A cable that changes what you see</h4>
+            <p>Look at a load through a length of cable and you see a different load.</p></div>
+          <figure><div class="tex" data-tex="Z_{\rm in}=Z_0\,\frac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}"></div><figcaption>Input impedance of a lossless line</figcaption></figure>
+        </li>
+        <li id="lecture-7">
+          <b class="num">7</b>
+          <div><h4>The Smith chart is a map</h4>
+            <p>Every passive impedance fits inside one disk, and moving along a lossless cable is turning around its centre.</p></div>
+          <figure><div class="tex" data-tex="\Gamma=\frac{z_L-1}{z_L+1}"></div><figcaption>The map</figcaption></figure>
+        </li>
+        <li id="lecture-8">
+          <b class="num">8</b>
+          <div><h4>Matching: making the echo vanish</h4>
+            <p>You cannot change the load, but you can add a second echo that cancels the first.</p></div>
+          <figure><div class="tex" data-tex="Z_{02}=\sqrt{Z_{01}Z_L}\,,\quad l=\lambda/4"></div><figcaption>Quarter-wave transformer</figcaption></figure>
+        </li>
+        <li id="lecture-9">
+          <b class="num">9</b>
+          <div><h4>Bouncing pulses</h4>
+            <p>A circuit reaches its final voltage by trading echoes.</p></div>
+          <figure><div class="tex" data-tex="V_\infty=V_1^+\frac{1+\Gamma_L}{1-\Gamma_L\Gamma_g}"></div><figcaption>The sum of the echoes</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-c">
+      <header><h3>C. Vector calculus</h3><p>How do we measure spreading and swirling?</p></header>
+      <ol start="10">
+        <li id="lecture-10">
+          <b class="num">10</b>
+          <div><h4>Vectors, coordinates and the gradient</h4>
+            <p>The gradient is the arrow that points straight uphill.</p></div>
+          <figure><div class="tex" data-tex="dT=\nabla T\cdot d\mathbf{l}"></div><figcaption>Gradient</figcaption></figure>
+        </li>
+        <li id="lecture-11">
+          <b class="num">11</b>
+          <div><h4>Divergence: is there a source here?</h4>
+            <p>Put a tiny box in a flow. If more leaves than enters, there is a source inside.</p></div>
+          <figure><div class="tex" data-tex="\nabla\cdot\mathbf{E}=\lim_{\Delta\mathcal{V}\to0}\frac{1}{\Delta\mathcal{V}}\oint_S\mathbf{E}\cdot d\mathbf{s}"></div><figcaption>Divergence as a measurement</figcaption></figure>
+        </li>
+        <li id="lecture-12">
+          <b class="num">12</b>
+          <div><h4>Curl: does the field push you around a loop?</h4>
+            <p>Put a tiny paddle wheel in a flow. If it spins, there is curl.</p></div>
+          <figure><div class="tex" data-tex="\nabla\times\mathbf{B}=\lim_{\Delta s\to0}\frac{1}{\Delta s}\left[\hat{\mathbf{n}}\oint_C\mathbf{B}\cdot d\mathbf{l}\right]_{\max}"></div><figcaption>Curl as a measurement</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-d">
+      <header><h3>D. Electrostatics</h3><p>What do charges at rest do to the space around them?</p></header>
+      <ol start="13">
+        <li id="lecture-13">
+          <b class="num">13</b>
+          <div><h4>Coulomb and Gauss: two views of one law</h4>
+            <p>Charge is where field lines begin and end.</p></div>
+          <figure><div class="tex" data-tex="\oint_S\mathbf{D}\cdot d\mathbf{s}=Q"></div><figcaption>Gauss’s law</figcaption></figure>
+        </li>
+        <li id="lecture-14">
+          <b class="num">14</b>
+          <div><h4>Potential: the landscape behind the field</h4>
+            <p>A static electric field is the slope of a landscape.</p></div>
+          <figure><div class="tex" data-tex="\mathbf{E}=-\nabla V"></div><figcaption>Field from potential</figcaption></figure>
+        </li>
+        <li id="lecture-15">
+          <b class="num">15</b>
+          <div><h4>Fields inside matter</h4>
+            <p>A conductor removes the field inside it. A dielectric only weakens it.</p></div>
+          <figure><div class="tex" data-tex="E_{1t}=E_{2t},\quad D_{1n}-D_{2n}=\rho_s"></div><figcaption>Boundary conditions</figcaption></figure>
+        </li>
+        <li id="lecture-16">
+          <b class="num">16</b>
+          <div><h4>Capacitance, energy and the mirror trick</h4>
+            <p>Capacitance depends only on geometry and material, and the energy sits in the field.</p></div>
+          <figure><div class="tex" data-tex="C=\frac{Q}{V}"></div><figcaption>Capacitance</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-e">
+      <header><h3>E. Magnetostatics</h3><p>What do steady currents do?</p></header>
+      <ol start="17">
+        <li id="lecture-17">
+          <b class="num">17</b>
+          <div><h4>The force that only turns</h4>
+            <p>A magnetic field never speeds a charge up. It pushes sideways.</p></div>
+          <figure><div class="tex" data-tex="\mathbf{F}=q\left(\mathbf{E}+\mathbf{u}\times\mathbf{B}\right)"></div><figcaption>Lorentz force</figcaption></figure>
+        </li>
+        <li id="lecture-18">
+          <b class="num">18</b>
+          <div><h4>Currents make swirls: Biot–Savart and Ampère</h4>
+            <p>Magnetic field lines never start or end. They loop around current.</p></div>
+          <figure><div class="tex" data-tex="\oint_C\mathbf{H}\cdot d\mathbf{l}=I"></div><figcaption>Ampère’s law for steady currents</figcaption></figure>
+        </li>
+        <li id="lecture-19">
+          <b class="num">19</b>
+          <div><h4>Magnetic matter, inductance and energy</h4>
+            <p>Inductance measures how much flux a current links, and that flux is stored energy.</p></div>
+          <figure><div class="tex" data-tex="L=\frac{\Lambda}{I}=\frac{N\Phi}{I}"></div><figcaption>Inductance</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-f">
+      <header><h3>F. Maxwell’s equations</h3><p>What happens when fields change?</p></header>
+      <ol start="20">
+        <li id="lecture-20">
+          <b class="num">20</b>
+          <div><h4>Faraday: a changing magnetic field drives current</h4>
+            <p>What matters is the change of flux through the loop, not the flux itself.</p></div>
+          <figure><div class="tex" data-tex="V_{\rm emf}=-N\frac{d\Phi}{dt}"></div><figcaption>Faraday’s law</figcaption></figure>
+        </li>
+        <li id="lecture-21">
+          <b class="num">21</b>
+          <div><h4>The missing term, and Maxwell’s four equations</h4>
+            <p>A changing E makes H, so fields can sustain each other with no charge nearby.</p></div>
+          <figure><div class="tex" data-tex="\nabla\times\mathbf{H}=\mathbf{J}+\frac{\partial\mathbf{D}}{\partial t}"></div><figcaption>The missing term, in Ampère’s law</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-g">
+      <header><h3>G. Plane waves</h3><p>What is light, and how does matter slow it and absorb it?</p></header>
+      <ol start="22">
+        <li id="lecture-22">
+          <b class="num">22</b>
+          <div><h4>Light falls out of the equations</h4>
+            <p>Remove all charge and current, and Maxwell’s equations still have a solution that moves.</p></div>
+          <figure><div class="tex" data-tex="\begin{aligned}\mathbf{E}&amp;=\hat{\mathbf{x}}\,E_0\cos(\omega t-kz)\\ \mathbf{H}&amp;=\hat{\mathbf{y}}\,\tfrac{E_0}{\eta}\cos(\omega t-kz)\end{aligned}"></div><figcaption>Uniform plane wave</figcaption></figure>
+        </li>
+        <li id="lecture-23">
+          <b class="num">23</b>
+          <div><h4>Polarization: the shape the arrow draws</h4>
+            <p>As a wave goes by, the tip of E draws a line, a circle or an ellipse.</p></div>
+          <figure><div class="tex" data-tex="a_x=a_y,\quad \delta=\pm\tfrac{\pi}{2}"></div><figcaption>Circular polarization</figcaption></figure>
+        </li>
+        <li id="lecture-24">
+          <b class="num">24</b>
+          <div><h4>Waves that fade: loss and skin depth</h4>
+            <p>Whether a material counts as a conductor depends on the frequency.</p></div>
+          <figure><div class="tex" data-tex="\delta_s\simeq\frac{1}{\sqrt{\pi f\mu\sigma}}"></div><figcaption>Skin depth of a good conductor</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-h">
+      <header><h3>H. Boundaries and guides</h3><p>What happens when a wave meets a wall?</p></header>
+      <ol start="25">
+        <li id="lecture-25">
+          <b class="num">25</b>
+          <div><h4>Light meets glass head-on</h4>
+            <p>This is the cable from lecture 5 again, with new names.</p></div>
+          <figure><div class="tex" data-tex="\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}"></div><figcaption>Reflection coefficient</figcaption></figure>
+        </li>
+        <li id="lecture-26">
+          <b class="num">26</b>
+          <div><h4>Light at an angle: Snell, Brewster and fibres</h4>
+            <p>Wave crests on both sides must line up along the surface.</p></div>
+          <figure><div class="tex" data-tex="n_1\sin\theta_i=n_2\sin\theta_t"></div><figcaption>Snell’s law</figcaption></figure>
+        </li>
+        <li id="lecture-27">
+          <b class="num">27</b>
+          <div><h4>Waves in a box: guides and cavities</h4>
+            <p>A guided wave is a plane wave bouncing between walls, and only certain angles fit.</p></div>
+          <figure><div class="tex" data-tex="f_{mn}=\frac{u_{p0}}{2}\sqrt{\left(\frac{m}{a}\right)^2+\left(\frac{n}{b}\right)^2}"></div><figcaption>Cutoff frequency</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+    <section class="part" id="part-i">
+      <header><h3>I. Antennas</h3><p>How do we launch a wave and aim it?</p></header>
+      <ol start="28">
+        <li id="lecture-28">
+          <b class="num">28</b>
+          <div><h4>How a wire lets go of a wave</h4>
+            <p>Only accelerating charge radiates.</p></div>
+          <figure><div class="tex" data-tex="\tilde E_\theta=\frac{jI_0lk\eta_0}{4\pi}\,\frac{e^{-jkR}}{R}\sin\theta"></div><figcaption>Far field of a Hertzian dipole</figcaption></figure>
+        </li>
+        <li id="lecture-29">
+          <b class="num">29</b>
+          <div><h4>Reading an antenna: pattern, gain and link</h4>
+            <p>An antenna does not create power. It takes it from some directions and gives it to others.</p></div>
+          <figure><div class="tex" data-tex="\frac{P_{\rm rec}}{P_t}=G_tG_r\left(\frac{\lambda}{4\pi R}\right)^2"></div><figcaption>Friis transmission formula</figcaption></figure>
+        </li>
+        <li id="lecture-30">
+          <b class="num">30</b>
+          <div><h4>Steering a beam: apertures and arrays</h4>
+            <p>Many small sources agree in one direction and cancel in the others.</p></div>
+          <figure><div class="tex" data-tex="F_a(\gamma)=\frac{\sin^2(N\gamma/2)}{\sin^2(\gamma/2)}"></div><figcaption>Array factor</figcaption></figure>
+        </li>
+      </ol>
+    </section>
+  </section>
+</main>
+
+<footer class="band">
+  <p>The course follows the order of chapters 1 to 9 of F. T. Ulaby and U. Ravaioli, <cite>Fundamentals of Applied Electromagnetics</cite>. The explanations and animations are the course’s own. SI units throughout.</p>
+  <p><a href="https://professornano.me">professornano.me</a><a href="https://github.com/tonylowgroup/Applied-Electromagnetics">Course files on GitHub</a></p>
+</footer>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

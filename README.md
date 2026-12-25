@@ -16,7 +16,7 @@ $$
 - **What you see:** field animations calculated from the equations, in SI units throughout.
 - **What you take away:** a one-page cheat sheet for each video, free to download here.
 
-[Cheat sheets](#cheat-sheets) · [All 30 lectures](#all-30-lectures) · [Textbook](#textbook) · [professornano.me](https://professornano.me)
+**[Course website](https://tonylowgroup.github.io/Applied-Electromagnetics/)** · [Cheat sheets](#cheat-sheets) · [All 30 lectures](#all-30-lectures) · [Textbook](#textbook) · [professornano.me](https://professornano.me)
 
 ## Start here
 
