@@ -32,6 +32,10 @@ $$
 
 **Lecture 3, coming soon to YouTube.** A circuit has 3 volts across its resistor and 4 volts across its capacitor, yet the source supplies only 5. Nothing is missing. Turn each voltage into a spinning arrow, stop the spin, and the answer becomes a triangle.
 
+![Lecture 4: Where are the 50 ohms?](images/video_04_thumbnail.png)
+
+**Lecture 4, coming soon to YouTube.** Connect a battery to a long cable with nothing at its far end. A tenth of an ampere flows straight away, as if the cable were a 50 ohm resistor. Cut it open and there’s no resistor inside. So where do the 50 ohms come from?
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -53,6 +57,12 @@ The key equations from a video on one page, with their units, the main takeaways
 [![Cheat sheet for Video 3, Phasors: freeze the spin](images/video_03_cheat_sheet.png)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf)
 
 **[Open the Video 3 cheat sheet (PDF)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf)**
+
+### Video 4. When a wire stops being a wire
+
+[![Cheat sheet for Video 4, When a wire stops being a wire](images/video_04_cheat_sheet.png)](Video_04_When_a_Wire_Stops_Being_a_Wire_cheat_sheet.pdf)
+
+**[Open the Video 4 cheat sheet (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_cheat_sheet.pdf)**
 
 ## All 30 lectures
 
@@ -80,7 +90,7 @@ The key equations from a video on one page, with their units, the main takeaways
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 4 | **When a wire stops being a wire** | A cable is a long chain of tiny inductors and capacitors, so voltage takes time to arrive. | Characteristic impedance |
+| 4 | **When a wire stops being a wire** <br> [Cheat sheet (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_cheat_sheet.pdf) | A cable is a long chain of tiny inductors and capacitors, so voltage takes time to arrive. | Characteristic impedance |
 | 5 | **Echoes: reflection and standing waves** | When the load and the line disagree, a reflected wave is the only way to satisfy both. | Reflection coefficient |
 | 6 | **A cable that changes what you see** | Look at a load through a length of cable and you see a different load. | Input impedance of a lossless line |
 | 7 | **The Smith chart is a map** | Every passive impedance fits inside one disk, and moving along a lossless cable is turning around its centre. | The map between impedance and reflection |
