@@ -48,6 +48,10 @@ $$
 
 **Lecture 9, coming soon to YouTube.** Switch a battery onto a cable, and for a while the voltages make no sense: the load can even sit above the battery. That is the transient. Follow the echoes one by one, add them all up, and watch the steady state come out.
 
+![Lecture 10: Which way is uphill?](images/video_10_thumbnail.png)
+
+**Lecture 10, coming soon to YouTube.** You stand on a hillside in thick fog. One metre east takes you up 3 cm, one metre north takes you up 4 cm. Those two steps fix the climb in every direction. The reason is one arrow, the gradient.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -94,6 +98,12 @@ The key equations from a video on one page, with their units, the main takeaways
 
 **[Open the Video 9 cheat sheet (PDF)](Video_09_Bouncing_Pulses_cheat_sheet.pdf)**
 
+### Video 10. Vectors, coordinates and the gradient
+
+[![Cheat sheet for Video 10, Vectors, coordinates and the gradient](images/video_10_cheat_sheet.png)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)
+
+**[Open the Video 10 cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)**
+
 ## All 30 lectures
 
 | Part | Videos | The question it answers |
@@ -131,7 +141,7 @@ The key equations from a video on one page, with their units, the main takeaways
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 10 | **Vectors, coordinates and the gradient** | The gradient is the arrow that points straight uphill. | Gradient |
+| 10 | **Vectors, coordinates and the gradient** <br> [Cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf) | The gradient is the arrow that points straight uphill. | Gradient |
 | 11 | **Divergence: is there a source here?** | Put a tiny box in a flow. If more leaves than enters, there is a source inside. | Divergence as a measurement |
 | 12 | **Curl: does the field push you around a loop?** | Put a tiny paddle wheel in a flow. If it spins, there is curl. | Curl as a measurement |
 
