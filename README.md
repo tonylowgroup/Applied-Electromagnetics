@@ -44,6 +44,14 @@ $$
 
 **Lecture 6, coming soon to YouTube.** Join the two conductors at the end of a cable with a metal bar, and that end is a short circuit. But half a metre away, at 100 MHz, the source sees no connection at all. Find out why a load looks different through a cable, then follow the power.
 
+![Lecture 7: Read it like a map](images/video_07_thumbnail.png)
+
+**Lecture 7, coming soon to YouTube.** The Smith chart looks complicated, but it's a map: every load you can build sits somewhere on it, and walking along a cable just turns a dot about the centre. Build it from one equation, then read it without a calculator.
+
+![Lecture 8: Make the echo vanish](images/video_08_thumbnail.png)
+
+**Lecture 8, coming soon to YouTube.** A 150 ohm load on a 50 ohm cable sends a quarter of the power back. Add a second echo that cancels the first, and the load gets everything. See it done in two ways: with a quarter wavelength of a different cable, and with a stub.
+
 ![Lecture 9: Transient to steady state](images/video_09_thumbnail.png)
 
 **Lecture 9, coming soon to YouTube.** Switch a battery onto a cable, and for a while the voltages make no sense: the load can even sit above the battery. That is the transient. Follow the echoes one by one, add them all up, and watch the steady state come out.
