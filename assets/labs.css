@@ -27,22 +27,24 @@ nav.wide{padding-inline:max(2.6vw,18px,calc((100vw - 1440px)/2))}
 .switch label:last-of-type span{border-radius:0 10px 10px 0}
 .switch input:checked+span{background:var(--amber);border-color:var(--amber);color:var(--dark)}
 .switch input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px clamp(16px,2vw,30px)}
-.knobs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 8px}
+.knobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px clamp(14px,1.6vw,26px)}
+.knobs>div{display:grid;gap:4px}
 .knobs label{font-size:15px;line-height:1.25;color:var(--soft)}
-.knobs label .tex{display:block;font-size:20px;color:var(--ink);line-height:1.2}
-.val{display:flex;align-items:center;gap:6px;color:var(--soft)}
+.val{display:flex;align-items:center;gap:7px;color:var(--soft)}
+.val .tex{flex:none;padding:0;font-size:19px;line-height:1.2;color:var(--ink)}
 .val em{font-style:normal}
-.val input{width:4.2em;height:44px;padding:4px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:750 17px/1 "Nunito Sans","Avenir Next",Avenir,system-ui,sans-serif;text-align:right}
+.val input{flex:1;width:4.2em;height:44px;padding:4px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:750 17px/1 "Nunito Sans","Avenir Next",Avenir,system-ui,sans-serif;text-align:right}
 .val input:hover,.val input:focus{border-color:var(--ink)}
-.knobs input[type=range]{grid-column:1/-1}
+.knobs input:disabled{opacity:.4;cursor:default}
+#load-is{margin:-6px 0 0;max-width:none;line-height:1.4}
+#load-is b{color:var(--ink)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--amber) var(--at,50%),#50535b var(--at,50%))}
-input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--amber) var(--at,50%),#50535b var(--at,50%))}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#50535b var(--from,0%),var(--amber) var(--from,0%) var(--at,50%),#50535b var(--at,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#50535b var(--from,0%),var(--amber) var(--from,0%) var(--at,50%),#50535b var(--at,50%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--ink);border:0}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0}
-.quick{display:flex;flex-wrap:wrap;gap:8px}
-.quick button{min-height:38px;padding:5px 11px;font-size:14.5px;font-weight:650;border-width:1.5px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{min-height:38px;padding:5px 9px;font-size:14.5px;font-weight:650;border-width:1.5px}
 .tries button{min-height:42px;padding:6px 16px}
 
 button:disabled{opacity:.45;cursor:default}
@@ -100,7 +102,7 @@ select{height:44px;padding:4px 8px;border:2px solid var(--line);border-radius:8p
 .ln .res{grid-area:1/2}.ln .chip{grid-area:1/3}
 .ln .how{grid-area:2/1/3/4;font-size:14px;line-height:1.3;color:#4a4e57;text-align:right}
 .ln.wide .tex{grid-column:1/-1}
-.ln.wide .res{grid-area:2/2}.ln.wide .chip{grid-area:2/3}.ln.wide .how{grid-area:2/1;text-align:left;align-self:center}
+.ln.wide .res{grid-area:2/2}.ln.wide .chip{grid-area:2/3}.ln.wide .how{grid-area:3/1/4/4}
 .res,.chip{text-align:right;font-weight:850;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip{display:flex;align-items:center;justify-content:end;gap:6px;min-width:104px;padding:3px 7px 3px 10px;border-radius:7px;background:var(--dark);color:#fff}
 .chip::after{content:"";flex:none;width:18px;height:18px;background:var(--orange);clip-path:circle(4px)}
@@ -155,8 +157,8 @@ details p{margin-top:.3em}
 }
 @media(max-width:680px){
   .knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
-  .knobs>div{grid-template-columns:minmax(0,1fr)}
-  .val input{width:100%;flex:1}
+  .knobs .long{grid-column:1/-1}
+  .val input{width:100%}
   #cable{height:300px}
   #bounce{height:330px}
   .probe span{display:none}
