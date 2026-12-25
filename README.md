@@ -16,7 +16,7 @@ $$
 - **What you see:** field animations calculated from the equations, in SI units throughout.
 - **What you take away:** a one-page cheat sheet for each video, free to download here.
 
-**[Course website](https://tonylowgroup.github.io/Applied-Electromagnetics/)** · [Cheat sheets](#cheat-sheets) · [Homework](#homework) · [All 30 lectures](#all-30-lectures) · [Textbook](#textbook) · [professornano.me](https://professornano.me)
+**[Course website](https://tonylowgroup.github.io/Applied-Electromagnetics/)** · [Cheat sheets](#cheat-sheets) · [Labs](#labs) · [Homework](#homework) · [All 30 lectures](#all-30-lectures) · [Textbook](#textbook) · [professornano.me](https://professornano.me)
 
 ## Start here
 
@@ -129,6 +129,14 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 [![Cheat sheet for Video 10, Vectors, coordinates and the gradient](images/video_10_cheat_sheet.png)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)
 
 **[Open the Video 10 cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)**
+
+## Labs
+
+Set the values yourself, watch what happens, and compare it with the equations. The labs run in your browser, with nothing to install.
+
+[![Lab 1: a source, a cable and a load, with the standing wave along the cable](images/lab_01_transmission_line.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/transmission-line.html)
+
+**[Open Lab 1: Transmission line](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/transmission-line.html)**
 
 ## Homework
 
