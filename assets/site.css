@@ -81,7 +81,6 @@ footer p:last-child{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:end
   .try{order:2;justify-self:start;max-width:none;padding:16px 0 0}
 }
 @media(max-width:560px){
-  nav .wide{display:none}
   .four{grid-template-columns:minmax(0,1fr);gap:20px}
   .four .tex{min-height:0;padding-bottom:8px;font-size:24px}
   .part li{grid-template-columns:40px minmax(0,1fr)}
