@@ -28,9 +28,13 @@ $$
 
 **Lecture 2, coming soon to YouTube.** A leaf floats on a pond and a ripple passes. The leaf goes up, comes down, and stays behind. So what crossed the water? One equation answers, and it also describes radio, light and X-rays.
 
+![Lecture 3: Freeze the spin](images/video_03_thumbnail.png)
+
+**Lecture 3, coming soon to YouTube.** A circuit has 3 volts across its resistor and 4 volts across its capacitor, yet the source supplies only 5. Nothing is missing. Turn each voltage into a spinning arrow, stop the spin, and the answer becomes a triangle.
+
 ## Cheat sheets
 
-Every key equation from a video on one page, with its units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
+The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
 
 ### Video 1. What is a field?
 
@@ -43,6 +47,12 @@ Every key equation from a video on one page, with its units, the main takeaways 
 [![Cheat sheet for Video 2, How a pattern travels](images/video_02_cheat_sheet.png)](Video_02_How_a_Pattern_Travels_cheat_sheet.pdf)
 
 **[Open the Video 2 cheat sheet (PDF)](Video_02_How_a_Pattern_Travels_cheat_sheet.pdf)**
+
+### Video 3. Phasors: freeze the spin
+
+[![Cheat sheet for Video 3, Phasors: freeze the spin](images/video_03_cheat_sheet.png)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf)
+
+**[Open the Video 3 cheat sheet (PDF)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf)**
 
 ## All 30 lectures
 
@@ -64,7 +74,7 @@ Every key equation from a video on one page, with its units, the main takeaways 
 | --- | --- | --- | --- |
 | 1 | **What is a field?** <br> [Cheat sheet (PDF)](Video_01_What_Is_a_Field_cheat_sheet.pdf) | A charge changes the space around it, and news of any change travels at a finite speed. | Field of a point charge |
 | 2 | **How a pattern travels** <br> [Cheat sheet (PDF)](Video_02_How_a_Pattern_Travels_cheat_sheet.pdf) | In a wave the pattern moves, not the material. | Travelling wave |
-| 3 | **Phasors: freeze the spin** | Every sinusoid is the shadow of a rotating arrow. | Phasor definition |
+| 3 | **Phasors: freeze the spin** <br> [Cheat sheet (PDF)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf) | Every sinusoid is the shadow of a rotating arrow. | Phasor definition |
 
 ### B. Transmission lines
 

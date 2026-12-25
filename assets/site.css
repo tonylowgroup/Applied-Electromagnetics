@@ -40,9 +40,9 @@ nav span a{margin-left:clamp(14px,2.4vw,30px)}
 
 .first{background:#23252a}
 .first img{border-radius:12px}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,3.5vw,48px);margin-top:32px}
-.pair h3{margin-top:20px}
-.pair .btn{margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,2.6vw,36px);margin-top:32px}
+.cards h3{margin-top:20px;font-size:23px}
+.cards .btn{margin-top:14px}
 .soon{color:var(--amber);font-weight:750}
 
 .sheets{background:#f4f4f4;color:var(--dark)}
@@ -70,10 +70,10 @@ footer{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px
 footer p{margin:0}
 footer p:last-child{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:end}
 
-@media(max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.part{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.part{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){
   .part .tex{font-size:14px}
-  .pair,footer{grid-template-columns:minmax(0,1fr)}
+  .cards,footer{grid-template-columns:minmax(0,1fr)}
   footer p:last-child{justify-content:start}
   .hero{min-height:0;gap:0;padding-top:32px;padding-bottom:28px}
   .intro{max-width:none}
