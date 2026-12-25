@@ -16,7 +16,7 @@ $$
 - **What you see:** field animations calculated from the equations, in SI units throughout.
 - **What you take away:** a one-page cheat sheet for each video, free to download here.
 
-**[Course website](https://tonylowgroup.github.io/Applied-Electromagnetics/)** · [Cheat sheets](#cheat-sheets) · [All 30 lectures](#all-30-lectures) · [Textbook](#textbook) · [professornano.me](https://professornano.me)
+**[Course website](https://tonylowgroup.github.io/Applied-Electromagnetics/)** · [Cheat sheets](#cheat-sheets) · [Homework](#homework) · [All 30 lectures](#all-30-lectures) · [Textbook](#textbook) · [professornano.me](https://professornano.me)
 
 ## Start here
 
@@ -124,6 +124,14 @@ The key equations from a video on one page, with their units, the main takeaways
 
 **[Open the Video 10 cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)**
 
+## Homework
+
+Pen-and-paper problems on the ideas of each video, with worked solutions in a separate file. Try the problems first.
+
+| Video | Homework | Solutions |
+| --- | --- | --- |
+| 1. What is a field? | [Homework 1 (PDF)](Video_01_What_Is_a_Field_homework.pdf) | [Solutions 1 (PDF)](Video_01_What_Is_a_Field_homework_solutions.pdf) |
+
 ## All 30 lectures
 
 | Part | Videos | The question it answers |
@@ -142,7 +150,7 @@ The key equations from a video on one page, with their units, the main takeaways
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 1 | **What is a field?** <br> [Cheat sheet (PDF)](Video_01_What_Is_a_Field_cheat_sheet.pdf) | A charge changes the space around it, and news of any change travels at a finite speed. | Field of a point charge |
+| 1 | **What is a field?** <br> [Cheat sheet (PDF)](Video_01_What_Is_a_Field_cheat_sheet.pdf) · [Homework (PDF)](Video_01_What_Is_a_Field_homework.pdf) · [Solutions (PDF)](Video_01_What_Is_a_Field_homework_solutions.pdf) | A charge changes the space around it, and news of any change travels at a finite speed. | Field of a point charge |
 | 2 | **How a pattern travels** <br> [Cheat sheet (PDF)](Video_02_How_a_Pattern_Travels_cheat_sheet.pdf) | In a wave the pattern moves, not the material. | Travelling wave |
 | 3 | **Phasors: freeze the spin** <br> [Cheat sheet (PDF)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf) | Every sinusoid is the shadow of a rotating arrow. | Phasor definition |
 
