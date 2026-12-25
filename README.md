@@ -1,0 +1,130 @@
+# Applied Electromagnetics
+
+**A lecture course in 30 short videos, from "what is a field?" to steering an antenna beam.**
+
+By the end, you will look at Maxwell's four equations and see pictures, not symbols. Then you will use them to explain a cable, a fibre and an antenna.
+
+$$
+\begin{aligned}
+\nabla\cdot\mathbf{D}&=\rho_v & \qquad \nabla\times\mathbf{E}&=-\frac{\partial\mathbf{B}}{\partial t}\\
+\nabla\cdot\mathbf{B}&=0 & \qquad \nabla\times\mathbf{H}&=\mathbf{J}+\frac{\partial\mathbf{D}}{\partial t}
+\end{aligned}
+$$
+
+- **Who it is for:** undergraduates in electrical engineering and applied physics. You need some calculus and the idea of a vector.
+- **How it teaches:** each video starts with something to watch and a prediction to make. The equation comes afterwards, as a summary of what you saw.
+- **What you see:** field animations calculated from the equations, in SI units throughout.
+- **What you take away:** a one-page cheat sheet for each video, free to download here.
+
+[Cheat sheets](#cheat-sheets) · [All 30 lectures](#all-30-lectures) · [Textbook](#textbook) · [professornano.me](https://professornano.me)
+
+## Start here
+
+![Lecture 1: What is a field?](images/video_01_thumbnail.png)
+
+**Lecture 1, coming soon to YouTube.** Move one electric charge by twenty centimetres. Does a second charge, three metres away, feel it at the same instant, or later? The answer shows what a field really is, and leads to the speed of light hiding in two constants.
+
+## Cheat sheets
+
+Every key equation from a video on one page, with its units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
+
+### Video 1. What is a field?
+
+[![Cheat sheet for Video 1, What is a field?](images/video_01_cheat_sheet.png)](Video_01_What_Is_a_Field_cheat_sheet.pdf)
+
+**[Open the Video 1 cheat sheet (PDF)](Video_01_What_Is_a_Field_cheat_sheet.pdf)**
+
+## All 30 lectures
+
+| Part | Videos | The question it answers |
+| --- | --- | --- |
+| [A. Waves](#a-waves) | 1–3 | What is a field, and how does a pattern travel? |
+| [B. Transmission lines](#b-transmission-lines) | 4–9 | When does a wire stop being just a wire? |
+| [C. Vector calculus](#c-vector-calculus) | 10–12 | How do we measure spreading and swirling? |
+| [D. Electrostatics](#d-electrostatics) | 13–16 | What do charges at rest do to the space around them? |
+| [E. Magnetostatics](#e-magnetostatics) | 17–19 | What do steady currents do? |
+| [F. Maxwell's equations](#f-maxwells-equations) | 20–21 | What happens when fields change? |
+| [G. Plane waves](#g-plane-waves) | 22–24 | What is light, and how does matter slow it and absorb it? |
+| [H. Boundaries and guides](#h-boundaries-and-guides) | 25–27 | What happens when a wave meets a wall? |
+| [I. Antennas](#i-antennas) | 28–30 | How do we launch a wave and aim it? |
+
+### A. Waves
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 1 | **What is a field?** <br> [Cheat sheet (PDF)](Video_01_What_Is_a_Field_cheat_sheet.pdf) | A charge changes the space around it, and news of any change travels at a finite speed. | Field of a point charge |
+| 2 | **How a pattern travels** | In a wave the pattern moves, not the material. | Travelling wave |
+| 3 | **Phasors: freeze the spin** | Every sinusoid is the shadow of a rotating arrow. | Phasor definition |
+
+### B. Transmission lines
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 4 | **When a wire stops being a wire** | A cable is a long chain of tiny inductors and capacitors, so voltage takes time to arrive. | Characteristic impedance |
+| 5 | **Echoes: reflection and standing waves** | When the load and the line disagree, a reflected wave is the only way to satisfy both. | Reflection coefficient |
+| 6 | **A cable that changes what you see** | Look at a load through a length of cable and you see a different load. | Input impedance of a lossless line |
+| 7 | **The Smith chart is a map** | Every passive impedance fits inside one disk, and moving along a lossless cable is turning around its centre. | The map between impedance and reflection |
+| 8 | **Matching: making the echo vanish** | You cannot change the load, but you can add a second echo that cancels the first. | Quarter-wave transformer |
+| 9 | **Bouncing pulses** | A circuit reaches its final voltage by trading echoes. | The sum of the echoes |
+
+### C. Vector calculus
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 10 | **Vectors, coordinates and the gradient** | The gradient is the arrow that points straight uphill. | Gradient |
+| 11 | **Divergence: is there a source here?** | Put a tiny box in a flow. If more leaves than enters, there is a source inside. | Divergence as a measurement |
+| 12 | **Curl: does the field push you around a loop?** | Put a tiny paddle wheel in a flow. If it spins, there is curl. | Curl as a measurement |
+
+### D. Electrostatics
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 13 | **Coulomb and Gauss: two views of one law** | Charge is where field lines begin and end. | Gauss's law |
+| 14 | **Potential: the landscape behind the field** | A static electric field is the slope of a landscape. | Field from potential |
+| 15 | **Fields inside matter** | A conductor removes the field inside it. A dielectric only weakens it. | Boundary conditions |
+| 16 | **Capacitance, energy and the mirror trick** | Capacitance depends only on geometry and material, and the energy sits in the field. | Capacitance |
+
+### E. Magnetostatics
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 17 | **The force that only turns** | A magnetic field never speeds a charge up. It pushes sideways. | Lorentz force |
+| 18 | **Currents make swirls: Biot–Savart and Ampère** | Magnetic field lines never start or end. They loop around current. | Ampère's law for steady currents |
+| 19 | **Magnetic matter, inductance and energy** | Inductance measures how much flux a current links, and that flux is stored energy. | Inductance |
+
+### F. Maxwell's equations
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 20 | **Faraday: a changing magnetic field drives current** | What matters is the change of flux through the loop, not the flux itself. | Faraday's law |
+| 21 | **The missing term, and Maxwell's four equations** | A changing E makes H, so fields can sustain each other with no charge nearby. | Maxwell's equations |
+
+### G. Plane waves
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 22 | **Light falls out of the equations** | Remove all charge and current, and Maxwell's equations still have a solution that moves. | Uniform plane wave |
+| 23 | **Polarization: the shape the arrow draws** | As a wave goes by, the tip of E draws a line, a circle or an ellipse. | Circular polarization |
+| 24 | **Waves that fade: loss and skin depth** | Whether a material counts as a conductor depends on the frequency. | Skin depth of a good conductor |
+
+### H. Boundaries and guides
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 25 | **Light meets glass head-on** | This is the cable from Video 5 again, with new names. | Reflection and transmission coefficients |
+| 26 | **Light at an angle: Snell, Brewster and fibres** | Wave crests on both sides must line up along the surface. | Snell's laws |
+| 27 | **Waves in a box: guides and cavities** | A guided wave is a plane wave bouncing between walls, and only certain angles fit. | Cutoff frequency |
+
+### I. Antennas
+
+| # | Lecture | Key idea | Headline equation |
+| --- | --- | --- | --- |
+| 28 | **How a wire lets go of a wave** | Only accelerating charge radiates. | Far field of a Hertzian dipole |
+| 29 | **Reading an antenna: pattern, gain and link** | An antenna does not create power. It takes it from some directions and gives it to others. | Friis transmission formula |
+| 30 | **Steering a beam: apertures and arrays** | Many small sources agree in one direction and cancel in the others. | Array factor |
+
+The videos are being made in this order. Titles may change slightly as each one is finished.
+
+## Textbook
+
+The course follows the order of chapters 1 to 9 of F. T. Ulaby and U. Ravaioli, *Fundamentals of Applied Electromagnetics*. Parts A to I match those nine chapters. The explanations and animations are the course's own.
