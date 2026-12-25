@@ -44,6 +44,10 @@ $$
 
 **Lecture 6, coming soon to YouTube.** Join the two conductors at the end of a cable with a metal bar, and that end is a short circuit. But half a metre away, at 100 MHz, the source sees no connection at all. Find out why a load looks different through a cable, then follow the power.
 
+![Lecture 9: Transient to steady state](images/video_09_thumbnail.png)
+
+**Lecture 9, coming soon to YouTube.** Switch a battery onto a cable, and for a while the voltages make no sense: the load can even sit above the battery. That is the transient. Follow the echoes one by one, add them all up, and watch the steady state come out.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -84,6 +88,12 @@ The key equations from a video on one page, with their units, the main takeaways
 
 **[Open the Video 6 cheat sheet (PDF)](Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf)**
 
+### Video 9. Bouncing pulses
+
+[![Cheat sheet for Video 9, Bouncing pulses](images/video_09_cheat_sheet.png)](Video_09_Bouncing_Pulses_cheat_sheet.pdf)
+
+**[Open the Video 9 cheat sheet (PDF)](Video_09_Bouncing_Pulses_cheat_sheet.pdf)**
+
 ## All 30 lectures
 
 | Part | Videos | The question it answers |
@@ -115,7 +125,7 @@ The key equations from a video on one page, with their units, the main takeaways
 | 6 | **A cable that changes what you see** <br> [Cheat sheet (PDF)](Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf) | Look at a load through a length of cable and you see a different load. | Input impedance of a lossless line |
 | 7 | **The Smith chart is a map** | Every passive impedance fits inside one disk, and moving along a lossless cable is turning around its centre. | The map between impedance and reflection |
 | 8 | **Matching: making the echo vanish** | You cannot change the load, but you can add a second echo that cancels the first. | Quarter-wave transformer |
-| 9 | **Bouncing pulses** | A circuit reaches its final voltage by trading echoes. | The sum of the echoes |
+| 9 | **Bouncing pulses** <br> [Cheat sheet (PDF)](Video_09_Bouncing_Pulses_cheat_sheet.pdf) | A circuit reaches its final voltage by trading echoes. | The sum of the echoes |
 
 ### C. Vector calculus
 
@@ -173,7 +183,7 @@ The key equations from a video on one page, with their units, the main takeaways
 | 29 | **Reading an antenna: pattern, gain and link** | An antenna does not create power. It takes it from some directions and gives it to others. | Friis transmission formula |
 | 30 | **Steering a beam: apertures and arrays** | Many small sources agree in one direction and cancel in the others. | Array factor |
 
-The videos are being made in this order. Titles may change slightly as each one is finished.
+New videos are added as they are finished. Titles may change slightly as each one is finished.
 
 ## Textbook
 
