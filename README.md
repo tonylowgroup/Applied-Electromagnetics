@@ -137,6 +137,10 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | Video | Homework | Solutions |
 | --- | --- | --- |
 | 1. What is a field? | [Homework 1 (PDF)](Video_01_What_Is_a_Field_homework.pdf) | [Solutions 1 (PDF)](Video_01_What_Is_a_Field_homework_solutions.pdf) |
+| 2. How a pattern travels | [Homework 2 (PDF)](Video_02_How_a_Pattern_Travels_homework.pdf) | [Solutions 2 (PDF)](Video_02_How_a_Pattern_Travels_homework_solutions.pdf) |
+| 3. Phasors: freeze the spin | [Homework 3 (PDF)](Video_03_Phasors_Freeze_the_Spin_homework.pdf) | [Solutions 3 (PDF)](Video_03_Phasors_Freeze_the_Spin_homework_solutions.pdf) |
+| 4. When a wire stops being a wire | [Homework 4 (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_homework.pdf) | [Solutions 4 (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_homework_solutions.pdf) |
+| 5. Echoes: reflection and standing waves | [Homework 5 (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_homework.pdf) | [Solutions 5 (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_homework_solutions.pdf) |
 
 ## All 30 lectures
 
@@ -157,15 +161,15 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
 | 1 | **What is a field?** <br> [Cheat sheet (PDF)](Video_01_What_Is_a_Field_cheat_sheet.pdf) · [Homework (PDF)](Video_01_What_Is_a_Field_homework.pdf) · [Solutions (PDF)](Video_01_What_Is_a_Field_homework_solutions.pdf) | A charge changes the space around it, and news of any change travels at a finite speed. | Field of a point charge |
-| 2 | **How a pattern travels** <br> [Cheat sheet (PDF)](Video_02_How_a_Pattern_Travels_cheat_sheet.pdf) | In a wave the pattern moves, not the material. | Travelling wave |
-| 3 | **Phasors: freeze the spin** <br> [Cheat sheet (PDF)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf) | Every sinusoid is the shadow of a rotating arrow. | Phasor definition |
+| 2 | **How a pattern travels** <br> [Cheat sheet (PDF)](Video_02_How_a_Pattern_Travels_cheat_sheet.pdf) · [Homework (PDF)](Video_02_How_a_Pattern_Travels_homework.pdf) · [Solutions (PDF)](Video_02_How_a_Pattern_Travels_homework_solutions.pdf) | In a wave the pattern moves, not the material. | Travelling wave |
+| 3 | **Phasors: freeze the spin** <br> [Cheat sheet (PDF)](Video_03_Phasors_Freeze_the_Spin_cheat_sheet.pdf) · [Homework (PDF)](Video_03_Phasors_Freeze_the_Spin_homework.pdf) · [Solutions (PDF)](Video_03_Phasors_Freeze_the_Spin_homework_solutions.pdf) | Every sinusoid is the shadow of a rotating arrow. | Phasor definition |
 
 ### B. Transmission lines
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 4 | **When a wire stops being a wire** <br> [Cheat sheet (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_cheat_sheet.pdf) | A cable is a long chain of tiny inductors and capacitors, so voltage takes time to arrive. | Characteristic impedance |
-| 5 | **Echoes: reflection and standing waves** <br> [Cheat sheet (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf) | When the load and the line disagree, a reflected wave is the only way to satisfy both. | Reflection coefficient |
+| 4 | **When a wire stops being a wire** <br> [Cheat sheet (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_cheat_sheet.pdf) · [Homework (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_homework.pdf) · [Solutions (PDF)](Video_04_When_a_Wire_Stops_Being_a_Wire_homework_solutions.pdf) | A cable is a long chain of tiny inductors and capacitors, so voltage takes time to arrive. | Characteristic impedance |
+| 5 | **Echoes: reflection and standing waves** <br> [Cheat sheet (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf) · [Homework (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_homework.pdf) · [Solutions (PDF)](Video_05_Echoes_Reflection_and_Standing_Waves_homework_solutions.pdf) | When the load and the line disagree, a reflected wave is the only way to satisfy both. | Reflection coefficient |
 | 6 | **A cable that changes what you see** <br> [Cheat sheet (PDF)](Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf) | Look at a load through a length of cable and you see a different load. | Input impedance of a lossless line |
 | 7 | **The Smith chart is a map** <br> [Cheat sheet (PDF)](Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf) · [Blank Smith chart (PDF)](Smith_chart_printable.pdf) | Every passive impedance fits inside one disk, and moving along a lossless cable is turning around its centre. | The map between impedance and reflection |
 | 8 | **Matching: making the echo vanish** <br> [Cheat sheet (PDF)](Video_08_Matching_Making_the_Echo_Vanish_cheat_sheet.pdf) · [Blank Smith chart (PDF)](Smith_chart_printable.pdf) | You cannot change the load, but you can add a second echo that cancels the first. | Quarter-wave transformer |

@@ -51,9 +51,9 @@ nav span a{margin-left:clamp(14px,2.4vw,30px)}
 .chart{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(28px,5vw,72px);align-items:center;margin-top:clamp(44px,5vw,68px);border-top:3px solid var(--dark);padding-top:clamp(28px,3vw,40px)}
 .chart .btn{margin-top:22px}
 
-.homework{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,72px)}
-.homework ol{list-style:none;margin:0;padding:0}
-.homework li{border-top:3px solid var(--amber);padding:20px 0 28px}
+.homework ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
+.homework li{border-top:3px solid var(--amber);padding:20px 0 36px;display:flex;flex-direction:column}
+.homework .go{margin-top:auto;padding-top:16px}
 .files{display:flex;flex-wrap:wrap;gap:2px 18px}
 
 .maxwell{background:var(--amber);color:var(--dark)}
@@ -80,7 +80,7 @@ footer p:last-child{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:end
 
 @media(max-width:1000px){.cards h3{font-size:20px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.part{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){
-  .homework{grid-template-columns:minmax(0,1fr)}
+  .homework ol{grid-template-columns:minmax(0,1fr)}
   .part .tex{font-size:14px}
   .cards,footer,.chart{grid-template-columns:minmax(0,1fr)}
   footer p:last-child{justify-content:start}
