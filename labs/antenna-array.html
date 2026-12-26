@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 11: Build an antenna array</title>
+<meta name="claude:search" content="Interactive 3D antenna array lab, part of the Applied Electromagnetics lecture course. Students set the number of antennas, their spacing, and the timing of each one, and steer the beam in 3D. The waves of all antennas add up in a moving picture, a graph shows the beam, its nulls and its sidelobes, and a chain of arrows shows what arrives at a probe. They get as much power together as one antenna alone, or each one as much. Every reading is compared with the array factor and the steering equation. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Put small antennas in a row or a panel, set their spacing and their timing, and steer the beam in 3D. Compare the array factor, the nulls, the width and the directivity with the equations.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 11: Build an antenna array">
+<meta property="og:description" content="Set the spacing and the timing of many small antennas, and steer their beam in 3D.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/antenna-array.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_11_antenna_array.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields arrays" id="lab">
+    <header>
+      <h1>Lab 11: Build an antenna array</h1>
+      <p>Set how far apart many small antennas are, and when each one sends. Then steer their beam, while nothing moves. With the array factor and steering from <a href="../#lecture-30">lecture 30</a>, and directivity from <a href="../#lecture-29">lecture 29</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="board">
+        <figure class="view" id="picture">
+          <figcaption><h2>The beam in 3D</h2><span class="quick tabs"><button type="button" data-key="open" aria-pressed="true">cut open</button> <button type="button" data-key="even" aria-pressed="false">sent evenly</button> <span role="group" aria-label="Scale"><button type="button" data-scale="lin" aria-pressed="true">linear</button> <button type="button" data-scale="dB" aria-pressed="false">dB</button></span></span></figcaption>
+          <canvas id="space" tabindex="0" role="img" aria-label="The antennas and their beam in 3D. Drag to turn it, or use the arrow keys. Drag the green handle to steer the beam, and the white one to move the probe."></canvas>
+          <p class="note" id="space-note" aria-live="polite"></p>
+          <div class="quick look" role="group" aria-label="Look from"><span>Look from</span> <button type="button" data-view="angle">an angle</button> <button type="button" data-view="side">the side</button> <button type="button" data-view="top">above</button> <button type="button" data-view="along">the end</button> <button type="button" id="turn-it" aria-pressed="false">Turn it</button></div>
+        </figure>
+        <figure class="view of-height" id="low">
+          <figcaption><span class="quick tabs" role="group" aria-label="Second picture"><button type="button" data-low="waves" aria-pressed="true">The waves</button> <button type="button" data-low="graph" aria-pressed="false">Graph</button></span><span class="note" id="low-note">amber: crests. Slowed down</span><span class="quick tabs" id="low-scale" hidden><span role="group" aria-label="Scale"><button type="button" data-scale="lin" aria-pressed="true">linear</button> <button type="button" data-scale="dB" aria-pressed="false">dB</button></span></span></figcaption>
+          <canvas id="waves" role="img" aria-label="The waves of all antennas, added up, in the plane of the row and the beam. The hand of each antenna’s clock shows how much later it sends."></canvas>
+          <canvas id="graph" role="img" aria-label="The power density against the direction, with the width of the beam, the highest sidelobe and the probe" hidden></canvas>
+        </figure>
+        <div class="set">
+          <section class="of-time">
+            <div class="top"><h2>Timing</h2><button type="button" id="sweep" aria-pressed="false">Sweep</button></div>
+            <div class="knobs">
+              <div><label for="turn">Step to the next</label><span class="val"><i class="tex" data-tex="\delta"></i><input id="turn" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="turn-r" min="-180" max="180" step="1" aria-label="Step to the next"></div>
+              <div><label for="aim">Beam points to</label><span class="val"><i class="tex" data-tex="\theta_0"></i><input id="aim" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="aim-r" min="-90" max="90" step="1" aria-label="Beam points to"></div>
+              <div><label for="turn2">Next row back</label><span class="val"><input id="turn2" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="turn2-r" min="-180" max="180" step="1" aria-label="Next row back"></div>
+            </div>
+            <p class="note"><span id="aim-note"></span> <span id="timing"></span></p>
+          </section>
+          <section class="of-row">
+            <div class="top"><h2>Antennas</h2><div class="quick" role="group" aria-label="Arrangement"><button type="button" data-form="row" aria-pressed="false">Row</button> <button type="button" data-form="panel" aria-pressed="false">Panel</button></div>
+</div>
+            <div class="knobs">
+              <div><label for="N">How many</label><span class="val"><i class="tex" data-tex="N"></i><input id="N" inputmode="decimal" autocomplete="off"><em></em></span><input type="range" id="N-r" min="1" max="16" step="1" aria-label="How many"></div>
+              <div><label for="d">Spacing</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em><i class="tex" data-tex="\lambda"></i></em></span><input type="range" id="d-r" min="0.1" max="2" step="0.05" aria-label="Spacing"></div>
+            </div>
+            <div class="quick" role="group" aria-label="Power"><button type="button" data-feed="same" aria-pressed="false">same total power</button> <button type="button" data-feed="each" aria-pressed="false">each sends as much</button></div>
+            <p class="note" id="feed-note"></p>
+          </section>
+          <section class="of-probe">
+            <div class="top"><h2>Probe</h2><button type="button" id="to-beam">Into the beam</button></div>
+            <p class="note" id="q-where"></p>
+            <canvas id="chain" role="img" aria-label="The arrows of all antennas at the probe, tip to tail, and their sum"></canvas>
+            <table class="reads" id="probe-reads">
+              <tbody>
+                <tr class="s"><th id="q-one-name"></th><td id="q-one"></td></tr>
+                <tr><th>against sending it evenly</th><td id="q-even"></td></tr>
+                <tr><th>against the strongest direction</th><td id="q-top"></td></tr>
+              </tbody>
+            </table>
+            <p class="veil" id="veil" hidden>First your prediction, in the task. <button type="button" id="unveil">Show me anyway</button></p>
+          </section>
+          <section class="of-each">
+            <h2><button type="button" id="each-fold" aria-expanded="false" aria-controls="each"><span>Each antenna</span><small id="each-now"></small></button></h2>
+            <div id="each" hidden>
+              <div class="quick" role="group" aria-label="Kind of antenna"><button type="button" data-type="dot" aria-pressed="false">Dots</button> <button type="button" data-type="short" aria-pressed="false">Short dipoles</button> <button type="button" data-type="half" aria-pressed="false">Half-wave dipoles, end to end</button></div>
+
+              <canvas id="bars" tabindex="0" role="img" aria-label="The arrow length and the clock of each antenna. Choose one with the left and right arrow keys, and change its length with up and down."></canvas>
+              <div id="one" hidden><b id="one-name"></b>
+                <div class="knobs">
+              <div><label for="a">Arrow length</label><span class="val"><input id="a" inputmode="decimal" autocomplete="off"><em></em></span><input type="range" id="a-r" min="0" max="1" step="0.05" aria-label="Arrow length"></div>
+              <div><label for="own">Set back</label><span class="val"><input id="own" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="own-r" min="-180" max="180" step="5" aria-label="Set back"></div>
+                </div></div>
+              <div class="quick" role="group" aria-label="Arrow lengths along the row"><button type="button" data-taper="even" aria-pressed="false">All equal</button> <button type="button" data-taper="ends" aria-pressed="false">Weaker ends</button> <button type="button" data-taper="binomial" aria-pressed="false">No sidelobes (binomial)</button></div>
+
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="more"><summary>More equations</summary><ol id="more-equations"></ol></details>
+        <p class="small">★ the one to remember. A tick means that the lab and the equation agree within 0.2%. On this sheet, each arrow counts as 1 long. (30.4) is equation 4 of lecture 30, as on its cheat sheet. The angle <i class="tex" data-tex="\theta"></i> is counted from the line of the row, so straight ahead is 90°, and <i class="tex" data-tex="k=2\pi/\lambda"></i> is a full turn for each wavelength.</p>
+      </section>
+      <details class="how" id="how">
+        <summary>How to steer a beam</summary>
+        <ol>
+          <li><b>The path.</b> In the direction <i class="tex" data-tex="\theta"></i>, each antenna is nearer than its left neighbour, by <i class="tex" data-tex="d\cos\theta"></i>. So its arrow is ahead, by <i class="tex" data-tex="kd\cos\theta"></i>.</li>
+          <li><b>The clock.</b> Let each antenna send a little later than its left neighbour. That sets its arrow back, by <i class="tex" data-tex="\delta"></i>.</li>
+          <li><b>The chain.</b> What’s left turns each arrow against the one before. If it’s zero, all arrows are in line, and that’s the beam.</li>
+          <li><b>The aim.</b> Choose the direction <i class="tex" data-tex="\theta_0"></i> where the two cancel, and set <i class="tex" data-tex="\delta=kd\cos\theta_0"></i>.</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th>change</th><th>width of the beam</th><th>in the beam, with the same total power</th></tr></thead>
+          <tbody>
+            <tr><th>twice as many antennas</th><td>half</td><td>twice as much</td></tr>
+            <tr><th>from half a wavelength to a whole one</th><td>half</td><td>the same, but new beams come in</td></tr>
+            <tr><th>turned to the side</th><td>larger</td><td>the same for a row of dots half a wavelength apart, less for a panel or for dipoles</td></tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Stop the waves</button>
+        <button type="button" class="step" id="left" aria-label="Probe to the left">‹</button>
+        <label class="scrub"><span class="sr">Direction of the probe, from the left end of the row to the right end</span><input type="range" id="walk" min="-90" max="90" step="0.5"></label>
+        <button type="button" class="step" id="right" aria-label="Probe to the right">›</button>
+        <output id="walk-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"N":8,"keys":"whole","eq":"factor"}' data-guess="A needle, straight ahead|A flat disc, all round the row|A ball, the same everywhere" data-right="1" data-why="That takes more than one row. Every direction at a right angle to the row is just as good as straight ahead, because all eight paths are equally long there.||One small antenna alone does that. Eight of them cancel each other in most directions.">
+        <h3>The beam of a row, in 3D</h3>
+        <p class="q">Eight small antennas stand in a row, half a wavelength apart, and send at the same moment. Predict: what does their beam look like in 3D?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A flat disc, all round the row. At a right angle to the row, all eight paths are equally long, so the waves arrive together, whether you’re in front, above or behind. <span class="more">Now press “Panel”. A flat panel has rows and columns, so its beam is narrow in both directions: a needle, and a second one on the other side of the panel.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: a flat panel that follows a satellite</p>
+      </li>
+      <li data-task='{"N":2,"look":"side","eq":"left factor share"}' data-guess="Straight ahead|Half-way to the side, at 45°|Along the row" data-right="2" data-why="Straight ahead, both paths are equally long, so the two arrows point the same way.|There, one path is about a third of a wavelength longer. The two arrows are turned apart, but they don’t cancel.|">
+        <h3>Two antennas</h3>
+        <p class="q">Two small antennas, half a wavelength apart, share the power of one, and send at the same moment. Predict: in which direction do their waves cancel? Then take the probe there.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Along the row. There, one path is half a wavelength longer than the other, so the two arrows point against each other, and nothing arrives. <span class="more">Straight ahead, they point the same way. Half the power means an arrow of 0.71. Two of them make 1.41, and squared, that’s 2: twice as much as one antenna with all the power.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: two antennas, twice the power density</p>
+      </li>
+      <li data-task='{"N":2,"p":60,"keys":"even","look":"side","eq":"left factor share"}' data-guess="Nothing|Just as much|Twice as much, too" data-right="1" data-why="Nothing arrives only along the row. Here, the two arrows are at a right angle.||Only straight ahead. Everywhere else, one path is longer than the other.">
+        <h3>The extra power</h3>
+        <p class="q">Take the power of one antenna, and share it between two. Straight ahead, twice as much arrives as before. Predict: how much arrives at θ = 60°, compared with before?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Just as much: 1×. The two arrows are 0.71 long each, and here they’re at a right angle. So their sum is 1 long. <span class="more">Now look at the dashed ball: it’s the same power, sent evenly. Straight ahead the beam sticks out of it, and along the row nothing is left. Averaged over all directions, both are the same. Antennas don’t make power. They take it from some directions and give it to others.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: where the extra power comes from</p>
+      </li>
+      <li data-task='{"N":16,"cover":"beam","look":"side","eq":"nulls width"}' data-guess="180°|90°|22.5°" data-right="2" data-why="That’s right for two arrows, which then point against each other. Sixteen arrows can cancel much earlier.|Then every four arrows close a square. But sixteen arrows close a ring much earlier.|">
+        <h3>When does the chain close?</h3>
+        <p class="q">Sixteen antennas. Straight ahead, their arrows make a straight line, and that’s the beam. Move the probe to the side, and each arrow is turned a little against the one before. Predict: how large is that turn at the first null, where nothing arrives?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">22.5°. Sixteen of these turns make 360°, so the chain closes into a ring, and the sum is zero. That’s only 7.2° from straight ahead. <span class="more">Beyond the null, the chain curls up more than once. It never quite gets long again, and what’s left is a sidelobe. More antennas close the ring earlier, so their beam is narrower. Here it’s 6.4° wide.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: nulls and sidelobes</p>
+      </li>
+      <li data-task='{"N":16,"low":"graph","keys":"dB,each","cover":"next","eq":"width share"}' data-guess="Nothing else|The beam gets narrower|The beam gets wider" data-right="2" data-why="The antennas at the ends are the ones that make a row long. Weaken them, and it’s as if the row were shorter.|A narrower beam needs a longer row. With weak ends, it’s as if the row were shorter.|">
+        <h3>Weaker sidelobes, and their price</h3>
+        <p class="q">The power density of the highest sidelobe is 4.8% of the beam’s (−13.1 dB). To weaken it, let the antennas send less towards both ends of the row. Predict: what else happens to the beam? Then press “Weaker ends”.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It gets wider: about 8.6° instead of 6.4°. The ends hardly count any more, so it’s as if the row were shorter. <span class="more">The sidelobes fall to 0.2% (−26 dB). But the beam gets weaker, too: 12.7 times one antenna instead of 16, with the same power. A real dish does the same: it lights its rim less than its middle. Try “No sidelobes” as well: that beam is nearly 16° wide.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: directivity and area</p>
+      </li>
+      <li data-task='{"N":4,"d":1,"type":"half","low":"graph","p":0,"feed":"each","keys":"each","look":"side","eq":"factor element"}' data-guess="16 times one dipole|4 times one dipole|Nothing" data-right="2" data-why="That’s what the arrangement alone would do. But each dipole sends nothing along its own wire, and 16 times nothing is nothing.|Four antennas give 16 in line, not 4. But here it’s 16 times nothing.|">
+        <h3>A mast for FM radio</h3>
+        <p class="q">Four half-wave dipoles in one line, one wavelength apart: that’s a mast for FM radio, lying on its side. Along the mast, each arrow is a full turn ahead of the next, so all four are in line. Predict: how much does the mast send along its own line?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Nothing. A dipole sends nothing along its own wire, and whatever the arrangement does, zero stays zero. <span class="more">On the graph, one dipole is orange, the arrangement is violet, and their product is green. What’s left is a disc, 13° thick. On a standing mast it points to the horizon, where the listeners are. Press “Dots”, for ideal antennas that send evenly, and the beams along the mast come back.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: one element times the array factor</p>
+      </li>
+      <li data-task='{"N":4,"feed":"each","cover":"next","eq":"factor D"}' data-guess="16 times|32 times|64 times" data-right="2" data-why="That would be so if only the beam got narrower. But the arrows add up to twice the length.|There’s twice as much power, that’s true. But the beam is also half as wide.|">
+        <h3>Twice as many antennas</h3>
+        <p class="q">Four antennas send in step, and each one sends as much as one antenna alone. Straight ahead, the power density is 16 times that of one alone. Predict: how much is it with eight antennas, if each one still sends as much? Then set the number to 8.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">64 times. The eight arrows are in line, so the sum is 8 long, and power goes with the square. <span class="more">You feed 8 times the power of one antenna, and the beam is 8 times as tight. That’s the directivity: 8 × 8 = 64. Compare the probe’s first two readings. Now press “same total power”: only the 8 is left.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: the array factor of N antennas</p>
+      </li>
+      <li data-task='{"N":8,"cover":"next","eq":"beams width"}' data-guess="It only gets narrower|It gets narrower, and new beams come in|It gets wider" data-right="1" data-why="It does get narrower. But now look along the row, where each path is a whole wavelength longer than the next.||A longer row makes a narrower beam, not a wider one.">
+        <h3>Pull them apart</h3>
+        <p class="q">Eight antennas, half a wavelength apart, have one beam, and it’s 13° wide. Predict: what happens to it when you pull the antennas apart, to one whole wavelength? Then set the spacing to 1.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It gets narrower, 6.4°, and new beams come in along the row. There, each arrow is a full turn ahead of its neighbour, and a full turn changes nothing: all eight are in line again. <span class="more">That’s called a grating lobe. Your power goes to places where you don’t want it. At 0.7 wavelengths, there’s still only one beam. But turn it to 45°, and a second one comes in.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: a second beam, and why half a wavelength</p>
+      </li>
+      <li data-task='{"N":8,"turn":61.56,"look":"side","eq":"left aim"}' data-guess="To the left|It stays straight ahead|To the right" data-right="2" data-why="The antennas on the left do send first. But that head start only makes up for their longer path to the right.|Straight ahead, all paths are equally long. So the arrows would only be in line if all sent at the same moment.|">
+        <h3>Who sends later?</h3>
+        <p class="q">Now each antenna sends 14 ps later than its left neighbour. That’s 14 trillionths of a second. Predict: where does the beam go?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">To the right, by 20°. The waves from the left start first, but they have the longer path. In one direction, the two cancel exactly, and all waves arrive together. <span class="more">So the beam leans towards the antennas that send later. Look at the crests: they’ve become slanted. Straight ahead, the chain of arrows is curled. Press “Into the beam”, and it’s straight.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: beam steering: who sends later?</p>
+      </li>
+      <li data-task='{"N":8,"cover":"next","look":"side","eq":"aim"}' data-guess="45°|90°|127°" data-right="2" data-why="The beam doesn’t turn by the same angle as the arrows. With 45°, it would lean by only 14°.|With 90°, it leans by 30°: the cosine of θ₀ is then a half.|">
+        <h3>Aim the beam</h3>
+        <p class="q">The beam should go to θ₀ = 45°, half-way to the right. Predict: how far must each arrow be set back against its left neighbour? Then set that step, and check where the beam goes.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">127°. In that direction, each antenna is 0.354 of a wavelength nearer than its left neighbour. So its arrow would be 0.354 of a turn ahead, and that’s how far you set it back. <span class="more">The four steps: the path is 12.5 mm × cos 45° = 8.8 mm. The clock turns the arrow back by δ. The chain is straight when the two cancel. So the aim is δ = kd cos θ₀ = 180° × 0.707 = 127°. At 12 GHz, that’s a delay of 29.5 ps. Press “Into the beam”, and see the arrows in line.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: the steering equation in four steps</p>
+      </li>
+      <li data-task='{"N":8,"low":"graph","cover":"next","look":"side","eq":"width"}' data-guess="Narrower|Just as wide|Wider" data-right="2" data-why="From over there, the row looks shorter, not longer.|The number of antennas is still the same. But from over there, the row looks shorter.|">
+        <h3>The price of steering</h3>
+        <p class="q">Straight ahead, this beam is 13° wide. Predict: how wide is it when it points to θ₀ = 45°? Then turn it there, or press “Sweep” and watch the graph.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Wider: 18°. If you stand where the beam goes, you see the row at an angle, and only 71% of its length is left. A shorter row has a wider beam. <span class="more">A panel pays twice. It looks smaller from the side, so its beam gets weaker, too: with 8 × 8 dots, it falls from 94 to 66 times one antenna. That’s why a flat panel works best for satellites high above it.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: how the pattern moves, and why it gets wider</p>
+      </li>
+      <li data-task='{"N":8,"feed":"each","low":"graph","keys":"dB,each","cover":"next","eq":"factor"}' data-guess="88%|77%|Nothing" data-right="1" data-why="There are seven eighths of the arrows left. But power goes with the square.||The chain has a gap, but the other seven arrows still point the same way.">
+        <h3>One antenna fails</h3>
+        <p class="q">A large radar has thousands of antennas, and now and then one of them breaks. Predict: if one out of eight fails, what’s left of the power density straight ahead? Then pull the bar of antenna 4 down to zero.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">77%. The sum is 7 long instead of 8, and 7² = 49 is 77% of 64. The beam still points the same way. <span class="more">But the chains don’t close any more, so the nulls fill up, and the highest sidelobe grows from 5% to 15% of the beam.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: radar, phone masts and ultrasound</p>
+      </li>
+      <li data-task='{"N":4,"turn":90,"feed":"each","keys":"each","look":"side","eq":"left factor aim"}' data-guess="16, and then 4|0, and then 2|4, and then 2" data-right="1" data-why="That’s right in the direction of the beam. But straight ahead, the arrows aren’t in line.||Look at the four arrows: each one is a quarter turn behind the one before. Put them tip to tail.">
+        <h3>Fewer antennas, more power</h3>
+        <p class="q">Four antennas, half a wavelength apart. Each one is a quarter turn behind its left neighbour. Predict: how much arrives straight ahead, compared with one of them alone? And when you switch off the two on the right?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">0, and then 2. The four arrows make a square, and it closes. Pull the two bars on the right down to zero, and two arrows at a right angle are left. Their sum is √2 long, and squared, that’s 2. <span class="more">So with fewer antennas on, more arrives. The beam of all four points 30° to the right. There, the shorter path makes up for the quarter turn.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-30">30</a>: your turn: four antennas in a row</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>It adds up waves.</strong> For the probe, the lab puts a point two million wavelengths away, works out the path from every antenna to it, and adds up one arrow for each antenna. The beam, the graph and the moving waves are such sums, too. For the directivity, and to keep the total power the same, it adds up the power in all directions. The array factor is never used for that. It only stands on the white sheet, to be compared. Equation 30.5 does have a job: if you say where the beam should point, the lab sets the step with it.</p>
+      <p><strong>Read the pictures with care.</strong> In the 3D picture, the distance from the middle shows how much is sent in each direction, compared with the strongest one. So the beam always reaches equally far, and the number below the picture says how strong it is. With “dB”, the middle stands for −40 dB or less. The beam isn’t a cloud with an edge, and the antennas in the middle aren’t to scale. In the moving picture, the waves don’t get weaker with distance, so that you can see them far out. In nature they do, and close to a long row, the beam hasn’t formed yet. “Far away” means further than <i class="tex" data-tex="2\ell^2/\lambda"></i>, where <i class="tex" data-tex="\ell"></i> is the length of the row. The waves are slowed down a lot: at 12 GHz, one period is 83 ps.</p>
+      <p><strong>Left out:</strong> the effect of the antennas on each other. Real neighbours at half a wavelength change each other’s current, and that must be worked out as well. That also changes how much each one sends, and with “each sends as much” the lab means equal arrows. Also left out are losses, a metal sheet behind the panel, and signals with more than one frequency. The numbers in millimetres and picoseconds are for 12 GHz, as in the lecture.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/array-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/array-lab.js"></script>
+</body>
+</html>

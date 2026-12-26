@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 6: Electric fields in 3D</title>
+<meta name="claude:search" content="Interactive 3D electrostatics lab, part of the Applied Electromagnetics lecture course. Students choose a charged shape (a point, a line, a sheet, a hollow ball, a filled ball, a ring, two charges, two sheets or a cable), turn it, and see its field lines, arrows and potential. A probe reads the field, a closed surface counts the flux, and every reading is compared with the equations. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose a charged shape, turn it in 3D, and see its electric field. Move a probe, wrap a closed surface around the charge, and compare with Coulomb and Gauss.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 6: Electric fields in 3D">
+<meta property="og:description" content="Choose a charged shape, turn it, and see its field from every side.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/electric-field.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_06_electric_field.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields" id="lab">
+    <header>
+      <h1>Lab 6: Electric fields in 3D</h1>
+      <p>Choose a charged shape, turn it, and see how far its field reaches. With Coulomb and Gauss from <a href="../#lecture-13">lecture 13</a>, and the potential from <a href="../#lecture-14">lecture 14</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="Shape of the charge">
+        <button type="button" data-shape="point" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="6.5"/><path d="M17 15h6M20 12v6"/></svg><span>Point</span></button>
+        <button type="button" data-shape="line" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 1v28" stroke-width="3"/><path d="M26.4 8h5.2M29 5.4v5.2"/><path d="M26.4 22h5.2M29 19.4v5.2"/></svg><span>Line</span></button>
+        <button type="button" data-shape="sheet" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 22 13 8h24L27 22z"/><path d="M12.9 17h5.2M15.5 14.4v5.2"/><path d="M21.9 13h5.2M24.5 10.4v5.2"/></svg><span>Sheet</span></button>
+        <button type="button" data-shape="shell" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="12"/><path d="M17.4 8h5.2M20 5.4v5.2"/><path d="M17.4 22h5.2M20 19.4v5.2"/><ellipse cx="20" cy="15" rx="12" ry="3.6" opacity=".45"/></svg><span>Hollow ball</span></button>
+        <button type="button" data-shape="ball" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="12" class="full"/><path d="M17.4 15h5.2M20 12.4v5.2"/><path d="M11.4 10h5.2M14 7.4v5.2"/><path d="M23.4 10h5.2M26 7.4v5.2"/><path d="M11.9 20.5h5.2M14.5 17.9v5.2"/><path d="M22.9 20.5h5.2M25.5 17.9v5.2"/></svg><span>Filled ball</span></button>
+        <button type="button" data-shape="ring" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="15" rx="15" ry="7" stroke-width="3"/></svg><span>Ring</span></button>
+        <button type="button" data-shape="two" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="7" r="5.5"/><path d="M17.4 7h5.2M20 4.4v5.2"/><circle cx="20" cy="23" r="5.5"/><path d="M17.4 23h5.2"/></svg><span>Two charges</span></button>
+        <button type="button" data-shape="sheets" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M5 13 12 4h23l-7 9zM5 26l7-9h23l-7 9z"/><path d="M17.4 8.5h5.2"/><path d="M17.4 21.5h5.2M20 18.9v5.2"/></svg><span>Two sheets</span></button>
+        <button type="button" data-shape="cable" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="5.5" rx="12" ry="3.6"/><path d="M8 5.5v19a12 3.6 0 0 0 24 0v-19"/><path d="M20 5.5v22" stroke-width="3.4"/></svg><span>Cable</span></button>
+      </div>
+
+      <div class="board">
+        <figure class="view" id="picture">
+          <div class="space"><canvas id="space" tabindex="0" role="img" aria-label="The charged shape and its electric field in 3D, with the probe. Drag to turn it, or use the arrow keys."></canvas>
+            <div id="through" hidden>
+              <p>Flux through <span id="through-what"></span></p>
+              <table>
+                <tbody>
+                  <tr class="more"><th>out</th><td id="f-out"></td></tr>
+                  <tr class="less"><th>in</th><td id="f-in"></td></tr>
+                  <tr><th>together</th><td id="f-net"></td></tr>
+                </tbody>
+              </table>
+              <p class="veil" id="flux-veil" hidden>What goes through it? First your prediction, in the task. <button type="button" class="unveil">Show me anyway</button></p>
+            </div>
+            <div class="far" role="group" aria-label="How far you see"><button type="button" id="nearer" aria-label="Closer">+</button><button type="button" id="further" aria-label="Further away">−</button><span class="sr" id="range" aria-live="polite"></span></div></div>
+          <div class="quick look" role="group" aria-label="Look from"><span>Look from</span> <button type="button" data-view="angle">an angle</button> <button type="button" data-view="side">the side</button> <button type="button" data-view="top">above</button> <button type="button" id="turn" aria-pressed="false">Turn it</button></div>
+          <div class="keys">
+            <button type="button" class="k-field" data-key="lines" aria-pressed="true">field lines</button>
+            <button type="button" class="k-field" data-key="arrows" aria-pressed="false">arrows</button>
+            <button type="button" class="k-other" data-key="volts" aria-pressed="false">potential</button>
+            <button type="button" class="k-fwd" data-key="pieces" aria-pressed="false">pieces</button>
+            <button type="button" data-key="slice" aria-pressed="false">one slice</button>
+          </div>
+          <p class="note" id="space-note" aria-live="polite"></p>
+        </figure>
+        <figure class="view of-height">
+          <figcaption><h2>The potential on your walk</h2><span class="note">the slope, downhill, is the field along your walk</span></figcaption>
+          <canvas id="graph-v" role="img" aria-label="The potential against the distance from the middle, with its slope at the probe"></canvas>
+        </figure>
+        <div class="set">
+          <section class="of-charge">
+            <h2 class="sr">Charge</h2>
+            <div class="knobs" id="knobs"></div>
+          </section>
+          <section class="of-probe">
+            <h2>Probe</h2>
+            <div class="knobs">
+              <div><label for="R">From the middle</label><span class="val"><i class="tex" data-tex="R"></i><input id="R" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="R-r" min="0" max="40" step="0.5" aria-label="From the middle"></div>
+              <div><label for="t">Angle from z</label><span class="val"><i class="tex" data-tex="\theta"></i><input id="t" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="t-r" min="0" max="40" step="5" aria-label="Angle from z"></div>
+            </div>
+            <table class="reads" id="probe-reads">
+              <tbody>
+                <tr class="e"><th><i class="tex" data-tex="E"></i> <small>field</small></th><td id="q-E"></td></tr>
+                <tr><th>points</th><td id="q-way"></td></tr>
+                <tr><th><i class="tex" data-tex="V"></i> <small>potential</small></th><td id="q-V"></td></tr>
+                <tr><th>twice as far away</th><td id="q-far"></td></tr>
+              </tbody>
+            </table>
+            <p class="veil" id="veil" hidden>What does it read? First your prediction, in the task. <button type="button" class="unveil" id="unveil">Show me anyway</button></p>
+          </section>
+          <figure class="view of-walk">
+            <figcaption><h2>The field on your walk</h2><span class="keys"><button type="button" class="k-plain" data-key="log" aria-pressed="false">log scales</button></span></figcaption>
+            <canvas id="graph-e" role="img" aria-label="The size of the electric field against the distance from the middle, with the probe, and two dashed curves to compare with"></canvas>
+          </figure>
+          <section class="of-surface">
+            <h2>Closed surface</h2>
+            <div class="quick" role="group" aria-label="Closed surface"><button type="button" data-surface="none">None</button> <button type="button" data-surface="ball">Sphere</button> <button type="button" data-surface="can">Cylinder</button> <button type="button" data-surface="box">Box</button> <button type="button" data-surface="balloon">Balloon</button> <button type="button" id="fit" aria-pressed="false">Through the probe</button></div>
+            <div class="knobs" id="surface-knobs" hidden>
+              <div><label for="size">Size</label><span class="val"><i class="tex" data-tex=""></i><input id="size" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="size-r" min="0" max="40" step="0.5" aria-label="Size"></div>
+              <div><label for="x">Sideways</label><span class="val"><i class="tex" data-tex="x"></i><input id="x" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="x-r" min="0" max="40" step="0.5" aria-label="Sideways"></div>
+              <div><label for="z">Up</label><span class="val"><i class="tex" data-tex="z"></i><input id="z" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="z-r" min="0" max="40" step="0.5" aria-label="Up"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <p class="small">★ the ones to remember. A tick means that the lab and the equation agree within 0.2%. (13.2) is equation 2 of lecture 13, as on its cheat sheet. In empty space, <span class="tex" data-tex="\mathbf{D}=\varepsilon_0\mathbf{E}"></span> and <span class="tex" data-tex="1/4\pi\varepsilon_0=8.99\times10^{9}\;\text{V}\,\text{m/C}"></span></p>
+      </section>
+      <div class="how" id="how">
+        <h2>How to find a field with Gauss’s law</h2>
+        <ol>
+          <li>Turn the shape. If it looks the same, the field must look the same too. So where can it point?</li>
+          <li>Choose a closed surface where <i class="tex" data-tex="E"></i> has the same size wherever it goes through, and runs along the rest.</li>
+          <li>Count the charge inside, <i class="tex" data-tex="Q"></i>.</li>
+          <li>Divide by <i class="tex" data-tex="\varepsilon_0"></i> and by the area that the field goes through.</li>
+        </ol>
+        <details><summary>Which surface for which charge?</summary>
+        <table class="fits">
+          <thead><tr><th>charge</th><th>surface</th><th>area</th><th>field falls as</th></tr></thead>
+          <tbody>
+            <tr><th>point, ball</th><td>a sphere</td><td><i class="tex" data-tex="4\pi R^2"></i></td><td><i class="tex" data-tex="1/R^2"></i> outside</td></tr>
+            <tr><th>long line</th><td>a cylinder</td><td><i class="tex" data-tex="2\pi r h"></i></td><td><i class="tex" data-tex="1/r"></i></td></tr>
+            <tr><th>flat sheet</th><td>a flat box</td><td>two lids</td><td>it doesn’t</td></tr>
+          </tbody>
+        </table></details>
+      </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Walk out</button>
+        <button type="button" class="step" id="left" aria-label="Probe further in">‹</button>
+        <label class="scrub"><span class="sr">Distance of the probe from the middle</span><input type="range" id="walk" min="0" max="40" step="0.5"></label>
+        <button type="button" class="step" id="right" aria-label="Probe further out">›</button>
+        <output id="walk-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"shape":"point"}' data-guess="A half|A quarter|An eighth" data-right="1" data-why="That’s right for a long line, whose lines can’t spread up and down.||The distance counts three times in a volume. But the lines go through an area, and there it counts twice.">
+        <h3>Twice as far away</h3>
+        <p class="q">At 10 cm, the field of a 1 nC charge is 899 V/m. Predict: what’s left of it at 20 cm? Then drag the probe out, or use the slider.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A quarter: 225 V/m. The same lines go through every sphere around the charge. At twice the radius, a sphere has four times the area, so each square centimetre gets a quarter of the lines.</p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: twice as far away</p>
+      </li>
+      <li data-task='{"shape":"line"}' data-guess="A half|A quarter|An eighth" data-right="0" data-why="|That’s right for a point, whose lines also spread up and down. Here, they only spread sideways.|The lines would have to spread much faster. Here, they only spread sideways.">
+        <h3>A long line</h3>
+        <p class="q">This line has no end, and 5 nC sit on each metre. At 10 cm, its field is 899 V/m too. Predict: what’s left at 20 cm?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A half: 449 V/m. Look at it from above, and then from the side. The lines spread sideways, but not up or down. So they go through a cylinder, not a sphere, and at twice the radius a cylinder has only twice the area.</p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: a long line of charge</p>
+      </li>
+      <li data-task='{"shape":"sheet","t":0}' data-guess="A quarter|A half|All of it" data-right="2" data-why="That’s right for a point. Next to an endless sheet, the lines have nowhere to spread.|That’s right for a long line, whose lines spread sideways. Next to an endless sheet, they can’t even do that.|">
+        <h3>It never gets weaker</h3>
+        <p class="q">Now an endless flat sheet, with 16 nC on each square metre. At 10 cm, the field is 904 V/m. Predict: what’s left at 20 cm?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">All of it: 904 V/m, at every height. The lines stay parallel, because there’s no room to spread into. <span class="more">Go through to the other side (θ = 180°): the field is just as strong, and points the other way.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: why this field does not get weaker</p>
+      </li>
+      <li data-task='{"shape":"two","look":"side","R":0,"keys":"lines,slice","cover":"no"}' data-guess="Circles|A star|The same as from the side" data-right="1" data-why="A circle would have no beginning and no end. But these lines begin on the plus charge and end on the minus charge.||From the side, plus and minus are at different places. From above, one sits right behind the other.">
+        <h3>The same field, from above</h3>
+        <p class="q">This is the picture that every book shows: a plus and a minus charge, seen from the side, and only one slice of the field. Predict: what do the lines look like from straight above? Then switch off “one slice”, and look from above.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A star. The lines leave the plus charge in all directions around the axis, and bend down to the minus charge below it. <span class="more">On paper you see one slice. In space, that slice goes all the way round. Press “Turn it”, and watch.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-1">1</a>: fields in space</p>
+      </li>
+      <li data-task='{"shape":"line","l":40,"B":320,"R":160}' data-guess="A half|A quarter|All of it" data-right="1" data-why="That’s right close to the line, where it looks endless. From here it looks short.||Only the field of an endless sheet stays the same.">
+        <h3>Step back from a short line</h3>
+        <p class="q">This line is only 40 cm long, and the probe is 160 cm away. Predict: what’s left of its field at twice the distance? Then walk in, to 5 cm, and look at “twice as far away” again.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A quarter. From far away you can’t see that it’s a line. It’s like one point with all the charge, and its field falls as 1/R². <span class="more">At 5 cm it’s nearly a half (46%), as for an endless line. On the graph with log scales, you see one turn into the other.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: how a field weakens is geometry</p>
+      </li>
+      <li data-task='{"shape":"two","d":2,"B":20,"R":10,"t":0}' data-guess="A half|A quarter|An eighth" data-right="2" data-why="That’s right for a long line. Here, two fields nearly cancel.|That’s right for each charge alone. But the further away you are, the better the two cancel.|">
+        <h3>A plus right beside a minus</h3>
+        <p class="q">A plus and a minus charge, only 2 cm apart. At 10 cm, the field that’s left is 367 V/m. Predict: what’s left of it at 20 cm?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">About an eighth: 45 V/m. Each field alone falls to a quarter. But from further away, the two charges seem to sit closer together, so they cancel even better. <span class="more">This pair is a dipole, and its field falls as 1/R³. On the graph, it follows the lower dashed curve.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-14">14</a>: a peak beside a hole</p>
+      </li>
+      <li data-task='{"shape":"ring","R":0,"t":0,"keys":"lines,pieces"}' data-guess="0 V/m|899 V/m|More than 899 V/m" data-right="0" data-why="|All the pieces are 10 cm away, so together their fields have this size. But they point in different directions.|No piece is closer than 10 cm, so together they can’t give more than 899 V/m.">
+        <h3>In the middle of a ring</h3>
+        <p class="q">The probe is in the middle of a charged ring. All of the 1 nC is exactly 10 cm away. Predict: how strong is the field there? Then walk out along the axis. Where is it strongest?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Zero. For each piece of the ring there’s another one on the other side, which pushes just as hard the other way. <span class="more">On the axis, only the parts across the axis cancel. The field grows to 346 V/m at 7 cm, and then gets weaker. The potential in the middle isn’t zero: it’s 90 V.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: the field of any charge: add up the pieces</p>
+      </li>
+      <li data-task='{"shape":"shell","R":15,"cover":"lines"}' data-guess="0 V/m|The same as at the surface|More than at the surface" data-right="0" data-why="|Just outside the skin, it’s 899 V/m. But once you’re through it, the charge pushes from all sides, and the pushes cancel.|You’re closer to the near side. But there’s more charge on the far side.">
+        <h3>Inside a hollow ball</h3>
+        <p class="q">1 nC is spread over the skin of a hollow ball. Predict: what does the probe read when it’s inside, 5 cm from the middle? Then move it in.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Zero, and not only in the middle: it’s zero everywhere in the hollow. The near side pushes harder, but the far side has more charge, and the two cancel exactly. <span class="more">A closed surface inside has no charge in it. In lecture 15, the charge on a metal ball does this by itself.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-15">15</a>: no field inside a metal</p>
+      </li>
+      <li data-task='{"shape":"ball","R":10}' data-guess="Nothing|A quarter|A half" data-right="2" data-why="That’s right for the hollow ball. Here, there’s charge further in than the probe.|Only an eighth of the charge counts. But you’re also twice as close to the middle, and that gives four times as much.|">
+        <h3>Inside a filled ball</h3>
+        <p class="q">Now the 1 nC fills the whole ball evenly. At its surface, the field is 899 V/m. Predict: what’s left of it half-way to the middle, at 5 cm?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A half: 449 V/m. Only the charge further in than the probe counts, as if it all sat in the middle. That’s an eighth of the charge, at half the distance: ⅛ × 4 = ½. <span class="more">Outside, nobody can tell a filled ball from a hollow one, or from a point.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: let symmetry do the work</p>
+      </li>
+      <li data-task='{"shape":"point","S":"balloon","size":14,"R":30,"cover":"change"}' data-guess="It gets smaller|It stays the same|It gets larger" data-right="1" data-why="On the far side, the field does get weaker. But on the near side it gets stronger.||On the near side, the field does get stronger. But on the far side it gets weaker.">
+        <h3>Any shape, same flux</h3>
+        <p class="q">A dented balloon is around the charge, and 1 nC of flux goes through it. Predict: what happens to the flux when you pull the balloon to one side, with the charge still inside? Then drag the teal ring, or use “Sideways”.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It stays the same: 1 nC. Where the balloon is close to the charge, the field is strong, but the patch is small. <span class="more">Pull it further, until the charge is outside: now the flux in, at the pink tiles, is as large as the flux out, and together they’re zero.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: what does the flux count?</p>
+      </li>
+      <li data-task='{"shape":"two","S":"ball","size":20,"R":20,"t":0}' data-guess="Yes|No" data-right="1" data-why="The flux only says that as much goes in as comes out. The field itself can still be strong.|">
+        <h3>Zero flux, zero field?</h3>
+        <p class="q">The sphere holds +1 nC and −1 nC, so the flux through it is zero. Predict: is the field zero on the sphere as well? Then move the probe around it.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">No. At the top it’s 799 V/m. The flux only counts what goes out minus what comes in, and here the teal half and the pink half are equal. <span class="more">Gauss’s law is true for every closed surface. But it gives you the field only if the field has the same size wherever it goes through.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: zero flux or zero field?</p>
+      </li>
+      <li data-task='{"shape":"two","R":0,"t":0,"keys":"volts,lines"}' data-guess="0 V/m|About 900 V/m|About 1800 V/m" data-right="2" data-why="The height is zero, but not the slope. A small plus charge here is pushed by the plus, and pulled by the minus, in the same direction.|That’s one of the two charges alone. The other one adds just as much, in the same direction.|">
+        <h3>Height zero, but steep</h3>
+        <p class="q">Half-way between +1 nC and −1 nC, the potential is zero. Predict: how strong is the field there? Then make both charges +1 nC, and look again.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">About 1800 V/m, straight down. You’re at height zero, but on a steep slope between a peak and a hole. <span class="more">With two plus charges it’s the other way round: 180 V high, but level ground, and no field. The field isn’t the height. It’s the slope.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-14">14</a>: the field is the slope</p>
+      </li>
+      <li data-task='{"shape":"cable","R":10,"S":"can","size":15,"cover":"lines"}' data-guess="More than inside|A little|Nothing" data-right="2" data-why="Further from the wire, the field can only get weaker. And the shield has minus charge.|Without the shield, it would be 300 V/m. But the shield’s charge cancels the wire’s.|">
+        <h3>Why a cable keeps its field inside</h3>
+        <p class="q">A wire with +5 nC on each metre, in a round shield with −5 nC on each metre. Between them, at 10 cm, the field is 899 V/m. Predict: what does the probe read outside, at 30 cm? Then move it there, and make the cylinder larger than the shield, too.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Nothing. Once the cylinder is around the whole cable, it goes grey: it has as much minus as plus in it. And because everything is round, the field can’t point out here and in there. <span class="more">It’s zero everywhere outside. Inside, the shield adds nothing, so you see the line’s 1/r. That’s the field of the coaxial cable that this course began with.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-13">13</a>: the line again, with a cylinder</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The probe adds up pieces.</strong> For every place of the probe, the lab cuts the charge into up to a few thousand pieces, and adds up their fields with Coulomb’s law, and their potentials too. The flux is added up from thousands of places on the closed surface, and the charge inside is counted separately. The lines, the graphs and the flux need the field at very many places, so there the lab uses finished formulas. They agree with the pieces to better than one part in ten thousand.</p>
+      <p><strong>Read the picture with care.</strong> There’s field between the lines as well. Lines stop at the edge of what you see, but in nature they go on. Very long arrows are cut short, and very short ones are drawn a little longer. The potential is zero far away. Endless shapes have no “far away”, so there it comes from a formula that counts from 1 m away from a line, from the sheet, or from the shield.</p>
+      <p><strong>Left out:</strong> materials (everything is in empty space), charges that move by themselves, as in a metal, and the thickness of lines and sheets.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/field-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/field-view.js"></script>
+<script src="../assets/field-lab.js"></script>
+</body>
+</html>

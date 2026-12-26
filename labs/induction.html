@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 8: Induction</title>
+<meta name="claude:search" content="Interactive 3D lab on electromagnetic induction, part of the Applied Electromagnetics lecture course. Students push a magnet through a coil with their own hand, drop it down a copper pipe, switch a battery at a transformer, slide a bar along two rails and turn a loop in a field. The flux and the voltage are drawn over the same time, and every reading is compared with the law of Faraday. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Move a magnet through a coil with your own hand, and see the flux and the voltage together. With a transformer, a sliding bar and a generator.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 8: Induction">
+<meta property="og:description" content="Move a magnet through a coil, and see the voltage follow the slope of the flux.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/induction.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_08_induction.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields induct" id="lab">
+    <header>
+      <h1>Lab 8: Induction</h1>
+      <p>Change a flux, and get a voltage. Take the magnet with your mouse or finger, and move it yourself. With Faraday’s law from <a href="../#lecture-20">lecture 20</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="Experiment">
+        <button type="button" data-shape="push" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M22 4c3 0 5 5 5 11s-2 11-5 11-5-5-5-11 2-11 5-11zM27 4c3 0 5 5 5 11s-2 11-5 11M32 4c3 0 5 5 5 11s-2 11-5 11"/><path class="full" d="M3 11h20v8H3z"/><path d="M13 11v8"/></svg><span>Push a magnet</span></button>
+        <button type="button" data-shape="drop" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M11 12v15c0 1.700 4 3 9 3s9-1.300 9-3V12"/><path d="M11 12c0-1.700 4-3 9-3s9 1.300 9 3-4 3-9 3-9-1.300-9-3z"/><path class="full" d="M16.500 1h7v11h-7z"/><path d="M20 18v7M17 22l3 3.500 3-3.500"/></svg><span>Drop a magnet</span></button>
+        <button type="button" data-shape="coils" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M9 4h22v22H9zM15 10h10v10H15z"/><path d="M7 9h10M7 13h10M7 17h10M7 21h10M23 12h10M23 18h10" stroke-width="2.4"/></svg><span>Two coils</span></button>
+        <button type="button" data-shape="rails" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 6h34M3 24h34M3 6v5l-2 1.500 4 2.500-4 2.500 2 1.500v5"/><path d="M22 2v26" stroke-width="3.600"/><path d="M26 15h9M31.500 11.500 35 15l-3.500 3.500"/></svg><span>Slide a bar</span></button>
+        <button type="button" data-shape="loop" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M13 6h14v15H13z" stroke-width="2.600"/><path d="M20 21v8M20 6V2"/><path d="M31 9c4 2 4 8 0 10M31 19l.5-4M31 19l4-.5"/><path d="M2 7v14M7 7v14"/></svg><span>Turn a loop</span></button>
+      </div>
+
+      <div class="board">
+        <div class="do">
+          <h2 class="sr">What moves, and how</h2>
+          <div class="quick" id="ways" role="group" aria-label="How it moves"></div>
+          <div class="knobs" id="main"></div>
+        </div>
+        <figure class="view" id="picture">
+          <div class="space"><canvas id="space" tabindex="0" role="img" aria-label="The experiment in 3D, with a voltmeter. Drag to turn it, or use the arrow keys. Drag the magnet, the bar or the loop to move it yourself."></canvas>
+            <div class="far" role="group" aria-label="How far you see"><button type="button" id="nearer" aria-label="Closer">+</button><button type="button" id="further" aria-label="Further away">−</button></div></div>
+          <div class="quick look" role="group" aria-label="Look from"><span>Look from</span> <button type="button" data-view="angle">an angle</button> <button type="button" data-view="side">the side</button> <button type="button" data-view="other">the right</button> <button type="button" id="turn" aria-pressed="false">Turn it</button></div>
+          <div class="keys">
+            <button type="button" class="k-blue" data-key="lines" aria-pressed="true">field lines</button>
+            <button type="button" class="k-skin" data-key="flux" aria-pressed="true">flux</button> <span class="k-pink" id="minus">against n̂</span>
+            <button type="button" class="k-field" data-key="swirl" aria-pressed="false">electric field</button>
+            <button type="button" class="k-pale" data-key="own" aria-pressed="false">the current’s own field</button>
+          </div>
+          <p class="note" id="space-note" aria-live="polite"></p>
+        </figure>
+        <figure class="view of-time">
+          <figcaption><h2>Flux and voltage</h2><button type="button" id="fit" hidden>Fit the scale</button><button type="button" id="keep" aria-pressed="false">Keep this run</button></figcaption>
+          <canvas id="graph-f" role="img" aria-label="The magnetic flux against time, with its slope at the present moment"></canvas>
+          <canvas id="graph-v" role="img" aria-label="The voltage against time. At every moment, it is minus the number of turns times the slope of the flux"></canvas>
+          <p class="note" id="link"></p>
+          <p class="veil" id="veil" hidden>First your prediction, in the task. <button type="button" id="unveil">Show me anyway</button></p>
+        </figure>
+        <details class="set" id="more">
+          <summary>More settings</summary>
+          <div class="knobs" id="knobs"></div>
+        </details>
+        <details class="now" id="now">
+          <summary>All readings, right now</summary>
+          <table class="reads" id="reads"></table>
+        </details>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="all-eq"><summary>All equations</summary><ol id="more-eq"></ol></details>
+        <p class="small">★ the one to remember. A tick means that the lab and the equation agree within 0.2%. (20.1) is equation 1 of lecture 20, as on its cheat sheet. 1 V is 1 Wb each second, and 1 Wb is 1 T times 1 m².</p>
+      </section>
+      <details class="how" id="how">
+        <summary>How to find a voltage, and its direction</summary>
+        <ol>
+          <li>Choose a side of the coil, <i class="tex" data-tex="\hat{\mathbf{n}}"></i>. Point your right thumb along it: your fingers show the positive way around.</li>
+          <li>Count the flux <i class="tex" data-tex="\Phi"></i> through one turn. Field along <i class="tex" data-tex="\hat{\mathbf{n}}"></i> counts as plus.</li>
+          <li>How fast does <i class="tex" data-tex="\Phi"></i> change? That’s the slope of its curve. Multiply by the turns, <i class="tex" data-tex="N"></i>, and turn the sign round.</li>
+          <li>Check the direction with Lenz: the current’s own field tries to keep the flux as it was.</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th>what changes</th><th>for example</th><th>how large the voltage is</th></tr></thead>
+          <tbody>
+            <tr><th>the field</th><td>magnet and coil, transformer</td><td><i class="tex" data-tex="N\,\frac{d\Phi}{dt}"></i>, and <i class="tex" data-tex="\frac{V_1}{V_2}=\frac{N_1}{N_2}"></i></td></tr>
+            <tr><th>the size</th><td>a sliding bar</td><td><i class="tex" data-tex="u\,B_0\,\ell"></i></td></tr>
+            <tr><th>the angle</th><td>a generator</td><td><i class="tex" data-tex="N\!A\,\omega B_0\sin\alpha"></i></td></tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Play</button>
+        <button type="button" class="step" id="left" aria-label="A moment earlier">‹</button>
+        <label class="scrub"><span class="sr">Time</span><input type="range" id="time" min="0" max="1000" step="1"></label>
+        <button type="button" class="step" id="right" aria-label="A moment later">›</button>
+        <output id="time-out"><b id="clock-out"></b> <small id="slow"></small></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All twelve tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"shape":"push","way":"out","cover":"volt","hold":2.5}' data-guess="A steady voltage|Nothing at all|A voltage that slowly fades" data-right="1" data-why="That’s what a battery does. But a battery uses something up, and here nothing happens.||Nothing changes here, so there’s nothing that could fade.">
+        <h3>A strong magnet rests in a coil</h3>
+        <p class="q">The magnet rests in a coil of 100 turns, and 0.306 mWb go through each turn. Predict: what does the voltmeter show? Then the magnet is pulled out.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Nothing. A steady flux gives no voltage, however large it is. <span class="more">Only the change counts: when the magnet leaves at 1 m/s, the needle kicks to 1.34 V, and it’s all over after a few hundredths of a second.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: a strong magnet rests in a coil</p>
+      </li>
+      <li data-task='{"shape":"push","way":"out","at":1,"cover":"no","keep":true,"open":"more all-eq","then":{"u":2}}' data-guess="Twice as high, and twice the area|Twice as high, and the same area|The same height, and half the area" data-right="1" data-why="It is twice as high. But the flux is also gone in half the time.||The same flux has to go in half the time, so its slope must be steeper.">
+        <h3>Twice as fast</h3>
+        <p class="q">At 1 m/s, the kick reaches 1.34 V, and its area is 30.2 mV·s. Predict: what does it look like at 2 m/s?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Twice as high, 2.68 V, but it lasts only half as long. So the area stays the same, 30.2 mV·s. <span class="more">The area is the number of turns times the flux that was lost, and the speed isn’t in it. Try 200 turns, too: then the height and the area both double. The lecture says 31 mV·s. The lab stops 8 cm away, where 0.003 mWb are still left in each turn.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: twice as fast</p>
+      </li>
+      <li data-task='{"shape":"push","way":"out","own":true,"cover":"volt","stop":0.3}' data-guess="To the left, against the magnet’s field|To the right, like the magnet’s field|The current makes no field of its own" data-right="1" data-why="That’s right while you push the magnet in. The current works against the change, not against the field.||Every current has a field around it. In a coil, it runs along the axis.">
+        <h3>Which way does the current run?</h3>
+        <p class="q">The magnet’s field in the coil points to the right, and you pull the magnet out to the left. A current starts to run. Predict: which way does its own field point, inside the coil?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">To the right. The flux to the right falls, and the current tries to hold it up. <span class="more">For that, it runs anticlockwise, seen from the right. Press “the right” to see it. Or point your right thumb to the right: your fingers show the way. Push the magnet back in, and the current turns round. That’s Lenz’s law, and the minus sign.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: Lenz’s law: the minus sign</p>
+      </li>
+      <li data-task='{"shape":"push","way":"through","cover":"volt"}' data-guess="One large kick|Two kicks, both the same way|Two kicks, opposite ways" data-right="2" data-why="The flux is largest in the middle. But there, it neither grows nor falls.|The flux first grows, and then it falls. So the slope changes its sign.|">
+        <h3>Right through the coil</h3>
+        <p class="q">Now the magnet goes in at one side, and comes out at the other. The blue curve shows the flux. Predict: what does the voltage look like?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Two kicks, opposite ways: −1.34 V while the flux grows, and +1.34 V while it falls. <span class="more">In the middle, the flux is at its largest, and the voltage is zero. The two areas cancel, because in the end the flux is back where it began.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: count the change: magnetic flux</p>
+      </li>
+      <li data-task='{"shape":"push","way":"out","bare":true,"swirl":true,"cover":"volt","stop":0.3}' data-guess="Nothing|The electric field, still in rings|An electric field from a plus to a minus" data-right="1" data-why="The wire only shows that something pushes. The push doesn’t come from the wire.||There’s no charge here at all, so the lines have nowhere to begin or end.">
+        <h3>The wire is gone</h3>
+        <p class="q">The magnet leaves again. But now the coil is gone, and there’s only a dashed circle in empty space. Predict: what’s left of the induction?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">The electric field, in rings around the axis. It never needed the wire. <span class="more">When there’s a wire, this field pushes the charges in it, and the voltmeter shows what they gain on their way around. Here, one trip around the circle gives 14.5 mV just now. With charges at rest, that sum was always zero. So this field has no hills and no valleys, and its lines close on themselves.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: an electric field in closed rings</p>
+      </li>
+      <li data-task='{"shape":"drop","way":"coil","R":"open","cover":"all"}' data-guess="Yes, because there’s a voltage in it|Yes, copper always brakes a magnet|No" data-right="2" data-why="There is a voltage, up to 1.78 V. But with open ends, no current can run, and only a current pushes back.|Copper isn’t magnetic. What brakes a magnet is a current in the copper.|">
+        <h3>Does an open coil brake?</h3>
+        <p class="q">A magnet falls through a coil whose two ends aren’t connected. A stone falls beside it. Predict: does the coil brake the magnet?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">No. The magnet is through after 181 ms, side by side with the stone. There’s a voltage, but no current, and so no push. <span class="more">Now press “Keep this run” and close the coil with 0.5 Ω: the magnet needs 238 ms, and the energy that it’s missing is heat in the wire.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: a magnet falls through a copper pipe</p>
+      </li>
+      <li data-task='{"shape":"drop","way":"pipe","cover":"all"}' data-guess="About ¼ s, like a stone|About ½ s|About 4 s" data-right="2" data-why="Copper isn’t magnetic, so at rest there’s no push at all. But this magnet moves.|The brake is much stronger than that: the copper is thick, so its resistance is tiny.|">
+        <h3>Down a copper pipe</h3>
+        <p class="q">A stone falls through 30 cm of pipe in ¼ s. Predict: how long does a strong magnet take in a copper pipe, without touching it?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">About 4 s. Each ring of copper is a closed coil of one turn, and the currents in the rings hold the magnet back. <span class="more">The currents below the magnet push it up, and those above it pull it back. At 7.2 cm/s they carry its whole weight, and it stops speeding up. It never stops, because without speed there’d be no current.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: a magnet falls through a copper pipe</p>
+      </li>
+      <li data-task='{"shape":"coils","way":"battery","cover":"volt"}' data-guess="It rests at 1.2 V|It kicks, and goes back to zero|It never moves: the coils don’t touch" data-right="1" data-why="At first it does show 1.2 V. But with a battery, the flux soon stops growing.||The wires don’t touch, but the flux in the iron goes through both coils.">
+        <h3>A battery at one coil</h3>
+        <p class="q">Coil 1 has 500 turns and gets a battery of 12 V, through 1000 Ω. Coil 2 has 50 turns and a voltmeter. The switch is on for 150 ms. Predict: what does the voltmeter do while the switch is on?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It kicks to −1.2 V, and goes back to zero, although the battery is still on. A steady current makes a steady flux, and that gives nothing. <span class="more">When the switch goes off, the flux falls, and the needle kicks the other way. So a transformer needs a voltage that keeps changing. The current of coil 1 climbs slowly, because coil 1 feels its own flux, too: its voltage V₁ = −L dI₁/dt works against the battery.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: change the field: the transformer</p>
+      </li>
+      <li data-task='{"shape":"coils","way":"socket","RL":8,"cover":"all"}' data-guess="0.08 Ω|8 Ω|80 Ω|800 Ω" data-right="3" data-why="You divided by 100. Think of a small current at a high voltage: is that many ohms, or few?|The numbers of turns change the voltage and the current, so their ratio changes, too.|The voltage is ten times larger. But the current is also ten times smaller, so the ratio changes twice.|">
+        <h3>How many ohms does the socket feel?</h3>
+        <p class="q">A socket gives 120 V to coil 1, with 500 turns. Coil 2 has 50 turns, and a lamp of 8 Ω. Predict: how many ohms does the socket feel?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">800 Ω. The voltage is ten times larger on its side, and the current ten times smaller. <span class="more">The lamp gets 12 V, takes 1.5 A, and so 18 W. The socket gives the same 18 W at 120 V, so its current is only 0.15 A. 120 V divided by 0.15 A is 800 Ω: the resistance goes with the square of the turns, 10² = 100.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: how many ohms does the socket feel?</p>
+      </li>
+      <li data-task='{"shape":"rails","way":"push","at":0.5,"cover":"no","keep":true,"open":"all-eq","then":{"u":4}}' data-guess="As much as before|Twice as much|Four times as much" data-right="2" data-why="Twice the speed gives twice the voltage. Somebody has to pay for that.|The voltage doubles. But then the current doubles too, and with it the push on the bar.|">
+        <h3>Who pays for the current?</h3>
+        <p class="q">You push a bar along two rails, at 2 m/s. It makes 0.2 V and a current of 2 A. The field pushes back with 0.2 N, so your hand gives 0.4 W. Predict: how much at 4 m/s?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Four times as much, 1.6 W. The push doubles to 0.4 N, and you work against it at twice the speed. <span class="more">All of it ends up as heat in the resistor. The needle shows a minus, because the current runs against the arrow “plus”. Now set the speed back to 2 m/s, and choose “Let it go”: without your hand, the bar runs out of energy after about 1 m.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: who pays for the current?</p>
+      </li>
+      <li data-task='{"shape":"loop","cover":"volt","stop":0.625}' data-guess="When it faces the field, with the largest flux|When it’s edge-on, with no flux|Half-way between, at 45°" data-right="1" data-why="It’s the change that counts. At its largest, the flux neither grows nor falls.||There’s some flux there, and some change. But where is the blue curve steepest?">
+        <h3>Turn a loop</h3>
+        <p class="q">A loop turns in an even field, 60 times a second. The blue curve shows its flux. Predict: at which moment is the voltage largest?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">When it’s edge-on, as it is now. There’s no flux through it, but this is where the flux changes fastest: 1.51 V. <span class="more">You can see it from the wires, too: the two upright sides move straight across the field. When the loop faces the field, they slide along it, and the voltage is zero. Now try 120 turns a second: the voltage is twice as high, and it comes twice as often. With 113 turns of wire, it’s 170 V at the peak. That’s a socket with 120 V.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: change the angle: the generator</p>
+      </li>
+      <li data-task='{"shape":"rails","way":"push","U":0.3,"cover":"volt","open":"more"}' data-guess="It pushes the bar on|It holds the bar back|It does nothing" data-right="0" data-why="|That’s right without the battery, or with a weaker one. Here the battery is stronger, so the current runs its way.|That would need equal voltages: 0.2 V against 0.2 V, and no current.">
+        <h3>Motor or generator?</h3>
+        <p class="q">The bar slides at 2 m/s again, and makes 0.2 V. But now a battery of 0.3 V pushes against it. Predict: what does the field do to the bar?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It pushes it on, with 0.1 N. The battery is stronger, so the current runs its way. That’s a motor. <span class="more">The current is (0.3 V − 0.2 V) ÷ 0.1 Ω = 1 A. Now set the battery to 0.1 V: the bar is stronger, the current turns round, and you have to push. That’s a generator. It’s the same machine.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-20">20</a>: motor or generator?</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>Two ways to one number.</strong> The flux of the magnet is added up over the area of a turn, in thin rings, moment by moment. Its slope comes from two moments close together. The voltmeter takes another way: it adds up the push on the charges along the wire. When the magnet moves, that’s the electric field around it. The lab gets it from the magnet’s <b>B</b> at the wire and the magnet’s speed. When a wire moves, it’s <b>u</b> × <b>B</b>. Nothing in the lab makes the two agree. That they do is Faraday’s law. The two coils have only one way: the flux is stepped through time, and coil 2 feels its steps.</p>
+      <p><strong>Slowed down, and to scale.</strong> The kick of a magnet lasts about 20 ms, so the clock runs slower, and says how much. The needle, the graphs and the arrows keep their scale, so that twice the voltage looks twice as large. They only change to a larger one when they have to. When you move something by hand, it’s real time, the scale is finer, and the graphs show your last 4 seconds.</p>
+      <p><strong>The magnet</strong> is a rod with 1.2 T, 4 cm long and 2 cm thick, and weighs 94 g. The coil is 1 cm long. The bar weighs 50 g. The copper pipe is 30 cm long and 2.2 cm wide inside. In the circuit of the battery there are 1000 Ω, and when the switch goes off, a wire takes the battery’s place.</p>
+      <p><strong>Left out:</strong> the flux that the current itself makes. With 100 turns and 10 Ω, it would delay the current by only 0.04 ms, but with more turns and less resistance it would matter, and then the lab says so. Also friction, air, the turning of a falling magnet, the resistance of the wire of the coils, the field that the iron lets out, and, at the socket, the small current that magnetizes the iron.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/induction-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/induction-view.js"></script>
+<script src="../assets/induction-lab.js"></script>
+</body>
+</html>

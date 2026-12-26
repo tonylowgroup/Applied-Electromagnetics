@@ -47,6 +47,12 @@ nav span a{margin-left:clamp(14px,2.4vw,30px)}
 
 .lab-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,4vw,60px);align-items:center;margin-top:32px}
 .lab-row img{border-radius:12px;border:1px solid var(--rule)}
+.lab-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 26px;margin-top:26px}
+.lab-card{display:grid;align-content:start;gap:6px;color:var(--ink);text-decoration:none}
+.lab-card img{border-radius:10px;border:1px solid var(--rule);margin-bottom:4px}
+.lab-card b{font-size:19px;line-height:1.25}
+.lab-card span{color:var(--soft);font-size:16px;line-height:1.4}
+.lab-card:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--amber)}
 
 .sheets{background:#f4f4f4;color:var(--dark)}
 .sheets :focus-visible,.maxwell :focus-visible{outline-color:#1558b8}
