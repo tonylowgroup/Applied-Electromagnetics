@@ -9,14 +9,15 @@ const LabKit = (() => {
   const neat = s => s.replace('-', '−');
   const round3 = v => { const a = Math.abs(v); return a < 1e-7 ? '0' : v.toFixed(a >= 99.95 ? 0 : a >= 9.995 ? 1 : a >= 0.9995 ? 2 : 3); };
   const plain = (v, d = 3) => String(Number(v.toFixed(d)));      // no zeros at the end: 0.5, 12.5
+  const digits = v => { const a = Math.abs(v); return a >= 99.95 && a < 1000 ? plain(v, 1) : round3(v); };   // as set by hand: 112.5 stays 112.5
   const inf = f => v => v === Infinity ? '∞' : v === -Infinity ? '−∞' : neat(f(v));
-  const unit = { V: inf(v => round3(v) + ' V'), mA: inf(v => round3(v * 1e3) + ' mA'), mW: inf(v => round3(v * 1e3) + ' mW'), mW1: inf(v => plain(v * 1e3, 1) + ' mW'), ohm: inf(v => round3(v) + ' Ω'), m: inf(v => plain(v, 2) + ' m'),
+  const unit = { V: inf(v => round3(v) + ' V'), mA: inf(v => round3(v * 1e3) + ' mA'), mW: inf(v => round3(v * 1e3) + ' mW'), mW1: inf(v => plain(v * 1e3, 1) + ' mW'), ohm: inf(v => digits(v) + ' Ω'), m: inf(v => plain(v, 2) + ' m'),
     none: inf(v => plain(v)), ratio: inf(v => v > 1000 ? 'over 1000' : round3(v)), ns: inf(v => round3(v * 1e9) + ' ns'), percent: inf(v => plain(v * 100, 2) + '%') };
   const ohms = z => {
     const big = Math.hypot(...z);
     if (!(big < 1e5)) return '∞';
     const [r, x] = z.map(v => Math.abs(v) < 2e-3 * big || Math.abs(v) < 1e-3 ? 0 : v);
-    if (!x) return neat(round3(r)) + ' Ω';
+    if (!x) return neat(digits(r)) + ' Ω';
     return (r ? neat(round3(r)) + (x < 0 ? ' − j' : ' + j') : x < 0 ? '−j' : 'j') + round3(Math.abs(x)) + ' Ω';
   };
 
@@ -218,6 +219,6 @@ const LabKit = (() => {
     if (grab) c.addEventListener('touchstart', e => { if (e.touches.length === 1 && grab(...place(e.touches[0]))) { sure = true; e.preventDefault(); } }, { passive: false });
   };
 
-  return { $, INK, neat, round3, plain, unit, ohms, angle, real, polar, series, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
+  return { $, INK, neat, round3, digits, plain, unit, ohms, angle, real, polar, series, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
     drawArrows, extremes, listEquations, compare, fit, texOnPage };
 })();

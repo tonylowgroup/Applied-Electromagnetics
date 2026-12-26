@@ -2,7 +2,7 @@
 // All physics is in match-engine.js: `lab` is the lab, `p` holds what the equations predict. Drawing and text: lab-kit.js.
 {
   const E = MatchEngine, { DT, DZ, L1, F0 } = E;
-  const { $, INK, neat, round3, plain, unit, ohms, angle, real, polar, series, put, fill, f_, e_, n_, par, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
+  const { $, INK, neat, round3, digits, plain, unit, ohms, angle, real, polar, series, put, fill, f_, e_, n_, par, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
     extremes, listEquations, compare, fit, texOnPage } = LabKit;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const DARK = '#191a1d', AMBER = '#ffb347', PLASTIC2 = '#2c5a63';
@@ -74,10 +74,10 @@
       fill(bar);
       bar.setAttribute('aria-valuetext', neat(String(s[key])) + (key === 'l' || key === 'd' ? ' metres' : key === 'f' ? ' megahertz' : ' ohms'));
     }
-    $('design-is').innerHTML = `<b>${waves(s.l)}</b> long${s.f === 100 ? '' : ` at ${plain(s.f)} MHz`}, with <b>${plain(s.Z02 / s.Z01, 2)} ×</b> line 1’s impedance`;
+    $('design-is').innerHTML = `<b>${waves(s.l)}</b> long${s.f === 100 ? '' : ` at ${plain(s.f)} MHz`}, with <b>${plain(s.Z02 / s.Z01, 2)} ×</b> line 1’s impedance`;
     const size = p.L ? round3(p.L * 1e9) + ' nH' : p.C ? round3(p.C * 1e12) + ' pF' : '';
-    $('load-is').innerHTML = (s.XL ? `The load is <b>${series(s.RL, s.XL)} Ω</b> at 100 MHz: a resistor in series with a ${partName()} of ${size}.` : `The load is a resistor of <b>${plain(s.RL)} Ω</b>.`)
-      + (s.d ? ` Line 2 ends at B, ${plain(s.d, 2)} m before the load. In between is more of line 1’s cable.` : ' Line 2 ends right at the load.');
+    $('load-is').innerHTML = (s.XL ? `The load is <b>${series(s.RL, s.XL)} Ω</b> at 100 MHz: a resistor in series with a ${partName()} of ${size}.` : `The load is a resistor of <b>${plain(s.RL)} Ω</b>.`)
+      + (s.d ? ` Line 2 ends at B, ${plain(s.d, 2)} m before the load. In between is more of line 1’s cable.` : ' Line 2 ends right at the load.');
     $('f-home').disabled = s.f === 100;
   }
   // The settings are kept in the address, so that a link opens the lab with the same design.
@@ -336,10 +336,10 @@
   }
   function writeDrift() {
     const back = 1 - p.share, half = plain(s.f), at = f => E.share({ ...s, f: f * 1e6 });
-    let words = `At ${half} MHz, line 2 is ${waves(s.l)} long, and ${pc(back)} of the power goes back.`;
+    let words = `At ${half} MHz, line 2 is ${waves(s.l)} long, and ${pc(back)} of the power goes back.`;
     if (at(100) > 0.99) {
       let a = 100, b = 100; while (a > 20 && at(a - 0.5) >= 0.99) a -= 0.5; while (b < 320 && at(b + 0.5) >= 0.99) b += 0.5;
-      words += ` This design lets at least 99% through from ${Math.ceil(a)} to ${Math.floor(b)} MHz.`;
+      words += ` This design lets at least 99% through from ${Math.ceil(a)} to ${Math.floor(b)} MHz.`;
     }
     $('drift-text').textContent = 'Every length is cut for one frequency. If the source changes, the wavelength changes, and the lengths are no longer right. ' + words;
   }
@@ -369,7 +369,9 @@
   let lines = [];
   const c2 = a => `\\textcolor{#0b6e5c}{${a}}`, Z02 = c2('Z_{02}'), Gin = e_('\\Gamma_{\\rm in}'), V0 = f_('|V_0^+|');
   const num = v => neat(plain(Number(round3(v)))).replace('−', '-'), deg = x => plain(x * 180 / Math.PI, 1) + '^\\circ';
-  const cx = z => { const [r, x] = z.map(v => Math.abs(v) < 2e-3 * E.size(z) ? 0 : v); return series(Number(round3(r)), Number(round3(x)), '-'); };
+  // Three digits are enough for a result, but a value set by hand stays as it is: 112.5
+  const typed = v => Number(Math.abs(10 * v - Math.round(10 * v)) < 1e-6 ? digits(v) : round3(v));
+  const cx = z => { const [r, x] = z.map(v => Math.abs(v) < 2e-3 * E.size(z) ? 0 : v); return series(typed(r), typed(x), '-'); };
   const through = (Z, zs, z, x, name, sym, len) => { // equation 6.2, or 6.4 for a quarter wavelength
     const wrap = z[1] && Math.abs(z[1]) > 2e-3 * E.size(z) ? `(${cx(z)})` : cx(z), quarter = Math.abs(Math.cos(x)) < 1e-6;
     return [`${name}=${Z}\\,\\frac{${sym}+j${Z}\\tan\\beta ${len}}{${Z}+j${sym}\\tan\\beta ${len}}`, quarter ? `\\to\\frac{${Z}^2}{${sym}}=\\frac{${zs}^2}{${cx(z)}}\\ \\text{as }\\tan${deg(x)}\\to\\infty` : `=${zs}\\,\\frac{${cx(z)}+j${zs}\\tan${deg(x)}}{${zs}+j${wrap}\\tan${deg(x)}}`];

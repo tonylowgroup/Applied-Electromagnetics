@@ -29,12 +29,16 @@ nav.wide{position:static;padding-inline:max(2.6vw,18px,calc((100vw - 1440px)/2))
 .switch input:checked+span{background:var(--amber);border-color:var(--amber);color:var(--dark)}
 .switch input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .knobs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px clamp(14px,1.6vw,26px)}
-.knobs>div{display:grid;gap:4px}
-.knobs label{font-size:15px;line-height:1.25;color:var(--soft)}
-.val{display:flex;align-items:center;gap:7px;color:var(--soft)}
-.val .tex{flex:none;padding:0;font-size:19px;line-height:1.2;color:var(--ink)}
-.val em{font-style:normal}
-.val input{flex:1;width:4.2em;height:44px;padding:4px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:750 17px/1 "Nunito Sans","Avenir Next",Avenir,system-ui,sans-serif;text-align:right}
+/* One setting: its symbol and name, the number with its unit, and the slider. The whole name shows where there is room. */
+.knobs>div{container-type:inline-size;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 6px;align-items:baseline}
+.knobs label{grid-area:1/2/auto/-1;font-size:15px;line-height:1.25;color:var(--soft);white-space:nowrap}
+.knobs .more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (min-width:192px){.knobs .more{position:static;width:auto;height:auto;clip-path:none}}
+.val{display:contents;color:var(--soft)}
+.val .tex{grid-area:1/1;padding:0;font-size:19px;line-height:1.2;color:var(--ink)}
+.val em{grid-area:2/3;font-style:normal}
+.knobs [type=range]{grid-area:3/1/auto/-1}
+.val input{grid-area:2/1/auto/3;width:100%;height:44px;padding:4px 5px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:750 17px/1 "Nunito Sans","Avenir Next",Avenir,system-ui,sans-serif;text-align:right}
 .val input:hover,.val input:focus{border-color:var(--ink)}
 .knobs input:disabled{opacity:.4;cursor:default}
 #load-is{margin:-6px 0 0;max-width:none;line-height:1.4}
@@ -160,7 +164,8 @@ details p{margin-top:.3em}
 @media(max-width:680px){
   .knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
   .knobs .long{grid-column:1/-1}
-  .val input{width:100%}
+  .res,.chip{font-size:15px}
+  .chip{gap:4px;padding-left:8px}
   #cable{height:300px}
   #bounce{height:330px}
   .probe span{display:none}
@@ -179,12 +184,13 @@ details p{margin-top:.3em}
 .match .paper-sheet{grid-row:1/7}
 .match .set{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
 .group{margin:0;border:0;padding:2px 14px 6px 0;display:grid;gap:8px;align-content:space-between}
-.group.yours{background:#1f2f30;border-radius:12px;padding:12px 16px 8px}
+.group.yours{background:#1f2f30;border-radius:12px;padding:12px 14px 8px}
 .group legend{float:left;width:100%;padding:0;font-size:17px;font-weight:800}
 .group.yours legend{color:var(--teal)}
-.match .knobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
-.match .set .val input{width:100%;flex:1 1 40px}
-.match .set .val{gap:5px}
+.match .knobs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+.match .set .knobs label{font-size:14px}
+.yours .knobs{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) minmax(0,1fr)}
+.match .set .val .tex{font-size:17.5px}
 .yours input[type=range]{--amber:var(--teal)}
 #design-is{margin:0;line-height:1.35}#design-is b{color:var(--ink)}
 .match #load-is{grid-column:1/-1;margin:0}
@@ -245,8 +251,13 @@ details p{margin-top:.3em}
 .task.shut :is(.task-q,.task-a,#task-set,#task-check){display:none}
 .task.shut{grid-template-columns:minmax(0,1fr) auto}
 .task.shut small{display:inline;margin-right:8px}
-@media(max-width:1120px){.task{grid-template-columns:minmax(0,1fr) auto}.task .task-q{grid-area:2/1/auto/-1}.task-a{grid-column:1/-1}.match .bench{grid-template-rows:none}.match .paper-sheet{grid-row:6}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio .sum{grid-column:1/-1}}
-@media(max-width:820px){.match .set{grid-template-columns:minmax(0,1fr)}.group{padding-right:0}}
+@media(max-width:1240px){ /* the equations move below the lab */
+  .match .bench{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .match .paper-sheet{grid-column:1!important;grid-row:6}
+  .match .paper-sheet ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 32px}
+}
+@media(max-width:1120px){.task{grid-template-columns:minmax(0,1fr) auto}.task .task-q{grid-area:2/1/auto/-1}.task-a{grid-column:1/-1}.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.trio .sum{grid-column:1/-1}}
+@media(max-width:900px){.match .set{grid-template-columns:minmax(0,1fr)}.group{padding-right:0}}
 @media(max-width:680px){
   .trio{grid-template-columns:minmax(0,1fr)}
   .match #map,.match #smith{height:340px}
@@ -262,9 +273,7 @@ details p{margin-top:.3em}
   .task-a{grid-column:1;max-height:38vh;overflow:auto}
   .task button{min-height:40px;padding:4px 11px}
   .match .knobs{gap:10px 12px}
-  .match .knobs label{font-size:14px}
-  .match .val .tex{font-size:17px}
-  .match .set .val{gap:3px}
-  .match .set .val input{padding:4px 5px;font-size:16px}
+  .match .set .val input{font-size:16px}
   .group.yours{padding-inline:12px}
 }
+@media(max-width:380px){.ln .katex{font-size:.9em}}

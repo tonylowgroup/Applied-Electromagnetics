@@ -42,18 +42,18 @@
             <button type="button" data-set='{"Z01":50,"RL":30,"XL":40}'>30 + j40 Ω</button>
           </div>
           <div class="knobs">
-            <div><label for="Z01">Line 1, source</label><span class="val"><i class="tex" data-tex="Z_{01}"></i><input id="Z01" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z01-r" min="0" max="100" aria-label="Impedance of line 1, and of the source"></div>
-            <div><label for="RL">Load resistance</label><span class="val"><i class="tex" data-tex="R_L"></i><input id="RL" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="RL-r" min="0" max="100" aria-label="Load resistance"></div>
-            <div><label for="XL">Load reactance</label><span class="val"><i class="tex" data-tex="X_L"></i><input id="XL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="XL-r" min="-171" max="171" aria-label="Load reactance: below zero a capacitor, above zero a coil"></div>
+            <div><label for="Z01">Line 1<span class="more"> and source</span></label><span class="val"><i class="tex" data-tex="Z_{01}"></i><input id="Z01" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z01-r" min="0" max="100" aria-label="Impedance of line 1, and of the source"></div>
+            <div><label for="RL">Load<span class="more"> resistance</span></label><span class="val"><i class="tex" data-tex="R_L"></i><input id="RL" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="RL-r" min="0" max="100" aria-label="Load resistance"></div>
+            <div><label for="XL">Reactance<span class="more"> of the load</span></label><span class="val"><i class="tex" data-tex="X_L"></i><input id="XL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="XL-r" min="-171" max="171" aria-label="Load reactance: below zero a capacitor, above zero a coil"></div>
           </div>
         </fieldset>
         <fieldset class="group yours">
           <legend>Your design: line 2</legend>
           <p class="note" id="design-is" aria-live="polite"></p>
           <div class="knobs">
-            <div><label for="Z02">Its impedance</label><span class="val"><i class="tex" data-tex="Z_{02}"></i><input id="Z02" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z02-r" min="0" max="200" aria-label="Impedance of line 2"></div>
-            <div><label for="l">Its length</label><span class="val"><i class="tex" data-tex="l"></i><input id="l" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="l-r" min="0.01" max="1" step="0.01" aria-label="Length of line 2"></div>
-            <div><label for="d">From the load</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="d-r" min="0" max="1" step="0.01" aria-label="Distance between line 2 and the load"></div>
+            <div><label for="Z02">Impedance<span class="more"> of line 2</span></label><span class="val"><i class="tex" data-tex="Z_{02}"></i><input id="Z02" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z02-r" min="0" max="200" aria-label="Impedance of line 2"></div>
+            <div><label for="l">Length<span class="more"> of line 2</span></label><span class="val"><i class="tex" data-tex="l"></i><input id="l" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="l-r" min="0.01" max="1" step="0.01" aria-label="Length of line 2"></div>
+            <div><label for="d">From load</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="d-r" min="0" max="1" step="0.01" aria-label="Distance between line 2 and the load"></div>
           </div>
         </fieldset>
         <p class="note" id="load-is" aria-live="polite"></p>
@@ -127,7 +127,7 @@
         <h2 id="drift-title">When the frequency drifts</h2>
         <p id="drift-text"></p>
         <div class="knobs one">
-          <div><label for="f">Frequency of the source</label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="f-r" min="80" max="320" step="1" aria-label="Frequency of the source"></div>
+          <div><label for="f">Frequency<span class="more"> of the source</span></label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="f-r" min="80" max="320" step="1" aria-label="Frequency of the source"></div>
           <button type="button" id="f-home">Back to 100 MHz</button>
         </div>
       </div>
