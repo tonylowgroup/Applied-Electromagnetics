@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 9: A wave in 3D</title>
+<meta name="claude:search" content="Interactive 3D lab on plane waves and polarization, part of the Applied Electromagnetics lecture course. Students set the size of the two parts of E, the timing between them, the frequency, the material and the direction of travel, and turn the wave to look at it from the side or with the wave coming towards them. The lab steps Maxwell’s equations on a grid, reads speed, wavelength, wave impedance, power density and the shape that the tip of E draws, and compares them with the equations. A filter can be turned in the wave.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn a wave in 3D and see E and H travel together. Two sizes and a delay make a line, a circle or an ellipse. Compare every reading with the equations.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 9: A wave in 3D">
+<meta property="og:description" content="Turn a wave in 3D, and make a line, a circle or an ellipse from two sizes and a delay.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/plane-wave.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_09_plane_wave.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields planewave" id="lab">
+    <header>
+      <h1>Lab 9: A wave in 3D</h1>
+      <p>Press “Play”, and turn the wave with your mouse or finger. Then make a line, a circle or an ellipse from two sizes and a delay. With the plane wave from <a href="../#lecture-22">lecture 22</a>, and polarization from <a href="../#lecture-23">lecture 23</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="What the tip of E draws">
+        <button type="button" data-shape="line" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M7 15h26"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(34 15) rotate(0)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(6 15) rotate(180)"/></svg><span>Line along x</span></button>
+        <button type="button" data-shape="tilted" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M13 24.5 27 5.5"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(27.6 4.7) rotate(-53)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(12.4 25.3) rotate(127)"/></svg><span>Tilted line</span></button>
+        <button type="button" data-shape="right" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="11"/><g class="there"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(31 14.2) rotate(-90)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(9 15.8) rotate(90)"/></g><g class="back"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(31 15.8) rotate(90)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(9 14.2) rotate(-90)"/></g></svg><span>Right-hand circle</span></button>
+        <button type="button" data-shape="left" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="11"/><g class="there"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(31 15.8) rotate(90)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(9 14.2) rotate(-90)"/></g><g class="back"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(31 14.2) rotate(-90)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(9 15.8) rotate(90)"/></g></svg><span>Left-hand circle</span></button>
+        <button type="button" data-shape="upright" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="15" rx="9" ry="12.5"/><g class="there"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(29 14.2) rotate(-90)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(11 15.8) rotate(90)"/></g><g class="back"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(29 15.8) rotate(90)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(11 14.2) rotate(-90)"/></g></svg><span>Upright ellipse</span></button>
+        <button type="button" data-shape="leaning" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="15" rx="13.5" ry="7.4" transform="rotate(-60 20 15)"/><g class="there"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(27.6 15.5) rotate(-72)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(12.4 14.5) rotate(108)"/></g><g class="back"><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(26.9 17.5) rotate(108)"/><path class="tip" d="M4.2 0 -2.9 -3.2 -2.9 3.2z" transform="translate(13.1 12.5) rotate(-72)"/></g></svg><span>Leaning ellipse</span></button>
+      </div>
+
+      <div class="board">
+        <figure class="view" id="picture">
+          <div class="space"><canvas id="space" tabindex="0" role="img" aria-label="The wave in 3D: arrows of the electric and the magnetic field along the z axis, and your plane. Drag to turn it, or use the arrow keys."></canvas></div>
+          <div class="quick look" role="group" aria-label="Look from"><span>Look from</span> <button type="button" data-view="angle">an angle</button> <button type="button" data-view="side">the side</button> <button type="button" data-view="top">above</button> <button type="button" data-view="front"><span class="long">wave </span>at you</button> <button type="button" data-view="back"><span class="long">wave </span>away</button></div>
+          <div class="keys">
+            <button type="button" class="k-field" data-key="E" aria-pressed="true"><i class="tex" data-tex="E"></i></button>
+            <button type="button" class="k-other" data-key="H" aria-pressed="false"><i class="tex" data-tex="H"></i></button>
+            <button type="button" class="k-other k-all" data-key="all" aria-pressed="false" hidden>all of <i class="tex" data-tex="H"></i></button>
+            <button type="button" class="k-parts" data-key="parts" aria-pressed="false">two parts</button>
+            <button type="button" data-key="S" aria-pressed="false">power</button>
+            <button type="button" class="k-planes" data-key="planes" aria-pressed="false" hidden>planes</button>
+            <button type="button" class="k-circles" data-key="circles" aria-pressed="false" hidden>two circles</button>
+            <button type="button" class="k-more" id="more" aria-expanded="false">more</button>
+          </div>
+          <p class="note" id="space-note" aria-live="polite"></p>
+        </figure>
+        <figure class="view of-height of-curve">
+          <figcaption><h2>Graph</h2><span class="quick" role="group" aria-label="What the graph shows"><button type="button" data-tab="time">in time</button> <button type="button" data-tab="z">along z</button> <button type="button" data-tab="power">power</button></span></figcaption>
+          <canvas id="curve" role="img" aria-label="Graph of E and H, or of the power"></canvas>
+        </figure>
+        <div class="set">
+          <section class="of-parts" id="of-parts">
+            <h2>The two parts of E</h2>
+            <div class="knobs">
+              <div class="k-ax"><label for="ax">Size along x</label><span class="val"><i class="tex" data-tex="a_x"></i><input id="ax" inputmode="decimal" autocomplete="off"><em>V/m</em></span><input type="range" id="ax-r" min="0" max="10" step="0.5" aria-label="Size of the x part of E, in V/m"></div>
+              <div class="k-ay"><label for="ay">Size along y</label><span class="val"><i class="tex" data-tex="a_y"></i><input id="ay" inputmode="decimal" autocomplete="off"><em>V/m</em></span><input type="range" id="ay-r" min="0" max="10" step="0.5" aria-label="Size of the y part of E, in V/m"></div>
+              <div class="k-d"><label for="d">y ahead (minus: late)</label><span class="val"><i class="tex" data-tex="\delta"></i><input id="d" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="d-r" min="-180" max="180" step="5" aria-label="How far the y part is ahead of the x part, in degrees"></div>
+            </div>
+          </section>
+          <figure class="view of-tip">
+            <figcaption><h2>What the tip of E draws</h2></figcaption>
+            <canvas id="tip" role="img" aria-label="The path of the tip of E at your plane, with x to the right and y up"></canvas>
+          </figure>
+          <section class="of-probe">
+            <div class="top"><h2>At your plane</h2><div class="knobs"><div class="k-z"><label for="z">Place of your plane, along z</label><span class="val"><i class="tex" data-tex="z"></i><input id="z" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="z-r" min="-3" max="3" step="0.1" aria-label="Place of your plane along z, in m"></div>
+</div></div>
+            <table class="reads" id="reads">
+              <tbody>
+                <tr class="e"><th><i class="tex" data-tex="E"></i> <small>now</small></th><td id="q-E"></td></tr>
+                <tr class="h" id="row-H"><th><i class="tex" data-tex="H"></i> <small>now</small></th><td id="q-H"></td></tr>
+                <tr id="row-S"><th><i class="tex" data-tex="S"></i> <small>power now</small></th><td id="q-S"></td></tr>
+                <tr id="row-av"><th><i class="tex" data-tex="S_{\rm av}"></i> <small>on average</small></th><td id="q-av"></td></tr>
+                <tr><th>tip of <i class="tex" data-tex="E"></i></th><td id="q-shape"></td></tr>
+                <tr id="row-axes"><th>half axes</th><td id="q-axes"></td></tr>
+                <tr id="row-share" hidden><th id="share-of">through the filter</th><td id="q-share"></td></tr>
+              </tbody>
+            </table>
+            <p class="veil" id="veil" hidden><span id="veil-what"></span> First your prediction, in the task. <button type="button" id="unveil">Show me anyway</button></p>
+          </section>
+          <details class="of-wave" id="of-wave">
+            <summary>The wave: travel, frequency, material</summary>
+            <div class="quick" role="group" aria-label="Direction of travel"><span>Travel along</span> <button type="button" data-dir="1">+z</button> <button type="button" data-dir="-1">−z</button></div>
+            <div class="knobs">
+              <div class="k-f"><label for="f">Frequency</label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="f-r" min="50" max="200" step="5" aria-label="Frequency in MHz"></div>
+              <div class="k-er"><label for="er">Material</label><span class="val"><i class="tex" data-tex="\varepsilon_r"></i><input id="er" inputmode="decimal" autocomplete="off"><em></em></span><input type="range" id="er-r" min="1" max="9" step="0.25" aria-label="Relative permittivity of the material"></div>
+            </div>
+            <div class="quick"><button type="button" data-er="1">Empty space</button> <button type="button" data-er="2.25">Cable plastic</button></div>
+          </details>
+          <details class="of-filter" id="of-filter">
+            <summary>Filters</summary>
+            <div class="quick" role="group" aria-label="Filter in the middle"><span>In the middle</span> <button type="button" id="no-filter">none</button> <button type="button" data-filter="0">0°</button> <button type="button" data-filter="45">45°</button> <button type="button" data-filter="90">90°</button></div>
+            <div class="knobs" id="filter-knob" hidden>
+              <div class="k-fa"><label for="fa">Its direction, from x</label><span class="val"><i class="tex" data-tex=""></i><input id="fa" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="fa-r" min="0" max="180" step="5" aria-label="Direction of the filter in the middle, in degrees from x"></div>
+            </div>
+            <div class="quick" role="group" aria-label="Two more filters"><span>Two more</span> <button type="button" data-more="first">before it, 0°</button> <button type="button" data-more="last">after it, 90°</button></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="more-eq"><summary id="more-name">All equations</summary><ol id="other-equations"></ol></details>
+        <p class="small">★ the ones to remember. A tick means that the lab and the equation agree within 0.2%. (22.2) is equation 2 of lecture 22, as on its cheat sheet. <span class="tex" data-tex="c=3.00\times10^8\;\text{m/s},\ \eta_0=377\;\Omega"></span>, and nothing here is magnetic.</p>
+      </section>
+      <details class="how" id="how">
+        <summary>How to name the shape</summary>
+        <ol>
+          <li>Do both parts go through zero together (<i class="tex" data-tex="\delta"></i> is 0° or 180°)? Then it’s a line, whatever their sizes.</li>
+          <li>Are they equal, and a quarter of a cycle apart? Then it’s a circle. Everything else is an ellipse.</li>
+          <li>For the hand, find the part that peaks first. Point your thumb along the travel, and curl your fingers from that part to the one that comes less than half a cycle later. Only one hand can do that.</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th id="fits-travel">travel along +z</th><th><i class="tex" data-tex="\delta"></i> from −180° to 0°</th><th><i class="tex" data-tex="\delta"></i> from 0° to 180°</th></tr></thead>
+          <tbody>
+            <tr><th>equal sizes</th><td id="fits-1"></td><td id="fits-2"></td></tr>
+            <tr><th>other sizes</th><td id="fits-3"></td><td id="fits-4"></td></tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Play</button>
+        <button type="button" class="step" id="left" aria-label="A little earlier">‹</button>
+        <label class="scrub"><span class="sr">Time, over one period</span><input type="range" id="clock" min="0" max="360" step="5"></label>
+        <button type="button" class="step" id="right" aria-label="A little later">›</button>
+        <button type="button" id="slow" aria-pressed="false">Slow</button>
+        <output id="clock-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"shape":"line","keys":"E,H","cover":"H","eq":"E,22.4"}' data-guess="Zero|Halfway|At its peak too" data-right="2" data-why="That’s how a swing works: first one, then the other. In a wave that runs one way, the two rise together.|Then H would be a sixth of a cycle away from its peak. In a wave that runs one way, H isn’t late at all.|" data-group="The wave">
+        <h3>Do E and H take turns?</h3>
+        <p class="q">The wave runs to the right. At your plane, in the middle, E is at its peak right now: 5 V/m. H is still hidden. Predict: what is H at this moment?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">At its peak too: 13.3 mA/m. E and H rise together, and they go through zero together. <span class="more">Press “Play”, and compare the two curves on the graph, straight down. A stronger E always comes with a stronger H, at the same place and at the same moment. That’s so for one wave that runs one way.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-22">22</a>: do E and H take turns?</p>
+      </li>
+      <li data-task='{"shape":"line","dir":-1,"keys":"E,H","cover":"H","open":"wave","eq":"E,22.4"}' data-guess="Towards you|Away from you|To the left" data-right="1" data-why="That’s right for a wave that runs to the right. Turn the travel around, and one of the two fields has to flip.||That’s where the wave goes. No field points along the travel: that would take a charge, and there isn’t one.">
+        <h3>Turn the travel around</h3>
+        <p class="q">Now the wave runs to the left, along −z. At your plane, E points up at this moment. The y axis comes towards you. Predict: where does H point?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Away from you, against y. Point the fingers of your right hand along E, up, and curl them towards H. Your thumb has to show the travel, to the left. <span class="more">That only works if H points away from you. On the graph, H is below zero while E is above. Now press “+z”: at your plane, H flips, and E doesn’t.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-22">22</a>: the right hand: E, H and the travel</p>
+      </li>
+      <li data-task='{"shape":"line","keys":"E","look":"side","tab":"z","play":1,"cover":"words","open":"wave","eq":"22.2"}' data-guess="Twice as fast|Just as fast|Half as fast" data-right="1" data-why="Twice as many crests pass each second. But they’re also twice as close together.||The crests get closer together. But twice as many of them pass each second.">
+        <h3>Twice the frequency</h3>
+        <p class="q">This is an FM radio wave: 100 MHz, with 3 m from crest to crest. Predict: how fast do the crests run when you double the frequency? Then move the slider to 200 MHz.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Just as fast: 3.00 × 10⁸ m/s. Twice as many crests pass each second, but they’re only 1.5 m apart. <span class="more">In (22.2), the speed comes from μ and ε, and the frequency isn’t in it. So radio waves, red light and X-rays all run at the same speed through empty space.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-22">22</a>: one speed for every colour</p>
+      </li>
+      <li data-task='{"shape":"line","keys":"E,H","look":"side","tab":"z","cover":"words","open":"wave","eq":"22.2,22.4"}' data-guess="Shorter: 2 m|Still 3 m|Longer: 4.5 m" data-right="0" data-why="|The frequency stays the same. But the wave runs more slowly, so a crest gets less far in one period.|The wave runs more slowly here, not faster. So a crest gets less far in one period.">
+        <h3>Fill the space with plastic</h3>
+        <p class="q">In empty space, this wave has 3 m from crest to crest. Now fill all of the space with a cable’s plastic, <i class="tex" data-tex="\varepsilon_r"></i> = 2.25. Predict: what’s the distance then? Then press “Cable plastic”.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Shorter: 2 m. Just as many crests come in each second, but each one runs at only 2.00 × 10⁸ m/s. <span class="more">E is as strong as before, but H is 1.5 times as strong, because E over H is now 251 Ω, not 377 Ω. For light, glass has the same 2.25: orange light of 600 nm has 400 nm in glass, and it’s still orange. For steady fields, glass has more: about 5.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-22">22</a>: light in glass: the refractive index</p>
+      </li>
+      <li data-task='{"shape":"line","keys":"E,H,S","cover":"words","eq":"22.5"}' data-guess="Still to the right|To the left|It doesn’t flow" data-right="0" data-why="|That would be so if only E turned over. But H turns over as well.|It does stop for a moment, when E and H are both zero. But half a period later, both are at their peak again.">
+        <h3>E points down</h3>
+        <p class="q">E points up at your plane, and the white arrow shows the power: it flows to the right. Half a period later, E points down. Predict: which way does the power flow then? Then drag the time at the foot to 180°.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Still to the right. H has turned over as well, and two minuses make a plus. <span class="more">Choose “power” on the graph: the power comes in lumps, two in each period, between 0 and 66.4 mW/m². None of it runs back. On average, it’s half of the peak: 33.2 mW/m².</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-22">22</a>: E points down: where does the power go?</p>
+      </li>
+      <li data-task='{"shape":"tilted","keys":"parts,E","cover":"shape","eq":"E,shape"}' data-guess="An ellipse|A line, up to 7 V/m|A line, up to 5 V/m" data-right="2" data-why="Two different sizes aren’t enough for that. The two parts are always 3 to 4, so the tip stays on one line.|The two are at a right angle, so their sizes don’t simply add. It’s the triangle with the sides 3, 4 and 5.|" data-group="The shape">
+        <h3>Two parts, in step</h3>
+        <p class="q">Now E has two parts: 3 V/m along x, in green, and 4 V/m along y, in blue. They peak together. The sum is still hidden. Predict: what does the tip of E draw at your plane?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A line, up to 5 V/m, at 53° from x. At every moment, the two parts are 3 to 4, so the arrow stays on one line. <span class="more">It gets longer and shorter, and it flips over. Now set the delay δ to 180°: the line leans the other way.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: stand still and watch the tip</p>
+      </li>
+      <li data-task='{"shape":"line","filter":45,"z":1.5,"turn":0.5,"keys":"E","cover":"after","open":"filter","eq":"W"}' data-guess="71%|A half|Nothing" data-right="1" data-why="That’s what’s left of the field: cos 45° = 0.71. But the power goes with the square of the field.||Only a filter at 90° takes everything. At 45°, a part of E points along the filter, and that part gets through.">
+        <h3>A filter at 45°</h3>
+        <p class="q">A wave with E along x, 5 V/m, meets a filter. It only lets through the part of E along its lines, and these are at 45° to E. Predict: how much of the power gets through?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A half. The part of the field along the filter is 5 V/m × cos 45° = 3.54 V/m. That’s 71%, and 0.71² = 0.5. <span class="more">What comes out points along the filter, so the filter also turns the wave. Now press “Right-hand circle”, and turn the filter: a half gets through at every angle. A circle looks the same from all sides, so the part along the filter is always as strong as the part across it.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: what a filter takes</p>
+      </li>
+      <li data-task='{"shape":"line","first":1,"last":1,"z":2.2,"turn":0.7361,"keys":"E","cover":"words","open":"filter","eq":"W"}' data-guess="Still nothing|A quarter|A half" data-right="1" data-why="A filter only takes light away, that’s true. But it also turns what it lets through.||That’s what gets through the one in the middle. The last one then takes a half of it again.">
+        <h3>Three filters</h3>
+        <p class="q">The first filter is at 0°, and the last one at 90°. Nothing comes out. Now put a third one between them, at 45°. Predict: how much of the power gets through all three? Then press “45°”.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A quarter. The filter in the middle lets a half through, and turns it to 45°. So the last one finds a part along its lines again, and lets a half of that through. <span class="more">The filter in the middle gives no light back. It takes some away, and turns the rest. The lamp of lecture 23 sends out a mixture of all directions, so the first filter takes a half as well, and an eighth is left.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: what a filter takes</p>
+      </li>
+      <li data-task='{"shape":"right","keys":"parts,E","cover":"shape","eq":"shape"}' data-guess="A slanted line|A circle|A square" data-right="1" data-why="For that, the two parts would have to go through zero together. Here, one is at its peak while the other is at zero.||Half-way between the two peaks, each part has only 71% of its peak. So the tip never gets to a corner.">
+        <h3>A quarter of a cycle late</h3>
+        <p class="q">Both parts are 4 V/m now. But the blue one peaks a quarter of a cycle later than the green one: δ = −90°. Predict: what does the tip of E draw?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A circle. When one part is at its peak, the other one is at zero, and in between, the arrow is always 4 V/m long. It only turns, once around in each cycle. <span class="more">The wave comes at you on the round graph. Point your right thumb at yourself: your fingers curl the way the arrow turns, so it’s the right-hand circle. Now make the green part 3 V/m: you get an upright ellipse. Bring the blue part closer, to δ = −60°, and the ellipse leans. The tip draws a line or a circle only in special cases.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: a quarter of a cycle late</p>
+      </li>
+      <li data-task='{"shape":"right","keys":"E","play":1,"cover":"words","open":"wave","eq":"shape"}' data-guess="Still the right hand|The left hand|Neither: it’s a line now" data-right="1" data-why="The arrow turns as before. But your thumb now has to point the other way.||The two parts are still a quarter of a cycle apart, so it’s still a circle.">
+        <h3>The same parts, the other way</h3>
+        <p class="q">The right-hand circle, with δ = −90°. Now you turn the travel around, and leave everything else as it is. Predict: which hand fits then? Then press “−z”, and watch the round graph.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">The left hand. The arrow at your plane turns as before, from x to y. But the wave now runs away from you, and so does your thumb. Then only the left hand fits. <span class="more">So the timing alone doesn’t tell you the hand: you also need the travel. Careful: many optics books swap the two names.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: a quarter of a cycle late</p>
+      </li>
+      <li data-task='{"ax":4,"ay":4,"dir":-1,"keys":"E","cover":"words","eq":"shape"}' data-guess="−90°|0°|90°" data-right="2" data-why="That’s right along +z. Along −z, the same timing gives the left hand, as in the task before.|Then both parts go through zero together, and the tip draws a line.|">
+        <h3>Make it yourself</h3>
+        <p class="q">The wave runs along −z, away from you on the round graph, and both parts are 4 V/m. Now build a right-hand circle. Predict: which δ do you need? Then set it, and see what the lab calls it.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">90°: E<sub>y</sub> has to come a quarter of a cycle early. Then the arrow turns clockwise for you, and with your right thumb away from you, your fingers curl the same way. <span class="more">Along −z, everything swaps: late is left-hand, and early is right-hand. The table under “How to name the shape” follows the travel. Now make a left-hand ellipse.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: a quarter of a cycle late</p>
+      </li>
+      <li data-task='{"shape":"right","keys":"E","look":"side","screw":1,"cover":"words","eq":"E"}' data-guess="Yes|No" data-right="1" data-why="The name is about time: how the arrow turns at one place. In space, further along z is earlier, so the picture winds the other way.|">
+        <h3>The corkscrew</h3>
+        <p class="q">The right-hand circle again, and time stands still. The tips of all the arrows form a corkscrew. The bright strands are the near ones. Predict: does it wind like the ordinary screw below it?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">No, it winds the other way. On the screw, the near strands run down to the right. On the wave, they run up to the right, so in space it’s a left-handed corkscrew. <span class="more">Further along z, you see what left the source earlier. So the picture in space winds the other way round. Press “Play”: the corkscrew doesn’t turn, it slides along. At your plane, the arrow turns with the right hand, and the name always means that.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: the corkscrew</p>
+      </li>
+      <li data-task='{"shape":"line","keys":"E","circles":1,"play":1,"turn":0.1111,"cover":"sum","eq":"T"}' data-guess="Nothing: they cancel|A circle of 5 V/m|A line along x" data-right="2" data-why="They do cancel, but only for a moment, twice in each cycle. In between, the two arrows point other ways.|For that, both arrows would have to turn the same way.|">
+        <h3>Two circles at once</h3>
+        <p class="q">On the round graph, there are two waves: a right-hand circle and a left-hand circle, 2.5 V/m each. Both arrows start along x. Their sum is hidden. Predict: what do the two add up to?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A line along x, up to 5 V/m. Their parts along y always cancel, and their parts along x add up. So a line is two circles in equal parts. <span class="more">If they aren’t equal, you get an ellipse: its long half axis is the sum of the two, and its short one is the difference. Try the leaning ellipse: 3.38 and 1.03 V/m.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-23">23</a>: a line made of two circles</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The wave isn’t drawn from a formula.</strong> At one edge, the lab makes E go up and down as you set it. From there on, it steps two of Maxwell’s equations, Faraday’s and Ampère’s, from place to place and from moment to moment, on a grid with <span id="grid">some hundred</span> places between the two edges. When everything has settled, it writes down one full cycle at every place. The picture, the graphs and the dark boxes come from that cycle. The speed, the 377 Ω and the shapes come out by themselves.</p>
+      <p><strong>Read the picture with care.</strong> The arrows don’t stick out into space: their length is in V/m or in A/m. E and H are just as strong everywhere on a whole plane, and the usual picture shows only one line through it. Choose “more”, and then “planes”, to see more of it. Time is slowed down 400 million times. For orange light, everything looks the same, but five million times smaller and faster: 600 nm instead of 3 m.</p>
+      <p><strong>Left out:</strong> losses in the material, waves that spread as they travel, and light that’s a mixture of all directions, like the light of a lamp: a filter lets half of its power through. The filter here is an ideal one. It takes all of E across its lines, nothing along them, and sends no echo back. The round graph always has x to the right and y up. If the wave runs along +z, it comes at you there, and if it runs along −z, it flies away from you.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/wave-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/wave-lab.js"></script>
+</body>
+</html>

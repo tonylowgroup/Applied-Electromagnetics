@@ -246,7 +246,8 @@ details p{margin-top:.3em}
 .guess.checked [data-right][aria-pressed=true]::after{background:var(--dark)}
 .task-go{display:flex;flex-wrap:wrap;gap:6px;justify-content:end}
 .task-a{grid-column:2/-1;padding:6px 0 2px;border-top:1px solid #4a4d55}
-.task-a[hidden]{display:none}
+.task-a[hidden],.task-a [hidden],.task.open #task-q{display:none}
+.task .read-on{min-height:28px;padding:1px 10px;font-size:14px}
 .task-a .from{margin-top:4px;font-size:15px}
 .task.shut :is(.task-q,.task-a,#task-set,#task-check){display:none}
 .task.shut{grid-template-columns:minmax(0,1fr) auto}
@@ -271,6 +272,7 @@ details p{margin-top:.3em}
   .task:not(.shut){position:relative}
   .task:not(.shut) #task-fold{position:absolute;top:9px;right:18px}
   .task-a{grid-column:1;max-height:38vh;overflow:auto}
+  .task.open :is(#task-set,.guess button:not([aria-pressed=true],[data-right])){display:none}
   .task button{min-height:40px;padding:4px 11px}
   .match .knobs{gap:10px 12px}
   .match .set .val input{font-size:16px}
@@ -433,6 +435,8 @@ details p{margin-top:.3em}
 .reads .e td{color:var(--amber);font-size:17.5px;font-weight:800}
 .fields .set .veil{margin:4px 0;font-size:15px;line-height:1.35;color:var(--soft)}
 .veil button{display:flex;margin-top:6px;min-height:36px;padding:4px 12px;font-size:14px}
+.fields #through .veil{max-width:250px}
+.fields #through .veil button{pointer-events:auto}
 .fields #graph-e{height:196px;cursor:ew-resize}
 .fields #graph-v{height:210px;cursor:ew-resize}
 .task-a .why{margin-bottom:4px;color:var(--amber)}
@@ -440,6 +444,7 @@ details p{margin-top:.3em}
 .fits :is(th,td){padding:6px 8px 6px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:500}
 .fits thead th{font-size:14px;color:var(--soft)}
 .paper-sheet .small .tex{display:inline;white-space:nowrap}
+.fields .ln .tex{row-gap:11px}
 @media(max-width:1240px){.fields .side{grid-row:3}}
 @media(max-width:900px){.fields .shapes{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:680px){
@@ -454,11 +459,342 @@ details p{margin-top:.3em}
   .fields .clock .scrub{flex-basis:100%;order:3}
   .fields :is(#graph-e,#graph-v){height:230px}
 }
-/* Lab 7: as Lab 6, with H in teal, B in blue, and the way around in violet */
+/* Lab 7: as Lab 6, with H in teal, B in blue, and the loop in violet */
 .magnets .reads .e td{color:var(--teal)}
 .magnets .reads .b td{color:#86b6ff}
 .magnets #graph-h{height:196px;cursor:ew-resize}
 .magnets #graph-c{height:210px;cursor:ew-resize}
 .magnets #through .sum td{color:#b79df6}
+.magnets #through{padding:0;background:none}
+.magnets #through>:not(button){width:fit-content;margin:0;padding:1px 8px 1px 0;background:rgba(25,26,29,.74)}
+.magnets #through button{pointer-events:auto;min-height:38px;margin-top:4px;padding:4px 11px;font-size:14px}
+.magnets #through .veil{max-width:250px}
+.magnets #turns{margin:0;text-align:right}
+.magnets #q-here:not(:empty){display:block;color:var(--teal);font-size:14px;font-weight:700}
 .fields .knobs>div:has(.tex:empty) label{margin-left:-7px}
 @media(max-width:680px){.magnets :is(#graph-h,#graph-c){height:230px}}
+
+/* Lab 8: what moves and how fast on top, then the picture beside the flux and the voltage. V in white, B and flux in blue, E in amber */
+.induct .shapes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.induct .board{grid-template:"do do" auto "chart time" auto "set now" auto / minmax(0,1.16fr) minmax(0,1fr);gap:12px clamp(18px,2vw,28px);align-items:start}
+.induct .do{grid-area:do;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.induct .do .quick{gap:6px}
+.induct .do .quick button{min-height:36px;padding:5px 9px;font-size:14px}
+.induct .do .quick button[data-way][aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.induct .do .knobs{display:block;flex:1 1 230px}
+.induct .do .knobs>div{grid-template-columns:auto auto minmax(60px,1fr) 70px auto;gap:0 8px;align-items:center}
+.induct .do .knobs label{grid-area:1/2;font-size:15px}
+.induct .do .val .tex{grid-area:1/1}
+.induct .do .knobs [type=range]{grid-area:1/3}
+.induct .do .val input{grid-area:1/4;height:36px;font-size:16px}
+.induct .do .val em{grid-area:1/5}
+.induct .board .of-time{grid-area:time}
+.induct #space{height:380px}
+.induct :is(#graph-f,#graph-v){height:184px;cursor:ew-resize}
+.induct .of-time{gap:6px}
+.induct .of-time figcaption{gap:4px 8px}
+.induct .of-time figcaption h2{margin-right:auto}
+.induct .of-time figcaption button{min-height:34px;padding:4px 10px;font-size:14px;border-width:1.5px}
+.induct #link{min-height:4.05em;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.induct #link sub{font-size:.72em;line-height:0}
+.induct #link span{color:#d8a5ee}
+.induct .veil{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0;min-height:4.05em;font-size:15px;line-height:1.35;color:var(--soft)}
+.induct .veil button{margin:0}
+.induct #space-note{min-height:2.7em;line-height:1.35}
+.induct .board details{margin:0;min-width:0}
+.induct .board .set{display:block;grid-area:set}
+.induct .board .now{grid-area:now}
+.induct .board .set .knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-top:6px}
+.induct .set .knobs>.quick{display:flex;align-items:end}
+.induct .set .knobs>div:not(.quick){grid-template-columns:auto minmax(0,1fr) 66px auto;grid-template-rows:auto auto;gap:2px 7px}
+.induct .set .knobs label{grid-area:1/2/2/5;white-space:nowrap}
+.induct .set .knobs [type=range]{grid-area:2/1/3/3}
+.induct .set .val input{grid-area:2/3/3/4;height:34px}
+.induct .set .val em{grid-area:2/4/3/5;min-width:0}
+.induct .reads td{white-space:nowrap}
+.induct .reads td small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.induct .reads .b td{color:#86b6ff}
+.induct .reads .v td{font-size:17.5px;font-weight:800}
+.induct .reads .tex{margin-right:3px}
+.induct .keys .k-blue::before{border-color:#70a4ff}
+.induct .keys .k-skin::before{border-top:9px solid #86b6ff;opacity:.65}
+.induct .keys .k-pink{color:var(--soft)}
+.induct .keys .k-pink::before{border-top:9px solid #ef8fd0;opacity:.65}
+.induct .keys .k-pale::before{border-color:#cfe0ff}
+.induct .clock small{font-size:14px;font-weight:500;color:var(--soft)}
+.induct .clock output{min-width:17em}
+.induct .paper-sheet details{margin-top:8px;border-top:1px solid #c9cbd1}
+.induct .paper-sheet summary{color:var(--dark);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.induct .how summary{font-size:18px;font-weight:800;color:var(--ink)}
+@media(max-width:900px){.induct .board .set .knobs{grid-template-columns:minmax(0,1fr)}.induct .clock output{min-width:0}}
+@media(max-width:680px){ /* the picture, the main setting and both graphs fit above an open task */
+  .induct .shapes{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .induct .shapes button{min-height:62px;padding:4px 1px;font-size:13px}
+  .induct .shapes svg{width:34px;height:26px}
+  .induct .board{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .induct :is(#picture,.of-time,.do){display:contents}
+  .induct #main{order:1;flex:none}
+  .induct .of-time canvas{order:2}
+  .induct :is(#link,.veil){order:3;min-height:0}
+  .induct #space-note{order:4;min-height:0}
+  .induct .of-time figcaption{order:5}
+  .induct .look{order:6}
+  .induct #picture .keys{order:7}
+  .induct .set{order:8}
+  .induct .now{order:9}
+  .induct #space{height:222px}
+  .induct :is(#graph-f,#graph-v){height:114px;margin-top:-4px}
+  .induct .clock small{display:none}
+}
+
+/* Lab 9: a wave along z. As Lab 6, with the graph below the picture, and the path of the tip between the knobs */
+.planewave .shapes{grid-template-columns:repeat(6,minmax(0,1fr))}
+.planewave .shapes button{flex-direction:row;gap:6px;min-height:50px;padding:5px 6px}
+.planewave .shapes svg{flex:none;width:36px;margin-left:-4px}
+.planewave .shapes .tip{fill:currentColor;stroke:none}
+.planewave .board{gap:8px clamp(18px,2vw,30px)}
+.planewave #space{height:270px}
+.planewave .k-parts::before{border-color:#8fd873}
+.planewave .k-planes::before{border-top-width:2px;border-color:#c3cad3}
+.planewave .k-circles::before{border-color:#7fd4e6}
+.planewave figcaption{min-height:34px}
+.planewave .of-curve figcaption{justify-content:flex-start;gap:4px 14px}
+.planewave .of-curve h2{font-size:17px}
+.planewave .of-curve .quick button{min-height:34px;padding:4px 10px;font-size:14px}
+.planewave :is(.of-curve,.look) button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.planewave #picture{gap:4px}
+.planewave .look{gap:5px}
+.planewave .look button{min-height:34px;padding:3px 7px}
+.planewave #picture .keys>*{min-height:30px}
+.planewave .k-more::before{display:none}
+.planewave .k-more{color:var(--soft)}
+.planewave .shapes .back{display:none}
+.planewave.away .shapes .back{display:inline}
+.planewave.away .shapes .there{display:none}
+.planewave .set .of-tip{gap:0}
+.planewave .set .of-tip figcaption{min-height:0}
+.planewave #tip{height:192px}
+.planewave #curve{height:226px;cursor:ew-resize}
+/* what only later tasks need is folded away. A task that needs one of them opens it, and puts it first */
+.planewave .set details{margin:0;padding-top:6px;border-top:1px solid var(--rule)}
+.planewave .set details[open]{display:grid;gap:8px;padding-bottom:4px}
+.planewave .set details>*+*{margin-top:8px}
+.planewave .set summary{min-height:30px;font-size:15.5px;font-weight:700}
+.planewave .set .quick>span{color:var(--soft);font-size:14.5px}
+.planewave[data-first=wave] .of-wave,.planewave[data-first=filter] .of-filter{order:-1;border-top:0;padding-top:0}
+.planewave :is([data-first=wave],[data-first=filter]) .of-parts{border-top:1px solid var(--rule)}
+.planewave .paper-sheet details{margin:0;border-top:1px solid #c3c6cc}
+.planewave .paper-sheet summary{padding:8px 0 6px;color:#7a3f00;font-weight:750}
+.planewave .paper-sheet .small{margin-top:4px}
+.planewave .how{margin:0}
+.planewave .how summary{font-size:17px;font-weight:800}
+.tries li[data-group]::before{content:attr(data-group);display:block;margin-bottom:10px;font-size:22px;font-weight:850;color:var(--amber)}
+.planewave .set .quick{align-items:center}
+.planewave .set .top{display:flex;align-items:center;justify-content:space-between}
+.planewave .reads .h td{color:var(--teal)}
+.planewave .set .knobs{gap:5px}
+.planewave .k-ax [type=range]{--amber:#8fd873}
+.planewave .k-ay [type=range]{--amber:#6aa8f5}
+.planewave .board .set{gap:8px}
+.planewave .set section{gap:4px}
+.planewave .set section+section{padding-top:8px}
+.planewave .set .knobs [type=range]{height:23px}
+.planewave .set .knobs>div{grid-template-rows:20px auto}
+.planewave .set .val input{height:36px}
+.planewave .of-probe .knobs{flex:1;margin-left:16px}
+.planewave .set .knobs .k-z{grid-template:auto/minmax(0,1fr) 62px 20px}
+.planewave .set .knobs .k-z label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.planewave .set .knobs .k-z .tex{display:none}
+.planewave .set .knobs .k-z [type=range]{grid-area:1/1}
+.planewave .set .knobs .k-z input:not([type=range]){grid-area:1/2;height:34px}
+.planewave .set .knobs .k-z em{grid-area:1/3}
+/* room for −137.5 */
+.planewave .set .k-d input:not([type=range]){padding:4px 2px}
+@media(max-width:900px){.planewave .shapes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1241px) and (max-width:1420px){.planewave .shapes button{gap:3px;padding:5px 3px;font-size:14px}.planewave .shapes svg{width:30px}.planewave #picture .keys{gap:0 9px}}
+@media(max-width:900px),(min-width:1241px) and (max-width:1420px){.planewave .look .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:680px){
+  .planewave .shapes button{flex-direction:column;gap:3px;min-height:62px;padding:5px 2px}
+  .planewave #space{height:270px}
+  /* one column, in the order: the picture, its knobs, the round graph, the readings, the graph, and the folds */
+  .planewave .board{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .planewave .board .set{display:contents}
+  .planewave .set>:is(section,details,figure){order:2}
+  .planewave .board .of-curve{order:3}
+  .planewave .set>details{order:4}
+  .planewave #picture{order:0}
+  .planewave[data-first=wave] .set>.of-wave,.planewave[data-first=filter] .set>.of-filter{order:1}
+  .planewave .look>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .planewave .look button{padding:4px 6px}
+  .planewave #tip{height:250px}
+}
+
+/* Lab 10: light at a surface. The materials in the order in which the light meets them, then the picture with the settings beside it */
+.light .bench{grid-template-rows:auto auto auto 1fr}
+@media(min-width:1241px){.light .bench{grid-template-columns:minmax(0,1.86fr) minmax(430px,1fr)}.light .board{grid-template-columns:minmax(0,1fr) minmax(276px,34%)}}
+.light .side{grid-row:1/5}
+.light .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(18px,2.2vw,34px)}
+.light #between{margin-top:4px}
+.light #between[open]{padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.light #between .stack{margin-top:6px}
+.light .side details{margin:0}
+.light summary{font-weight:650}
+.light .stack section{display:grid;gap:7px;align-content:start}
+.light .stack h2{font-size:17px}
+.light .stack .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.light .stack .link{min-height:0;padding:0;line-height:1.25;font-size:14.5px}
+.light .quick{gap:5px}
+.light .quick button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.light .quick button{padding:5px 8px;min-height:36px;font-size:14px}
+.light .stack .knobs{grid-template-columns:minmax(0,1fr)}
+.light .stack .knobs>div{grid-template-columns:auto minmax(0,1fr) 72px auto;grid-template-rows:21px auto;gap:0 7px;align-items:center}
+.light .stack .val .tex{grid-area:1/1;font-size:17.5px}
+.light .stack .knobs label{grid-area:1/2;font-size:14.5px}
+.light .stack .knobs [type=range]{grid-area:2/1/auto/3;height:26px}
+.light .stack .val input{grid-area:1/3/3/4;height:38px;font-size:16px;padding-inline:4px}
+.light .stack .val em{grid-area:1/4/3/5;font-size:15px}
+.light .stack .val em:empty{display:none}
+.light .stack .knobs.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.light .stack .two>div{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto}
+.light .stack .two .val input{grid-area:1/2;height:34px}
+.light .stack .two .val em{grid-area:1/3}
+.light .stack .two label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.light .stack .two [type=range]{grid-area:2/1/auto/-1;height:24px}
+.light:not(.layered) .stack .two{opacity:.42}
+.light .is{margin:0;font-size:14.5px;line-height:1.3;color:var(--soft)}
+.light #scene{height:424px;cursor:default;user-select:none;-webkit-user-select:none}
+.light .see{gap:6px 8px;margin-top:4px}
+.light .see>span{display:flex;gap:5px}
+.light .see .zoom{margin-left:auto}
+.light .set .against{gap:4px}
+.light .set .against button{padding:5px 6px;font-size:13px}
+.light .see .brief{display:none}
+@media(min-width:681px) and (max-width:900px){.light .see .full{display:none}.light .see .brief{display:inline}}
+@media(min-width:681px) and (max-width:760px){.light .see{gap:5px}.light .see button{padding:5px 6px}.light .see .zoom button{width:30px}}
+.light .zoom button{width:36px;min-height:34px;padding:0;justify-content:center;font-size:18px;line-height:1;border:1.5px solid var(--line);text-decoration:none}
+.light #picture .keys{align-items:center}
+.light .board .set{gap:10px}
+.light .swing,.light .against{align-items:center;color:var(--soft);font-size:14.5px}
+.light .swing b{font-size:16px;margin-right:5px}
+.light #picture .keys button:disabled{opacity:.35}
+.light .set .of-light .knobs>div{grid-template-columns:auto minmax(0,1fr) 68px 16px}
+.light .bars{gap:5px!important}
+.light .bar{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:15px}
+.light .two .bar{grid-template-columns:98px minmax(0,1fr) auto}
+.light .bar[hidden]{display:none}
+.light .bar i{display:block;height:13px;background:var(--rule);overflow:hidden}
+.light .bar b{display:block;height:100%;background:var(--ink)}
+.light .bar.at-1 b{background:var(--fwd)}
+.light .bar .over b{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)}
+.light .bar .late b{background:repeating-linear-gradient(115deg,var(--ink) 0 4px,transparent 4px 9px)}
+.light .bar output{min-width:4.6em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.light .bar.plane.at-1{margin-top:5px}
+.light .reads .e td{color:var(--echo)}
+.light #graph{height:166px;cursor:ew-resize}
+.light #picture .keys .k-dots::before{width:9px;height:9px;border:0;border-radius:50%;background:var(--ink)}
+.light .twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(22px,2.4vw,40px);padding-top:18px;border-top:1px solid var(--rule)}
+.light .twin p{margin:6px 0 0;font-size:16px;line-height:1.4;color:var(--soft)}
+.light .twin p b{color:var(--ink)}
+.light .twin .fits{margin-top:10px}
+.light .twin .fits tbody th{color:var(--soft)}
+.light .twin .fits td{line-height:1.3}
+@media(max-width:1240px){.light .side{grid-row:4}}
+@media(max-width:680px){
+  .light .bench{display:flex;flex-direction:column;align-items:stretch}
+  .light .matter{order:1}
+  .light .twin{order:2}
+  .light .side{order:3}
+  .light .stack{grid-template-columns:minmax(0,1fr)}
+  .light .board{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .light #picture,.light .board .set{display:contents}
+  .light #scene{height:330px}
+  .light #scene-note{order:1}
+  .light .board .of-light{order:2}
+  .light .board .of-walk{order:3}
+  .light .board .bars{order:4}
+  .light .board .of-numbers{order:5}
+  .light .board .see{order:6;gap:6px 8px;padding-top:12px;border-top:1px solid var(--rule)}
+  .light #picture .keys{order:7}
+  .light #graph{height:200px}
+  .light .twin{grid-template-columns:minmax(0,1fr)}
+  .light .stack .knobs [type=range]{height:34px}
+  .light .clock #play{order:0;font-size:14.5px;border:1.5px solid var(--line)}
+  .light .clock output{font-size:14.5px}
+}
+@media(min-width:1241px) and (max-width:1400px){
+  .light .bench{grid-template-columns:minmax(0,2fr) minmax(410px,1fr)}
+  .light .stack{gap:12px}
+  .light .quick{gap:4px}
+  .light .quick button{padding:5px 6px;font-size:13.5px}
+  .light .knobs .more{display:none}
+}
+@media(min-width:1241px) and (max-width:1310px){.light .quick button{padding:5px;font-size:13px}}
+
+/* Lab 11: the beam in 3D above the moving waves or the graph, and the settings with the chain of arrows beside them */
+@media(min-width:1241px){.arrays .bench{grid-template-rows:auto 1fr}.arrays .side{grid-row:1/3}}
+.arrays .board{gap:14px clamp(18px,2vw,30px)}
+.arrays #picture{gap:4px}
+.arrays #space{height:clamp(270px,calc(57vh - 217px),470px)}
+.arrays :is(#waves,#graph){height:clamp(200px,calc(43vh - 163px),340px);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.arrays #waves{border-radius:8px}
+.arrays #space-note{min-height:0;margin:0}
+.arrays .tabs button{min-height:34px;padding:4px 12px;font-size:15px;font-weight:700}
+.arrays .tabs{gap:6px;align-items:center}
+.arrays .tabs [role=group]{display:inline-flex;gap:6px}
+.arrays figcaption .tabs button{min-height:32px;padding:3px 10px;font-size:14px;font-weight:600}
+.arrays figcaption{flex-wrap:wrap;gap:4px 10px}
+.arrays .tabs button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.arrays .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.arrays .top h2{margin:0}
+.arrays .set .top button{min-height:32px;padding:3px 11px;font-size:14px}
+.arrays .board .set{gap:9px}
+.arrays .set .knobs{gap:5px}
+.arrays .set .knobs>div{grid-template-rows:20px 24px}
+.arrays .set .knobs [type=range]{height:24px}
+.arrays .set .val input{height:36px;padding:4px 3px;font-size:15px}
+.arrays .set :is(section,figure)+:is(section,figure){padding-top:9px}
+.arrays .set .note{margin:0;font-size:14px;line-height:1.3}
+.arrays .set .val .tex:empty{display:none}
+.arrays .hush [type=range]{visibility:hidden}
+.arrays #sweep[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.arrays #chain{height:108px}
+.arrays #bars{height:98px;touch-action:pan-y;cursor:pointer}
+.arrays #each{display:grid;gap:8px}
+.arrays #one{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px}
+.arrays #one .knobs{display:flex;flex-wrap:wrap;gap:6px 12px}
+.arrays #one .knobs>div{display:flex;flex:none;align-items:center;gap:6px;container-type:normal;contain:none}
+.arrays #one .knobs label{white-space:nowrap}
+.arrays #one .knobs [type=range]{display:none}
+.arrays #one .knobs label{margin:0!important}
+.arrays #one .val{display:flex;flex:none;align-items:center;gap:3px}
+.arrays #one .val :is(input,em){flex:none}
+.arrays #one .val input{width:62px;height:34px;padding:4px 3px}
+.arrays #each-fold{display:flex;width:100%;min-height:30px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;align-items:center;justify-content:space-between}
+.arrays #each-fold small{flex:1;margin:0 10px;font-size:14px;font-weight:500;color:var(--soft);text-align:right}
+.arrays #each-fold::after{content:"";width:9px;height:9px;margin-right:5px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.arrays #each-fold[aria-expanded=true]::after{transform:rotate(225deg) translate(-3px,-3px)}
+.arrays .reads .s td{color:#8fd06c;font-size:17.5px;font-weight:800}
+.arrays .fits td{padding-right:4px}
+.arrays .set .of-time .note{min-height:3.9em}
+.arrays .set #feed-note{min-height:2.6em}
+.arrays #space-note{min-height:2.8em!important}
+.arrays .set .lead{order:-1;padding-top:0;border-top:0}
+.arrays .set:has(.lead) .of-time{padding-top:9px;border-top:1px solid var(--rule)}
+.arrays :is(#sweep,#to-beam,#go):disabled{opacity:.55;cursor:default}
+.arrays #more{margin:4px 0 0;border-top:1px solid #c9ccd3}
+.arrays #more>summary{color:#26282d;font-weight:700;font-size:15.5px}
+.arrays #more ol{margin-top:0}
+.arrays .how{margin-top:14px}
+.arrays .how>summary{font-size:19px;font-weight:800;color:var(--ink)}
+@media(max-width:1240px){.arrays #space{height:clamp(270px,calc(57vh - 245px),440px)}.arrays :is(#waves,#graph){height:clamp(200px,calc(43vh - 185px),320px)}}
+@media(max-width:680px){ /* the beam, then the timing, and then the waves */
+  .arrays .set .knobs>div{grid-template-rows:22px 34px}.arrays .set .knobs [type=range]{height:34px}.arrays .set .knobs{gap:8px}
+  .arrays .board{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .arrays .board>*,.arrays .set>section{width:100%;margin:0}
+  .arrays .clock output{font-size:14.5px}
+  .arrays .board .set{display:contents}
+  .arrays .of-time{order:1}.arrays #low{order:2}.arrays .of-row{order:3}.arrays .of-probe{order:4}.arrays .of-each{order:5}.arrays .set .of-each.lead{order:1}
+  .arrays #space{height:290px}
+  .arrays :is(#waves,#graph){height:226px}
+  .arrays .look span{display:none}
+}

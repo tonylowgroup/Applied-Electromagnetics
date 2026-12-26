@@ -106,6 +106,10 @@
       <a class="lab-card" href="labs/mystery-load.html"><img src="images/lab_05_mystery_load.png" width="1280" height="720" loading="lazy" alt="Lab 5: a source, a cable with a slot, a probe with a meter, and a sealed box with a question mark, with the voltage along the cable"><b>Lab 5: The mystery load</b><span>Slide a probe along a cable, and find the load that’s sealed in a box.</span></a>
       <a class="lab-card" href="labs/electric-field.html"><img src="images/lab_06_electric_field.png" width="1280" height="720" loading="lazy" alt="Lab 6: a plus and a minus charge in 3D, with the lines of the electric field from one to the other, and a sphere around them that is teal where the field goes out and pink where it comes in"><b>Lab 6: Electric fields in 3D</b><span>Choose a charged shape, turn it, and see its field from every side. Then wrap a closed surface around it.</span></a>
       <a class="lab-card" href="labs/magnetic-field.html"><img src="images/lab_07_magnetic_field.png" width="1280" height="720" loading="lazy" alt="Lab 7: a coil in 3D, with the lines of the magnetic field that run through it and come back outside"><b>Lab 7: Magnetic fields in 3D</b><span>Choose a wire, a loop or a coil, and see the field that runs around its current. Then go once around, and count.</span></a>
+      <a class="lab-card" href="labs/induction.html"><img src="images/lab_08_induction.png" width="1280" height="720" loading="lazy" alt="Lab 8: a magnet leaves a coil in 3D. Beside it, the flux falls, and the voltage makes a kick"><b>Lab 8: Induction</b><span>Take a magnet, and move it through a coil yourself. The voltage follows the slope of the flux.</span></a>
+      <a class="lab-card" href="labs/plane-wave.html"><img src="images/lab_09_plane_wave.png" width="1280" height="720" loading="lazy" alt="Lab 9: a right-hand circular wave in 3D. The arrows of the electric field wind around the z axis, and on a plane across the wave, the tip of E draws a circle"><b>Lab 9: A wave in 3D</b><span>Turn a wave, and see E and H travel together. Then make a line, a circle or an ellipse from two sizes and a delay.</span></a>
+      <a class="lab-card" href="labs/light-at-a-surface.html"><img src="images/lab_10_light_at_a_surface.png" width="1280" height="720" loading="lazy" alt="Lab 10: a beam of light comes down through air onto glass. Part of it comes back as an echo, and the rest goes on, bent towards the normal, with its crests closer together"><b>Lab 10: Light meets a surface</b><span>Send light onto glass, water or metal. Change the angle and the materials, and see how much of it comes back.</span></a>
+      <a class="lab-card" href="labs/antenna-array.html"><img src="images/lab_11_antenna_array.png" width="1280" height="720" loading="lazy" alt="Lab 11: eight antennas in a row with a green beam in 3D that leans to the right, next to the amber waves that leave the row in the same direction"><b>Lab 11: Build an antenna array</b><span>Put antennas in a row, set their spacing and their timing, and steer the beam in 3D without moving anything.</span></a>
     </div>
     <p class="go"><a class="btn" href="labs/">About the labs</a></p>
   </section>
@@ -376,12 +380,13 @@
       </ol>
     </section>
     <section class="part" id="part-f">
-      <header><h3>F. Maxwell’s equations</h3><p>What happens when fields change?</p></header>
+      <header><h3>F. Maxwell’s equations</h3><p>What happens when fields change?</p><p><a href="labs/induction.html">Lab 8: Induction</a></p></header>
       <ol start="20">
         <li id="lecture-20">
           <b class="num">20</b>
           <div><h4>Faraday: a changing magnetic field drives current</h4>
-            <p>What matters is the change of flux through the loop, not the flux itself.</p></div>
+            <p>What matters is the change of flux through the loop, not the flux itself.</p>
+            <p class="links"><a href="labs/induction.html">Lab 8</a></p></div>
           <figure><div class="tex" data-tex="V_{\rm emf}=-N\frac{d\Phi}{dt}"></div><figcaption>Faraday’s law</figcaption></figure>
         </li>
         <li id="lecture-21">
@@ -393,18 +398,20 @@
       </ol>
     </section>
     <section class="part" id="part-g">
-      <header><h3>G. Plane waves</h3><p>What is light, and how does matter slow it and absorb it?</p></header>
+      <header><h3>G. Plane waves</h3><p>What is light, and how does matter slow it and absorb it?</p><p><a href="labs/plane-wave.html">Lab 9: A wave in 3D</a></p></header>
       <ol start="22">
         <li id="lecture-22">
           <b class="num">22</b>
           <div><h4>Light falls out of the equations</h4>
-            <p>Remove all charge and current, and Maxwell’s equations still have a solution that moves.</p></div>
+            <p>Remove all charge and current, and Maxwell’s equations still have a solution that moves.</p>
+            <p class="links"><a href="labs/plane-wave.html">Lab 9</a></p></div>
           <figure><div class="tex" data-tex="\begin{aligned}\mathbf{E}&amp;=\hat{\mathbf{x}}\,E_0\cos(\omega t-kz)\\ \mathbf{H}&amp;=\hat{\mathbf{y}}\,\tfrac{E_0}{\eta}\cos(\omega t-kz)\end{aligned}"></div><figcaption>Uniform plane wave</figcaption></figure>
         </li>
         <li id="lecture-23">
           <b class="num">23</b>
           <div><h4>Polarization: the shape the arrow draws</h4>
-            <p>As a wave goes by, the tip of E draws a line, a circle or an ellipse.</p></div>
+            <p>As a wave goes by, the tip of E draws a line, a circle or an ellipse.</p>
+            <p class="links"><a href="labs/plane-wave.html">Lab 9</a></p></div>
           <figure><div class="tex" data-tex="a_x=a_y,\quad \delta=\pm\tfrac{\pi}{2}"></div><figcaption>Circular polarization</figcaption></figure>
         </li>
         <li id="lecture-24">
@@ -416,18 +423,20 @@
       </ol>
     </section>
     <section class="part" id="part-h">
-      <header><h3>H. Boundaries and guides</h3><p>What happens when a wave meets a wall?</p></header>
+      <header><h3>H. Boundaries and guides</h3><p>What happens when a wave meets a wall?</p><p><a href="labs/light-at-a-surface.html">Lab 10: Light at a surface</a></p></header>
       <ol start="25">
         <li id="lecture-25">
           <b class="num">25</b>
           <div><h4>Light meets glass head-on</h4>
-            <p>This is the cable from lecture 5 again, with new names.</p></div>
+            <p>This is the cable from lecture 5 again, with new names.</p>
+            <p class="links"><a href="labs/light-at-a-surface.html">Lab 10</a></p></div>
           <figure><div class="tex" data-tex="\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}"></div><figcaption>Reflection coefficient</figcaption></figure>
         </li>
         <li id="lecture-26">
           <b class="num">26</b>
           <div><h4>Light at an angle: Snell, Brewster and fibres</h4>
-            <p>Wave crests on both sides must line up along the surface.</p></div>
+            <p>Wave crests on both sides must line up along the surface.</p>
+            <p class="links"><a href="labs/light-at-a-surface.html">Lab 10</a></p></div>
           <figure><div class="tex" data-tex="n_1\sin\theta_i=n_2\sin\theta_t"></div><figcaption>Snell’s law</figcaption></figure>
         </li>
         <li id="lecture-27">
@@ -439,7 +448,7 @@
       </ol>
     </section>
     <section class="part" id="part-i">
-      <header><h3>I. Antennas</h3><p>How do we launch a wave and aim it?</p></header>
+      <header><h3>I. Antennas</h3><p>How do we launch a wave and aim it?</p><p><a href="labs/antenna-array.html">Lab 11: Antenna arrays</a></p></header>
       <ol start="28">
         <li id="lecture-28">
           <b class="num">28</b>
@@ -456,7 +465,8 @@
         <li id="lecture-30">
           <b class="num">30</b>
           <div><h4>Steering a beam: apertures and arrays</h4>
-            <p>Many small sources agree in one direction and cancel in the others.</p></div>
+            <p>Many small sources agree in one direction and cancel in the others.</p>
+            <p class="links"><a href="labs/antenna-array.html">Lab 11</a></p></div>
           <figure><div class="tex" data-tex="F_a(\gamma)=\frac{\sin^2(N\gamma/2)}{\sin^2(\gamma/2)}"></div><figcaption>Array factor</figcaption></figure>
         </li>
       </ol>

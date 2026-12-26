@@ -162,6 +162,22 @@ Set the values yourself, watch what happens, and compare it with the equations. 
 
 **[Open Lab 7: Magnetic fields in 3D](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/magnetic-field.html)**
 
+[![Lab 8: a magnet leaves a coil in 3D. Beside it, the flux falls, and the voltage makes a kick](images/lab_08_induction.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/induction.html)
+
+**[Open Lab 8: Induction](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/induction.html)**
+
+[![Lab 9: a right-hand circular wave in 3D. The arrows of the electric field wind around the z axis, and on a plane across the wave, the tip of E draws a circle](images/lab_09_plane_wave.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/plane-wave.html)
+
+**[Open Lab 9: A wave in 3D](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/plane-wave.html)**
+
+[![Lab 10: a beam of light comes down through air onto glass. Part of it comes back as an echo, and the rest goes on, bent towards the normal, with its crests closer together](images/lab_10_light_at_a_surface.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/light-at-a-surface.html)
+
+**[Open Lab 10: Light meets a surface](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/light-at-a-surface.html)**
+
+[![Lab 11: eight antennas in a row with a green beam in 3D that leans to the right, next to the amber waves that leave the row in the same direction](images/lab_11_antenna_array.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/antenna-array.html)
+
+**[Open Lab 11: Build an antenna array](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/antenna-array.html)**
+
 ## Homework
 
 Pen-and-paper problems on the ideas of each video, with worked solutions in a separate file. Try the problems first.

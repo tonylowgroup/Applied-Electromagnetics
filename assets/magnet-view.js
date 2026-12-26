@@ -27,7 +27,7 @@ const MagnetView = (() => {
   const turnsOf = (N, long, B) => Math.max(1, Math.min(N, 60, Math.ceil(55 * long / B)));
   const around = (r, z, t) => [r * Math.cos(t), r * Math.sin(t), z];                                                  // a place on a circle around the z axis
   const onDonut = (p, turn, t) => { const r = p.a + p.b * Math.cos(t); return [r * Math.cos(turn), r * Math.sin(turn), p.b * Math.sin(t)]; };
-  function body(parts, B) {
+  function body(parts, B, light = 1) { // `light` below 1 lets it step back, behind a sphere
     const out = [], end = 0.93 * B;
     parts.forEach((p, i) => {
       const s = Math.sign(p.I), up = [0, 0, s], z0 = p.z || 0;
@@ -38,16 +38,17 @@ const MagnetView = (() => {
         if (s) { const m = Math.max(2, Math.round(2 * half / (B / 4))); for (let j = 0; j < m; j++) out.push(flow([x, 0, -half + 2 * half * (j + 0.5) / m], up, 9, { mid: true, lift: 0.02 * B })); for (const q of [-half, half]) out.push(flow([x, 0, q], up, 11, { tip: true, lift: 0.02 * B })); }
       }
       if (p.kind === 'rod' || p.kind === 'tube') {
-        const core = p.kind === 'tube' && i === 0 && parts.length > 1, solid = p.kind === 'rod', n = core ? 12 : 22, m = 9, at = (a, b) => around(p.a, end * (2 * b / m - 1), TAU * a / n);
+        const solid = p.kind === 'rod', core = solid && i === 0 && parts.length > 1, n = core ? 14 : 22,      // the inner wire of a cable is a thick wire, too
+          m = 9, at = (a, b) => around(p.a, end * (2 * b / m - 1), TAU * a / n);
         for (let a = 0; a < n; a++) for (let b = 0; b < m; b++) {
-          const e = 1 - 0.75 * Math.abs(2 * (b + 0.5) / m - 1) ** 3, light = 0.8 + 0.2 * Math.cos(TAU * a / n - 1), pts = [at(a, b), at(a + 1, b), at(a + 1, b + 1), at(a, b + 1)];
-          out.push(core ? face(pts, COPPER.map(v => Math.round(v * light)), 0.95 * e) : solid ? face(pts, COPPER, 0.2 * e, 0.1) : face(pts, [150, 158, 172], 0.12 * e, 0.09));
+          const e = 1 - 0.75 * Math.abs(2 * (b + 0.5) / m - 1) ** 3, pts = [at(a, b), at(a + 1, b), at(a + 1, b + 1), at(a, b + 1)];
+          out.push(solid ? face(pts, COPPER, (core ? 0.3 : 0.2) * e, 0.1) : face(pts, [150, 158, 172], 0.12 * e, 0.09));
         }
-        for (const z of [-end, end]) { out.push(...path(circle([0, 0, z], X, Y, p.a, 40), solid || core ? COPPER : GREY, 1.4, 0.9)); if (solid) for (let a = 0; a < n; a++) out.push(face([[0, 0, z], around(p.a, z, TAU * a / n), around(p.a, z, TAU * (a + 1) / n)], COPPER, 0.22)); }
-        if (!s) return; const size = core ? 9 : 8, wide = p.a > 0.05 * B, ring = !core && wide ? 6 : 0, r = solid ? 0.62 * p.a : p.a;
-        for (const h of core || !wide ? [-0.65, -0.22, 0.22, 0.65] : solid ? [-0.6, 0, 0.6] : [-0.62, 0, 0.62]) { if (core || solid || !wide) out.push(flow([0, 0, h * end], up, 9, { mid: true, lift: 1.2 * p.a })); else for (let a = 0; a < ring; a++) out.push(flow(around(r, h * end, TAU * (a + (h ? 0.25 : 0)) / ring), up, size, { mid: true, light: 0.85, lift: 0.01 * B })); }
+        for (const z of [-end, end]) { out.push(...path(circle([0, 0, z], X, Y, p.a, 40), solid ? COPPER : GREY, 1.4, 0.9)); if (solid) for (let a = 0; a < n; a++) out.push(face([[0, 0, z], around(p.a, z, TAU * a / n), around(p.a, z, TAU * (a + 1) / n)], COPPER, 0.22)); }
+        if (!s) return; const wide = p.a > 0.05 * B, ring = wide ? 6 : 0, r = solid ? 0.62 * p.a : p.a;
+        for (const h of !wide ? [-0.65, -0.22, 0.22, 0.65] : solid ? [-0.6, 0, 0.6] : [-0.62, 0, 0.62]) { if (solid || !wide) out.push(flow([0, 0, h * end], up, 9, { mid: true, lift: 1.2 * p.a })); else for (let a = 0; a < ring; a++) out.push(flow(around(r, h * end, TAU * (a + (h ? 0.25 : 0)) / ring), up, 8, { mid: true, light: 0.85, lift: 0.01 * B })); }
         if (solid && ring) for (const h of [-0.3, 0.3]) for (let a = 0; a < 4; a++) out.push(flow(around(r, h * end, TAU * (a + 0.5) / 4), up, 7, { mid: true, light: 0.8 }));
-        for (const z of [-end, end]) { if (solid || core || !wide) out.push(flow([0, 0, z], up, core || !wide ? 11 : 8, { tip: true, lift: 0.02 * B })); const k = solid ? 6 : 10; if (ring) for (let a = 0; a < k; a++) out.push(flow(around(r, z, TAU * (a + 0.5) / k), up, 8, { tip: true, lift: 0.02 * B })); }
+        for (const z of [-end, end]) { if (solid || !wide) out.push(flow([0, 0, z], up, !wide ? 11 : 8, { tip: true, lift: 0.02 * B })); const k = solid ? 6 : 10; if (ring) for (let a = 0; a < k; a++) out.push(flow(around(r, z, TAU * (a + 0.5) / k), up, 8, { tip: true, lift: 0.02 * B })); }
       }
       if (p.kind === 'ring') { out.push(...path(circle([0, 0, z0], X, Y, p.a, 72), WHITE, 5)); if (s) for (let j = 0; j < 8; j++) { const t = TAU * j / 8; out.push(flow(around(p.a, z0, t), [-s * Math.sin(t), s * Math.cos(t), 0], 9, { lift: 0.01 * B })); } }
       if (p.kind === 'square') {
@@ -64,6 +65,7 @@ const MagnetView = (() => {
         if (s && p.b > 0.03 * B) for (let j = 0; j < marks; j++) { const t = TAU * Math.floor(j * n / marks) / n, e = [Math.cos(t), Math.sin(t), 0]; out.push(flow(onDonut(p, t, 0), [0, 0, -s], 6.5, { turn: true, lift: 0.01 * B }), flow(onDonut(p, t, Math.PI), [0, 0, s], 6.5, { turn: true, lift: 0.01 * B }), flow(onDonut(p, t, Math.PI / 2), e.map(v => v * s), 6.5, { turn: true, lift: 0.01 * B })); }
       }
     });
+    if (light < 1) for (const q of out) if (q.kind === 'face') q.alpha *= light; else q.light = (q.light || 1) * light;
     return out;
   }
 
@@ -134,7 +136,7 @@ const MagnetView = (() => {
   // ---------- How strong H is on the plane y = 0. From one line to the next it halves. `top` is the strength of the brightest places.
   function strength(parts, B) {
     const n = 44, on = live(parts), at = j => B * (2 * j / n - 1), H = [], out = []; if (!on.length) return { items: out, top: 0 };
-    const even = on.length === 1 && !on[0].x || on[0].kind === 'tube'; for (let i = 0; i <= n; i++) { H.push([]); for (let j = 0; j <= n; j++) { const [a, b] = [even && i > n / 2 ? n - i : i, j > n / 2 ? n - j : j]; H[i].push(a !== i ? H[a][b] : b !== j ? H[i][b] : Math.hypot(...M.field(on, at(i) + 1e-7 * B, 0, at(j) + 1e-7 * B))); } }
+    const even = on.length === 1 && !on[0].x || ['rod', 'tube'].includes(on[0].kind); for (let i = 0; i <= n; i++) { H.push([]); for (let j = 0; j <= n; j++) { const [a, b] = [even && i > n / 2 ? n - i : i, j > n / 2 ? n - j : j]; H[i].push(a !== i ? H[a][b] : b !== j ? H[i][b] : Math.hypot(...M.field(on, at(i) + 1e-7 * B, 0, at(j) + 1e-7 * B))); } }
     const list = H.flat().sort((a, b) => a - b), top = nice(list[Math.floor(0.95 * (list.length - 1))]); if (!(top > 0)) return { items: out, top: 0 };
     const V = H.map(row => row.map(v => clamp(Math.log2(Math.max(v, 1e-12) / top), -9, 3))), round = p => { const k = Math.min(1, 0.99 * B / (Math.hypot(p[0], p[2]) || 1)); return p.map(v => v * k); };      // cells at the rim end on the circle
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
@@ -145,7 +147,7 @@ const MagnetView = (() => {
     return { items: out, top };
   }
 
-  // ---------- Once around: violet, and brighter as far as the walk has got. The band beside it shows H along the way: outwards and teal
+  // ---------- Once around a loop: violet, and brighter as far as the walk has got. The band beside it shows H along the loop: outwards and teal
   // where it helps, inwards and pink where it's against you. Teal minus pink is the current.
   function way(steps, share = 0, B = 0.4) {
     if (!steps || steps.length < 2) return []; const pts = steps.map(q => q.p), n = pts.length, mid = mean(pts), out = [], size = steps.map(q => Math.abs(q.d)).sort((a, b) => a - b), most = size[Math.floor(0.97 * (n - 1))], wide = Math.max(...pts.map(p => apart(p, mid))), long = Math.min(0.14 * B, 0.5 * wide), front = Math.min(0.13 * B, 0.6 * wide);      // a little to the front, so that a coil doesn't hide it
@@ -159,7 +161,7 @@ const MagnetView = (() => {
       }
     }
     for (const f of [0.125, 0.375, 0.625, 0.875]) { const j = Math.round(f * last), a = closed[Math.max(0, j - 1)], b = closed[Math.min(last, j + 1)], d = apart(a, b) || 1; out.push({ kind: 'head', c: closed[j], way: b.map((v, k) => (v - a[k]) / d), size: 9, rgb: LOOP, light: 1, flat: true, lift: front + 0.004 * B }); }
-    if (share > 0) { const j = Math.min(last - 1, Math.floor(here)), f = here - j; out.push({ kind: 'spot', c: closed[j].map((v, k) => v + (closed[j + 1][k] - v) * f), size: 6.5, rgb: [255, 255, 255], lift: front + 0.05 * B }); }
+    if (share > 0) { const j = Math.min(last - 1, Math.floor(here)), f = here - j; out.push({ kind: 'spot', c: closed[j].map((v, k) => v + (closed[j + 1][k] - v) * f), size: 6.5, rgb: LOOP, lift: front + 0.05 * B }); }
     return out;
   }
 
@@ -168,13 +170,13 @@ const MagnetView = (() => {
     const all = [], sector = (a, b, m) => Math.floor(((Math.atan2(b, a) / TAU + 1) % 1) * m), cap = (v, m) => Math.min(m - 1, Math.max(0, Math.floor(v * m)));
     for (const p of parts) {
       if (!p.I) continue; const sums = new Map(), two = parts.length > 1, far = Math.hypot(x - (p.x || 0), y) || 1e-9, N = p.kind === 'coil' ? Math.max(1, Math.round(p.n * p.l)) : 1, s = Math.sign(p.I);
-      const which = { piece: () => 0, wire: (X, Y, h) => p.l === Infinity ? cap(Math.atan2(h - z, far) / Math.PI + 0.5, two ? 9 : 11) : cap(h / p.l + 0.5, 11), rod: (X, Y) => sector(X, Y, 12) + 12 * (Math.hypot(X, Y) > 0.707 * p.a ? 1 : 0), tube: (X, Y) => two && p === parts[0] ? 0 : sector(X, Y, 14), ring: (X, Y) => sector(X, Y, 16), square: (X, Y) => { const h = p.s / 2, side = Math.abs(X - h) < 1e-6 * h ? 0 : Math.abs(Y - h) < 1e-6 * h ? 1 : Math.abs(X + h) < 1e-6 * h ? 2 : 3; return 4 * side + cap([Y, -X, -Y, X][side] / p.s + 0.5, 4); }, coil: (X, Y, h) => cap(h / p.l + 0.5, Math.min(N, 20)), donut: (X, Y) => sector(X, Y, Math.min(p.N, 20)) };
+      const which = { piece: () => 0, wire: (X, Y, h) => p.l === Infinity ? cap(Math.atan2(h - z, far) / Math.PI + 0.5, two ? 9 : 11) : cap(h / p.l + 0.5, 11), rod: (X, Y) => two && far > p.a ? 0 : sector(X, Y, two ? 8 : 12) + 12 * (!two && Math.hypot(X, Y) > 0.707 * p.a ? 1 : 0), tube: (X, Y) => sector(X, Y, 14), ring: (X, Y) => sector(X, Y, 16), square: (X, Y) => { const h = p.s / 2, side = Math.abs(X - h) < 1e-6 * h ? 0 : Math.abs(Y - h) < 1e-6 * h ? 1 : Math.abs(X + h) < 1e-6 * h ? 2 : 3; return 4 * side + cap([Y, -X, -Y, X][side] / p.s + 0.5, 4); }, coil: (X, Y, h) => cap(h / p.l + 0.5, Math.min(N, 20)), donut: (X, Y) => sector(X, Y, Math.min(p.N, 20)) };
       M.pieces(p, x, y, z, (X, Y, h, a, b, c) => {
         const k = which[p.kind](X, Y, h), u = x - X, v = y - Y, w = z - h, d2 = u * u + v * v + w * w; if (d2 < 1e-24) return; const f = 1 / (2 * TAU * d2 * Math.sqrt(d2)), size = Math.hypot(a, b, c); let q = sums.get(k); if (!q) sums.set(k, q = { k, H: [0, 0, 0], c: [0, 0, 0], dl: [0, 0, 0], m: 0 });
         q.H[0] += f * (b * w - c * v); q.H[1] += f * (c * u - a * w); q.H[2] += f * (a * v - b * u); q.m += size; [X, Y, h].forEach((e, j) => q.c[j] += size * e); [a, b, c].forEach((e, j) => q.dl[j] += e / p.I * s);
       });
       for (const q of [...sums.values()].sort((a, b) => a.k - b.k)) {
-        let c = q.c.map(v => v / q.m), dl = q.dl; if (p.kind === 'coil') { c = [x < 0 ? -p.a : p.a, 0, c[2]]; dl = [0, (x < 0 ? -s : s) * 0.6 * p.a, 0]; }      // a group of whole turns stands at the side of the probe
+        let c = q.c.map(v => v / q.m), dl = q.dl; if (p.kind === 'coil') { const e = Math.hypot(x, y), [u, v] = e > 1e-9 ? [x / e, y / e] : [1, 0]; c = [u * p.a, v * p.a, c[2]]; dl = [-v * s * 0.6 * p.a, u * s * 0.6 * p.a, 0]; }      // a group of whole turns stands at the side of the probe
         if (p.kind === 'ring' || p.kind === 'tube' && c[0] ** 2 + c[1] ** 2 > 1e-12) { const e = p.a / (Math.hypot(c[0], c[1]) || 1); c = [c[0] * e, c[1] * e, c[2]]; } if (p.kind === 'donut') { const t = Math.atan2(c[1], c[0]); c = [(p.a - p.b) * Math.cos(t), (p.a - p.b) * Math.sin(t), 0]; dl = [0, 0, s * p.b]; }
         all.push({ c, H: q.H, dl });
       }

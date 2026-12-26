@@ -22,12 +22,14 @@
 
   // ---------- State. The probe is R cm from the middle, t degrees down from the z axis. The closed surface has its size and its
   // centre in cm. B is how far one can see. `side` is -1 when the probe was dragged across the axis: every shape looks the same there.
-  // `cover` hides what a task asks for until there's a prediction: 'all', 'lines' (the field lines too) or 'far' (only “twice as far”)
+  // `cover` hides what a task asks for until there's a prediction: 'all', 'lines' (the field lines too), 'flux' (only what goes through
+  // the closed surface), 'change' (nothing yet, but 'flux' as soon as the surface or a charge changes) or, on the first page, 'far' (only
+  // “twice as far”). While all is covered, the net flux stays in view until the surface changes: `known`
   const start = { shape: 'point', R: 10, t: 90, B: 40, S: 'none', size: 10, x: 0, z: 0 };
   const s = { ...start, ...SHAPES.point.set }, show = { lines: true, arrows: false, volts: false, slice: false, pieces: false, log: false };
   const view = { yaw: VIEWS.angle[0], pitch: VIEWS.angle[1] };
-  let parts, scene = [], q = {}, flux = null, scale = 1, step = 0, fitted = false, turning = false, walking = false, held = null, curves = null, side = 1, cover = null, chain = 1;
-  const cm = v => plain(v, 1) + ' cm', p4 = v => plain(Number(v.toPrecision(4)), 9), hidden = () => cover === 'all' || cover === 'lines', big = v => Math.abs(v) >= 9999.5 ? Number(v.toPrecision(3)).toLocaleString('en').replaceAll(',', ' ') : round3(v), volts = v => neat(big(v)) + ' V/m', nano = v => neat(round3(v / nC)) + ' nC', cap = (v, a, b) => Math.min(b, Math.max(a, v));
+  let parts, scene = [], q = {}, flux = null, scale = 1, step = 0, fitted = false, turning = false, walking = false, held = null, curves = null, side = 1, cover = null, known = true, chain = 1;
+  const cm = v => plain(v, 1) + ' cm', p4 = v => plain(Number(v.toPrecision(4)), 9), hidden = () => cover === 'all' || cover === 'lines', shut = () => hidden() || cover === 'flux', asked = () => cover && cover !== 'far', big = v => Math.abs(v) >= 9999.5 ? Number(v.toPrecision(3)).toLocaleString('en').replaceAll(',', ' ') : round3(v), volts = v => neat(big(v)) + ' V/m', nano = v => neat(round3(v / nC)) + ' nC', cap = (v, a, b) => Math.min(b, Math.max(a, v));
   unit.field = v => volts(Math.abs(v) < 5e-4 ? 0 : v); unit.volt = v => neat(big(Math.abs(v) < 5e-4 ? 0 : v)) + ' V'; unit.charge = v => nano(Math.abs(v) < 5e-13 ? 0 : v);
   const place = (R = s.R, t = s.t) => [Math.abs(t % 180) < 1e-9 ? 0 : R / 100 * Math.sin(t * RAD), Math.abs(t - 90) < 1e-9 ? 0 : R / 100 * Math.cos(t * RAD)], out = () => [Math.sin(s.t * RAD), Math.cos(s.t * RAD)];
   const S = () => ({ kind: s.S, s: s.size / 100, x: s.x / 100, z: s.z / 100 }), along = () => s.t === 0 || s.t === 180, across = () => s.t === 90;
@@ -44,7 +46,9 @@
 
   // ---------- Work out what has changed: 'shape', 'surface', 'probe' or only the 'words'
   let written = 0, later = 0;
+  const changed = () => { known = false; if (cover === 'change') cover = 'flux'; };
   function update(what, quick = false) {
+    if (cover === 'far' && what === 'probe') cover = null;
     if (what === 'shape') { parts = SHAPES[s.shape].parts(s); const { q, q2 } = SHAPES[s.shape].set, first = SHAPES[s.shape].parts({ ...s, q, q2 }), size = t => Math.hypot(...F.field(first, ...place(s.B / 4, t))); scale = 0.3 * s.B / 100 / (Math.max(size(90), size(0)) || 1); curves = null; }
     if (what === 'shape' || what === 'surface' || fitted) measureFlux(quick);
     if (what === 'shape') picture();
@@ -56,8 +60,8 @@
   function picture() {
     const B = s.B / 100, slice = show.slice; scene = [...W.axes(B), ...W.body(parts, B)]; step = 0;
     if (show.lines && cover !== 'lines') scene.push(...W.lineItems(W.lines(parts, B, { slice }), B, show.pieces ? 0.4 : 1));
-    if (show.arrows) scene.push(...W.arrows(parts, B, { slice }));
-    if (show.volts) { const h = W.heights(parts, B); step = h.step; scene.push(...h.items); }
+    if (show.arrows && cover !== 'lines') scene.push(...W.arrows(parts, B, { slice }));
+    if (show.volts && cover !== 'lines') { const h = W.heights(parts, B); step = h.step; scene.push(...h.items); }
   }
   function measureFlux(quick) {
     if (fitted) fitSize(); if (s.S === 'none') { flux = null; return; }
@@ -72,7 +76,7 @@
   const word = v => v === Infinity ? 'endless' : neat(plain(v, 2)), most = k => k[4] + (k[0] === '\\ell' || (k[0] === 'a' && k[4] === 100) ? k[5] : 0);
   function makeKnobs() { // the settings of a shape
     $('knobs').innerHTML = Object.entries(SHAPES[s.shape].knobs).map(([key, k]) => `<div><label for="${key}">${k[1]}</label><span class="val"><i class="tex"></i><input id="${key}" inputmode="${most(k) > k[4] ? 'text' : 'decimal'}" autocomplete="off"><em>${k[2]}</em></span><input type="range" id="${key}-r" min="${k[3]}" max="${most(k)}" step="${k[5]}" aria-label="${k[1]}, in ${k[2]}"></div>`).join('');
-    Object.entries(SHAPES[s.shape].knobs).forEach(([key, k], j) => { tex($('knobs').querySelectorAll('.tex')[j], k[0]); wire(key, quick => update('shape', quick)); });
+    Object.entries(SHAPES[s.shape].knobs).forEach(([key, k], j) => { tex($('knobs').querySelectorAll('.tex')[j], k[0]); wire(key, quick => { changed(); update('shape', quick); }); });
   }
   const PLACE = { R: ['R', '', 'cm', 0, 40, 0.5], t: ['\\theta', '', '°', 0, 180, 5], size: ['', '', 'cm', 1, 40, 0.5], x: ['x', '', 'cm', -40, 40, 0.5], z: ['z', '', 'cm', -40, 40, 0.5] };
   const rule = key => { const k = [...(SHAPES[s.shape].knobs[key] || PLACE[key])]; if (['R', 'size', 'x', 'z'].includes(key)) { k[4] = s.B; if (k[3] < 0) k[3] = -s.B; } return k; };
@@ -94,13 +98,14 @@
     for (const b of document.querySelectorAll('[data-shape]')) b.setAttribute('aria-pressed', b.dataset.shape === s.shape);
     for (const b of document.querySelectorAll('[data-surface]')) b.setAttribute('aria-pressed', b.dataset.surface === s.S);
     for (const b of document.querySelectorAll('[data-key]')) b.setAttribute('aria-pressed', show[b.dataset.key]);
-    $('surface-knobs').hidden = $('through').hidden = s.S === 'none'; $('fit').setAttribute('aria-pressed', fitted); $('nearer').disabled = s.B === FAR[0]; $('further').disabled = s.B === FAR.at(-1); put($('range'), `You see ${s.B} cm each way`);
+    $('surface-knobs').hidden = $('through').hidden = s.S === 'none'; $('fit').setAttribute('aria-pressed', fitted); $('nearer').disabled = s.B === FAR[0]; $('further').disabled = s.B === FAR.at(-1); put($('range'), `You see ${s.B} cm each way`); $('how').hidden = !!asked();
     // What the probe reads
-    const shut = hidden(); $('probe-reads').hidden = shut; $('veil').hidden = !shut; $('equations').hidden = shut;
-    put($('walk-out'), `${cm(s.R)}: ${shut ? '?' : q.on ? 'on the charge' : volts(q.size)}`); put(document.querySelector('[for=size]'), { ball: 'Radius', can: 'Radius', box: 'Half a side' }[s.S] || 'Size');
+    const veil = hidden(); $('probe-reads').hidden = veil; $('veil').hidden = !veil; $('equations').hidden = veil;
+    put($('walk-out'), `${cm(s.R)}: ${veil ? '?' : q.on ? 'on the charge' : volts(q.size)}`); put(document.querySelector('[for=size]'), { ball: 'Radius', can: 'Radius', box: 'Half a side' }[s.S] || 'Size');
     if (s.S !== 'none') put($('through-what'), { ball: `the sphere\n${cm(s.size)} in radius`, can: `the cylinder\n${cm(s.size)} in radius, ${cm(2 * s.size)} high`, box: `the box\nwith sides of ${cm(2 * s.size)}`, balloon: 'the balloon' }[s.S]);
     put($('q-E'), q.on ? 'on the charge' : volts(q.size < 5e-4 ? 0 : q.size)); put($('q-way'), q.on || q.size < 5e-4 ? '' : points()); put($('q-V'), q.on && !['ball', 'shell'].includes(parts[0].kind) && parts[0].kind !== 'disc' ? '' : unit.volt(q.V));
     put($('q-far'), cover === 'far' ? '?' : q.far === null || q.on || q.size < 5e-4 ? '' : plain(q.far * 100, q.far < 0.1 ? 1 : 0) + '%');
+    const net = !shut() || hidden() && known; $('flux-veil').hidden = net; $('f-net').parentNode.hidden = !net; for (const id of ['f-out', 'f-in']) $(id).parentNode.hidden = shut();
     if (flux) { put($('f-out'), flux.on ? '?' : nano(flux.out)); put($('f-in'), flux.on ? '?' : nano(-flux.into)); put($('f-net'), flux.on ? '?' : unit.charge(flux.net)); $('f-net').parentNode.className = flux.on ? '' : flux.net > 5e-13 ? 'more' : flux.net < -5e-13 ? 'less' : ''; }
     put($('space-note'), note());
   }
@@ -111,10 +116,12 @@
   }
   const NOTE = { point: 'Every sphere around the charge is crossed by the same number of lines.', line: 'From above, the lines are a star. From the side, they’re a ladder.', sheet: 'The lines can’t spread, so the field doesn’t get weaker.', shell: 'No line begins inside, and none goes in.', ball: 'Lines begin everywhere in the ball, because there’s charge everywhere.', sheets: 'Between the sheets the two fields add up. Outside they cancel.' };
   function note() {
-    if (cover === 'lines') return 'The field lines are hidden until you’ve made your prediction.';
+    if (cover === 'all' && show.volts) return 'The plane shows the potential as a height. The field stays hidden until your prediction.';
+    if (shut()) return 'First your prediction, in the task. Until then, what gives the answer away stays hidden.';
+    if (cover === 'far') return 'And twice as far away, what’s left of the field? Pull the probe out to see, or predict it in task 1.';
     if (show.volts) return step ? `The plane shows the potential: teal above zero, pink below it. One line for every ${plain(step, 4)} V.` : 'There is no potential difference to show.';
     if (flux) return flux.on ? 'The charge sits right on the surface. Make the surface a little larger or smaller.' : flux.out - flux.into < 1e-13 ? 'No field goes through this surface.' : 'Teal tiles let the field out, and pink ones let it in.';
-    if (show.pieces && !hidden()) return 'The violet dots are pieces of the charge. The violet arrows are their fields at the probe, tip to tail.';
+    if (show.pieces) return 'The violet dots are pieces of the charge. The violet arrows are their fields at the probe, tip to tail.';
     if (show.arrows && !show.lines) return 'All arrows have the same length. The brighter one is, the stronger is the field there.';
     if (!parts.some(p => p.q)) return 'No charge, no field.';
     if (s.shape === 'ring') return `In the middle, the pieces ${s.q > 0 ? 'push' : 'pull'} equally in all directions.`; if (s.shape === 'cable') return `Every line runs from the ${s.q > 0 ? 'wire to the shield' : 'shield to the wire'}. None gets out.`;
@@ -127,7 +134,7 @@
     const u = new URLSearchParams(location.search), w = u.get('shape'); if (SHAPES[w]) { s.shape = w; Object.assign(s, SHAPES[w].set); } if (FAR.includes(+u.get('B'))) s.B = +u.get('B'); if (['ball', 'can', 'box', 'balloon'].includes(u.get('S'))) s.S = u.get('S');
     for (const key of [...Object.keys(SHAPES[s.shape].knobs), ...Object.keys(PLACE)]) if (u.has(key)) { const v = u.get(key) === 'endless' ? Infinity : number(u.get(key)); if (!Number.isNaN(v)) set(key, v); }
   }
-  function choose(shape, more = {}) { stop(); const { look, keys, cover: hide = null, ...rest } = more; cover = hide; side = 1; chain = 1; Object.assign(s, SHAPES[shape].set, rest, { shape }); for (const k of ['q', 'a', 'l', 'd', 'b']) if (s[k] === 'endless') s[k] = Infinity; fitted = false; for (const k in back) delete back[k]; makeKnobs(); if (look) turnTo(look); if (keys) for (const k of Object.keys(show)) show[k] = keys.includes(k); update('shape'); }
+  function choose(shape, more = {}) { stop(); const { look, keys, cover: hide = null, ...rest } = more; cover = hide; known = true; side = 1; chain = 1; Object.assign(s, SHAPES[shape].set, rest, { shape }); for (const k of ['q', 'a', 'l', 'd', 'b']) if (s[k] === 'endless') s[k] = Infinity; fitted = false; for (const k in back) delete back[k]; makeKnobs(); if (look) turnTo(look); if (keys) for (const k of Object.keys(show)) show[k] = keys.includes(k); update('shape'); }
   function fitSize() { const { S, size, x, z } = fitting(); Object.assign(s, { S, size: Math.max(0.5, size), x, z }); }
 
   // ---------- The picture
@@ -136,7 +143,7 @@
   function drawSpace() {
     const c = sheet('space'); if (!c) return; const { g, w, h } = c, B = s.B / 100; cam = W.camera(view, B, w, h);
     const P = [side * q.r, 0, q.z], p = screen(P), O = screen([0, 0, 0]);
-    W.paint(g, cam, [...scene, ...flux ? flux.items : []]);
+    W.paint(g, cam, [...scene, ...flux ? shut() ? W.surface(flux.tiles.map(t => ({ ...t, D: 0 }))) : flux.items : []]);
     if (s.S !== 'none') { const m = screen([s.x / 100, 0, s.z / 100]); g.strokeStyle = TEAL; g.lineWidth = 2; g.beginPath(); g.arc(...m, 13, 0, 7); g.stroke(); }
     // The probe: its distance from the middle, the arrow of the field, and, if asked for, the pieces it's made of
     stroke(g, 'rgba(244,244,244,.75)', 1.5, [O, p], [5, 5]);
@@ -276,8 +283,9 @@
     // Gauss
     const law = [`\\oint_S${D_}\\cdot d\\mathbf{s}=Q\\;\\text{inside}`];
     if (!flux || flux.on) add('Gauss: what the flux counts', '13.2', [{ tex: law, text: ' ', how: flux ? 'the charge sits on the surface: make it larger or smaller' : 'choose a closed surface to see its flux', read: () => dash }], true);
+    else if (shut()) add('Gauss: what the flux counts', '13.2', [{ tex: law, text: ' ', how: 'first your prediction, in the task', read: () => dash }], true);
     else add('Gauss: what the flux counts', '13.2', [{ tex: law, value: flux.Q, unit: 'charge', scale: Math.max(Math.abs(flux.Q), flux.out, -flux.into, 1e-13), how: 'the flux of D = ε₀E through the surface: out and in, added up', read: () => flux.net }], true);
-    if (flux && !flux.on) {
+    if (flux && !flux.on && !shut()) {
       const fits = surfaceFits();
       if (fits && !q.on) { const kind = s.S, h = 2 * s.size / 100, r = s.size / 100, A = kind === 'ball' ? 4 * Math.PI * r * r : kind === 'can' ? 2 * Math.PI * r * h : fits.lids * h * h, sub = kind === 'ball' ? 'R' : kind === 'can' ? 'r' : 'z', sgn = kind === 'box' && q.z < s.z / 100 ? -1 : 1; add('Let symmetry do the work', '13.2', [{ tex: [`${E_(sub)}=${sgn < 0 ? '-' : ''}\\frac{Q}{${e0}A}`, `=${sgn < 0 ? '-' : ''}\\frac{${nn(Math.abs(flux.Q) < 1e-6 * parts.reduce((m, p) => m + Math.abs(p.q), 0) ? 0 : flux.Q / nC)}}{${e0}\\times${p4(A)}}`, `\\;\\text{with }A=${{ ball: '4\\pi R^2', can: '2\\pi r h', box: fits.lids === 1 ? '\\text{the upper lid}' : '\\text{two lids}' }[kind]}`], value: sgn * flux.Q / (F.EPS0 * A), unit: 'field', scale: Math.max(Math.abs(flux.Q / (F.EPS0 * A)), 1e-3 * strong), how: fits.lids === 1 ? 'the probe. There’s no field at the lower lid, outside the sheets' : 'the probe', read: v => sub === 'R' ? v.ER : sub === 'r' ? v.Er : v.Ez }]); }
       else if (fitted) add('Let symmetry do the work', '13.2', [{ tex: [`${E_()}=\\frac{Q}{${e0}A}\\;?`], text: ' ', how: 'not here: E isn’t the same wherever it goes through. Gauss’s law is still true, but it can’t give you E', read: () => dash }]);
@@ -321,13 +329,13 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.shape) choose(d.shape);
-    if (d.surface) { fitted = false; s.S = d.surface; update('surface'); }
+    if (d.surface) { changed(); fitted = false; s.S = d.surface; update('surface'); }
     if (d.view) turnTo(d.view);
     if (d.key) { show[d.key] = !show[d.key]; if (d.key === 'pieces' && show.pieces) chain = 0; if (d.key === 'slice' && show.slice && !turning) turnTo('side'); update('shape'); }
     if (d.way) { stop(); s.t = +d.way; update('probe'); }
   });
   $('fit').addEventListener('click', () => {
-    fitted = !fitted; if (fitted) { if (!s.R) s.R = s.B / 4; if (s.shape === 'sheet' && Math.abs(Math.cos(s.t * RAD)) < 0.01) s.t = 0; fitSize(); if (F.touches(parts, S())) s.R = Math.min(s.B, Math.round(3 * s.R) / 2); }      // not on the charge itself
+    changed(); fitted = !fitted; if (fitted) { if (!s.R) s.R = s.B / 4; if (s.shape === 'sheet' && Math.abs(Math.cos(s.t * RAD)) < 0.01) s.t = 0; fitSize(); if (F.touches(parts, S())) s.R = Math.min(s.B, Math.round(3 * s.R) / 2); }      // not on the charge itself
     update('surface');
   });
   $('nearer').addEventListener('click', () => zoom(-1)); $('further').addEventListener('click', () => zoom(1));
@@ -336,7 +344,7 @@
   $('walk').addEventListener('input', e => { stop(); set('R', +e.target.value); update('probe', true); }); $('walk').addEventListener('change', () => update('probe'));
   for (const [id, way] of [['left', -1], ['right', 1]]) $(id).addEventListener('click', () => { stop(); set('R', s.R + way * (s.B > 80 ? 2 : 0.5)); update('probe'); });
   for (const key of ['R', 't']) wire(key, quick => update('probe', quick));
-  for (const key of ['size', 'x', 'z']) wire(key, quick => { fitted = false; update('surface', quick); });
+  for (const key of ['size', 'x', 'z']) wire(key, quick => { changed(); fitted = false; update('surface', quick); });
 
   // Turn the picture by dragging it, or drag the probe or the middle of the closed surface. Two fingers zoom.
   {
@@ -349,7 +357,7 @@
     const drag = (x, y) => {
       if (held === 'view') { aim = null; view.yaw -= (x - at[0]) * 0.0085; view.pitch = cap(view.pitch + (y - at[1]) * 0.0085, -Math.PI / 2, Math.PI / 2); refresh(); }
       if (held === 'probe') { const [X, Z] = inPlane(x, y, [side * q.r, q.z]), a = Math.abs(X); if (a > 0.01 * s.B) side = Math.sign(X); let t = Math.atan2(a, Z) / RAD; for (const m of [0, 90, 180]) if (Math.abs(t - m) < 5) t = m; s.t = Math.round(t); s.R = Math.round(2 * cap(Math.hypot(a, Z), 0, s.B)) / 2; update('probe', true); }
-      if (held === 'surface') { const [X, Z] = inPlane(x, y, [s.x / 100, s.z / 100]), snap = v => Math.abs(v) < 0.02 * s.B ? 0 : Math.round(2 * cap(v, -s.B, s.B)) / 2; fitted = false; s.x = snap(X); s.z = snap(Z); update('surface', true); }
+      if (held === 'surface') { const [X, Z] = inPlane(x, y, [s.x / 100, s.z / 100]), snap = v => Math.abs(v) < 0.02 * s.B ? 0 : Math.round(2 * cap(v, -s.B, s.B)) / 2; changed(); fitted = false; s.x = snap(X); s.z = snap(Z); update('surface', true); }
       at = [x, y];
     };
     c.addEventListener('pointerdown', e => { const [x, y] = spot(e); fingers.set(e.pointerId, [x, y]); c.setPointerCapture(e.pointerId); stop(); if (fingers.size === 2) { const [a, b] = [...fingers.values()]; spread = Math.hypot(a[0] - b[0], a[1] - b[1]); return; } held = what(x, y, e.pointerType === 'touch'); at = [x, y]; sure = e.pointerType !== 'touch' || held !== 'view'; if (held === 'view' && turning) { turning = false; $('turn').setAttribute('aria-pressed', false); } });
@@ -371,7 +379,7 @@
     const { shape, cover: hide = 'all', ...rest } = JSON.parse(set), guessed = byGuess || $('task-guess').querySelector('[aria-pressed=true]') || !$('task-a').hidden;
     choose(shape, { R: 10, B: 40, S: 'none', x: 0, z: 0, keys: 'lines', look: 'angle', ...rest, cover: guessed || hide === 'no' ? null : hide }); if (!byGuess) $(to || (matchMedia('(max-width: 680px)').matches ? 'picture' : 'bench')).scrollIntoView();
   });
-  $('task-guess').addEventListener('click', e => { if (e.target.closest('button')) uncover(); }); $('task-check').addEventListener('click', uncover); $('unveil').addEventListener('click', uncover);
+  $('task-guess').addEventListener('click', e => { if (e.target.closest('button')) uncover(); }); $('task-check').addEventListener('click', uncover); for (const b of document.querySelectorAll('.unveil')) b.addEventListener('click', uncover);
 
   // ---------- Start
   texOnPage(); recall(); if (!location.search) cover = 'far'; makeKnobs(); update('shape');
