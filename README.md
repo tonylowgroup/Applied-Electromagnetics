@@ -96,6 +96,10 @@ $$
 
 **Lecture 20, coming soon to YouTube.** Put a strong magnet into a coil and hold it still: the meter shows nothing at all. Pull it out, and the needle kicks. A magnetic field doesn't drive a current. A change does, and that is Faraday's law.
 
+![Lecture 22: Who sets the speed?](images/video_22_thumbnail.png)
+
+**Lecture 22, coming soon to YouTube.** Shake a charge twice as hard, and the wave that runs out is twice as strong, but it isn't any faster. So who sets its speed? See the speed of light fall out of Maxwell's equations, with two loops and one division.
+
 ![Lecture 23: Add a filter, get light?](images/video_23_thumbnail.png)
 
 **Lecture 23, coming soon to YouTube.** Put two polarizing filters across each other, and no light gets through. Slide a third one in between, and light comes back. How can a filter that only takes light away give some back? The answer is the direction of the electric field.
@@ -236,6 +240,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 20 cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf)**
 
+### Video 22. Light falls out of the equations
+
+[![Cheat sheet for Video 22, Light falls out of the equations](images/video_22_cheat_sheet.png)](Video_22_Light_Falls_Out_of_the_Equations_cheat_sheet.pdf)
+
+**[Open the Video 22 cheat sheet (PDF)](Video_22_Light_Falls_Out_of_the_Equations_cheat_sheet.pdf)**
+
 ### Video 23. Polarization: the shape the arrow draws
 
 [![Cheat sheet for Video 23, Polarization: the shape the arrow draws](images/video_23_cheat_sheet.png)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf)
@@ -365,7 +375,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 22 | **Light falls out of the equations** | Remove all charge and current, and Maxwell's equations still have a solution that moves. | Uniform plane wave |
+| 22 | **Light falls out of the equations** <br> [Cheat sheet (PDF)](Video_22_Light_Falls_Out_of_the_Equations_cheat_sheet.pdf) | Remove all charge and current, and Maxwell's equations still have a solution that moves. | Uniform plane wave |
 | 23 | **Polarization: the shape the arrow draws** <br> [Cheat sheet (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf) | As a wave goes by, the tip of E draws a line, a circle or an ellipse. | Circular polarization |
 | 24 | **Waves that fade: loss and skin depth** <br> [Cheat sheet (PDF)](Video_24_Waves_That_Fade_cheat_sheet.pdf) | Whether a material counts as a conductor depends on the frequency. | Skin depth of a good conductor |
 
