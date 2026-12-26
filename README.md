@@ -146,6 +146,14 @@ Set the values yourself, watch what happens, and compare it with the equations. 
 
 **[Open Lab 3: Matching with a stub](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/stub.html)**
 
+[![Lab 4: the plane of impedances with a walk marked by dots, and the same walk on the Smith chart, where it is part of a circle](images/lab_04_smith_chart.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/smith-chart.html)
+
+**[Open Lab 4: The Smith chart](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/smith-chart.html)**
+
+[![Lab 5: a source, a cable with a slot, a probe with a meter, and a sealed box with a question mark, with the voltage along the cable](images/lab_05_mystery_load.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/mystery-load.html)
+
+**[Open Lab 5: The mystery load](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/mystery-load.html)**
+
 ## Homework
 
 Pen-and-paper problems on the ideas of each video, with worked solutions in a separate file. Try the problems first.

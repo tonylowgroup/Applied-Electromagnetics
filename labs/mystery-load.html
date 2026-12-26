@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 5: The mystery load</title>
+<meta name="claude:search" content="Interactive slotted-line lab, part of the Applied Electromagnetics lecture course. A load is sealed in a box at the end of a cable. Students slide a probe, write down the highest and lowest voltage and the place of the minimum, work out S, the wavelength and the reflection coefficient, find the load on the Smith chart, and open the box. Six boxes, and new random ones with a number to share. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A load is sealed in a box. Slide a probe along the cable, write down what it reads, and find the load on the Smith chart. Then open the box.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 5: The mystery load">
+<meta property="og:description" content="Slide a probe, read the voltage, and find the load that’s sealed in the box.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/mystery-load.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_05_mystery_load.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match smith mystery" id="lab">
+    <header>
+      <h1>Lab 5: The mystery load</h1>
+      <p>A load is sealed in a box at the end of a cable. All you have is a probe that reads the voltage along the cable. Find the load with <a href="../#lecture-5">lecture 5</a> and the map of <a href="../#lecture-7">lecture 7</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <figure class="view" id="line-fig">
+        <figcaption>
+          <div class="quick" role="group" aria-label="Boxes"><h2>Box</h2> <button type="button" data-box="A">A</button> <button type="button" data-box="B">B</button> <button type="button" data-box="C">C</button> <button type="button" data-box="D">D</button> <button type="button" data-box="E">E</button> <button type="button" data-box="F">F</button> <button type="button" id="new">New mystery box</button> <label class="number"><span>or its number</span><input id="number" inputmode="numeric" autocomplete="off"></label></div>
+          <button type="button" id="swap" aria-pressed="false" hidden></button>
+        </figcaption>
+        <canvas id="line" role="img" aria-label="The source, a cable with a slot, the probe with its meter, and the sealed box. Below, the voltage along the cable, as far as the probe has been."></canvas>
+      </figure>
+
+      <section class="notebook" aria-label="Your notebook">
+        <h2>Write down what the probe reads here</h2>
+        <div class="cells">
+          <div id="hi-row"><button type="button" id="m-hi">V max</button><output id="n-hi"></output></div>
+          <div id="lo-row"><button type="button" id="m-lo">V min</button><output id="n-lo"></output></div>
+          <div id="next-row"><button type="button" id="m-next">next V min</button><output id="n-next"></output></div>
+          <div id="ref-row"><button type="button" id="m-ref">V min, shorted</button><output id="n-ref"></output></div>
+        </div>
+      </section>
+
+      <div class="board">
+        <figure class="view">
+          <canvas id="chart" tabindex="0" role="img" aria-label="Smith chart with the circle that follows from your readings, and your dot. Drag the dot, or use the arrow keys."></canvas>
+          <p class="note" id="chart-note" aria-live="polite"></p>
+        </figure>
+        <div class="read" id="answer">
+          <h2>Your load</h2>
+          <table>
+            <tbody>
+              <tr><th><i class="tex" data-tex="Z_0"></i> of the cable</th><td id="a-z0"></td></tr>
+              <tr><th>on the ruler</th><td id="a-ruler"></td></tr>
+              <tr><th><i class="tex" data-tex="z_L"></i> on the map</th><td id="a-z"></td></tr>
+            </tbody>
+          </table>
+          <div class="knobs two">
+            <div><label for="aR">Load</label><span class="val"><i class="tex" data-tex="R_L"></i><input id="aR" autocomplete="off"><em>Ω</em></span></div>
+            <div><label for="aX">Reactance</label><span class="val"><i class="tex" data-tex="X_L"></i><input id="aX" autocomplete="off"><em>Ω</em></span></div>
+          </div>
+          <button type="button" class="main" id="open">Open the box</button>
+          <p id="verdict-box" aria-live="polite"></p>
+          <button type="button" id="show" hidden>Show me what’s inside</button>
+          <div class="keys">
+            <button type="button" class="k-turn" data-key="turn" aria-pressed="false">help: show the turn</button>
+            <button type="button" class="k-grid" data-key="fine" aria-pressed="false">more lines</button>
+          </div>
+          <p class="note" id="box-is"></p>
+        </div>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">From the readings to the load</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <p class="small">★ the ones to remember. A tick means that your step agrees with what’s in the box, as well as one can read the scale. (7.2) is equation 2 of lecture 7, as on its cheat sheet.</p>
+      </section>
+      <div class="how">
+        <h2>How to find a load</h2>
+        <ol>
+          <li>Slide the probe. Write down <i class="tex" data-tex="V_{\max}"></i>, <i class="tex" data-tex="V_{\min}"></i> and the next <i class="tex" data-tex="V_{\min}"></i>.</li>
+          <li><i class="tex" data-tex="S"></i> is the highest reading over the lowest. It gives the circle.</li>
+          <li>Two <i class="tex" data-tex="V_{\min}"></i> are half a wavelength apart.</li>
+          <li>On the map, start at <i class="tex" data-tex="V_{\min}"></i>, the left crossing. Turn towards the load, by the distance to <i class="tex" data-tex="V_{\min}"></i> divided by λ.</li>
+          <li>Read <i class="tex" data-tex="z_L"></i>, and multiply by <i class="tex" data-tex="Z_0"></i>.</li>
+        </ol>
+        <p>Do it by hand as well: print a <a href="../Smith_chart_printable.pdf">blank Smith chart</a>.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Sweep</button>
+        <button type="button" class="step" id="left" aria-label="Probe 1 millimetre to the left">‹</button>
+        <label class="scrub"><span class="sr">Place of the probe</span><input type="range" id="walk" min="0" max="250" step="0.1"></label>
+        <button type="button" class="step" id="right" aria-label="Probe 1 millimetre to the right">›</button>
+        <output id="walk-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All ten tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"box":"A"}' data-guess="0 V|2.5 V|5 V" data-right="1">
+        <h3>What the probe reads</h3>
+        <p class="q">The wave towards the load has 5 V everywhere. At the load, the probe reads 7.5 V, and that’s the highest reading. Predict: what’s the lowest one? Then press Sweep.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">2.5 V. Where the echo helps, the probe reads 5 + 2.5 V, and where it takes away, 5 − 2.5 V. So the echo has half the size of the wave, and <i class="tex" data-tex="S"></i> is 7.5 ÷ 2.5 = 3. Go back to both places, and write them down with “V max” and “V min”.</p></details>
+        <p class="from">Lecture <a href="../#lecture-5">5</a>: what a probe can read</p>
+      </li>
+      <li data-task='{"box":"B"}' data-guess="λ/4|λ/2|λ" data-right="1">
+        <h3>How long is the wave?</h3>
+        <p class="q">Nobody tells you the frequency. Predict: how far apart are two V min next to each other, compared with the wavelength? Then find two, and write them down.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Half a wavelength, because the echo has to cover the distance twice, out and back. Here it’s 80 cm. So the wave is 1.6 m long, and the frequency is 2 × 10⁸ ÷ 1.6 = 125 MHz. A cable and a voltmeter are enough to measure a frequency.</p></details>
+        <p class="from">Lecture <a href="../#lecture-5">5</a>: what a probe can read</p>
+      </li>
+      <li data-task='{"box":"A"}' data-guess="V max|V min|Both the same" data-right="1">
+        <h3>Why everyone uses V min</h3>
+        <p class="q">The place of V max would tell you just as much as the place of V min. Predict: which of the two can you find more exactly? Then move 5 cm away from each, and see how much the reading changes.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">V min. 5 cm away from V max, the reading only drops from 7.50 to 7.42 V, by 1%. 5 cm away from V min, it rises from 2.50 to 2.73 V, by 9%. So V max is broad and flat, and V min is narrow. The larger <i class="tex" data-tex="S"></i> is, the narrower it gets.</p></details>
+        <p class="from">Lecture <a href="../#lecture-5">5</a>: two arrows turning apart</p>
+      </li>
+      <li data-task='{"box":"B"}' data-guess="25 Ω|100 Ω" data-right="0">
+        <h3>Two resistors, one S</h3>
+        <p class="q">In this box is a plain resistor, and <i class="tex" data-tex="S"></i> is 2. On a 50 Ω cable, 25 Ω and 100 Ω both do that. Predict: which one is it if V min is right at the load?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">25 Ω. A load smaller than <i class="tex" data-tex="Z_0"></i> turns the echo upside down, so it takes away right at the load. With 100 Ω, V max would be there. Both have the same circle on the map. 25 Ω is at the left crossing, and 100 Ω at the right one.</p></details>
+        <p class="from">Lecture <a href="../#lecture-5">5</a>: two ratios, one echo</p>
+      </li>
+      <li data-task='{"box":"C"}' data-guess="V max|V min" data-right="0">
+        <h3>Coil or capacitor?</h3>
+        <p class="q">Predict: if there’s a coil in the box, which comes first on the way back from the load, V max or V min? Then slide the probe away from the load, slowly.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">V max. Coils are in the upper half of the map. From there, the turn away from the load goes clockwise, and reaches the right crossing first. That’s V max. With a capacitor, V min comes first. So one look tells you which of them is in the box. Here it’s a coil.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: moving is turning</p>
+      </li>
+      <li data-task='{"box":"C"}' data-guess="Clockwise|Anticlockwise" data-right="1">
+        <h3>Find the load on the map</h3>
+        <p class="q">On the map, V min is the left crossing of the pink circle. Predict: which way do you turn from there, to get back to the load? Then do the whole measurement: write down V max, V min and the next V min, and put your dot on the map.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Anticlockwise, towards the load. V min is 75 cm from the load, and the wave is 200 cm long, so go 0.375 on the ruler, to the top of the circle. There, <i class="tex" data-tex="z"></i> is 0.6 + j0.8, and times 50 Ω that’s 30 + j40 Ω. It’s the unknown load of lecture 7. Put your dot there, and open the box.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: reading the map</p>
+      </li>
+      <li data-task='{"box":"D"}' data-guess="A coil|A capacitor" data-right="1">
+        <h3>A shorter wave</h3>
+        <p class="q">Another box, at another frequency. Slide the probe back to the first V min or V max, and no further. Predict: is there a coil or a capacitor inside? Then measure the load.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A capacitor: V min comes first, 12 cm from the load. <i class="tex" data-tex="S"></i> is 3 again. The next V min is 30 cm further, so λ is 60 cm, and 12 cm is 0.2 of it. On the map that’s 1.7 − j1.3, and times 50 Ω about 85 − j67 Ω. A centimetre counts more now: on this short wave it’s a turn of 12°.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: reading the map</p>
+      </li>
+      <li data-task='{"box":"E"}' data-guess="None|Half of it|All of it" data-right="0">
+        <h3>Down to zero</h3>
+        <p class="q">This cable has 75 Ω. Sweep it, and the lowest reading is 0 V. Predict: how much of the power does the load take?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">None. If the echo can bring the voltage down to zero, it’s as strong as the wave itself. <i class="tex" data-tex="S"></i> is infinite, and the dot is on the rim. Only a short, an open end, a pure coil or a pure capacitor do that. V min is 25 cm from the load, 0.125 λ, and the map gives −j1. So it’s a capacitor with −j75 Ω.</p></details>
+        <p class="from">Lecture <a href="../#lecture-6">6</a>: where the power goes</p>
+      </li>
+      <li data-task='{"box":"F"}' data-guess="At the short|λ/8 away from it|λ/4 away from it" data-right="0">
+        <h3>Out of reach</h3>
+        <p class="q">Between the slot and this box there’s more cable, and nobody knows how long it is. Predict: if you put a short on instead of the load, where is V min? Then try it, and write the place down.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">At the short, and at every half wavelength from it. So each V min with the short is as good as the load’s own place. Here it’s at 37 cm on the slot. Put the load back on: its V min is at 54.6 cm, 17.6 cm further. That replaces the distance to the load. With <i class="tex" data-tex="S"></i> = 2.62 and λ = 200 cm, measured as before, the load is 25 − j25 Ω.</p></details>
+        <p class="from">Lecture <a href="../#lecture-6">6</a>: half and quarter wavelength</p>
+      </li>
+      <li data-task='{"box":"new"}'>
+        <h3>A box that nobody knows</h3>
+        <p class="q">Here is a new load. Measure it, put your dot on the map, and open the box. The box opens if the dot is within 6% of the radius. Every box has a number, so you can send it to a friend and compare.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Three readings are enough: V max, V min and the next V min. <i class="tex" data-tex="S"></i> gives the circle, the distance between two V min gives λ, and the distance from the load to V min gives the place on the circle. If the dot is off, the box stays shut, and the lab tells you which step to look at.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: your turn</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The probe doesn’t know the equations.</strong> The voltage along the cable comes from Ohm’s law at the load and the cable’s inductance and capacitance per metre, a millimetre at a time. The meter shows its peak, with three digits. The sheet works only with what you wrote down, so a careless reading gives a wrong load, as it does on a real bench.</p>
+      <p><strong>Left out:</strong> loss in the cable, a probe that disturbs the wave, and a needle that trembles. Real probes also read power more often than voltage, so check which one a meter shows. The source gives 10 V behind a resistance equal to <i class="tex" data-tex="Z_0"></i>, so the wave towards the load has 5 V. Waves run at 2 × 10⁸ m/s. Today a network analyzer does all this in a moment, and shows the same map on its screen.</p>
+      <p><strong>From the lectures:</strong> an equation numbered (5.4) is number 4 of lecture 5. Cheat sheets: <a href="../Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf">5, echoes</a>, <a href="../Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf">6, input impedance and power</a>, <a href="../Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf">7, the Smith chart</a>. To get to know the map first, go to <a href="smith-chart.html">Lab 4</a>. To match the load that you’ve found, go to <a href="stub.html">Lab 3</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/chart-engine.js"></script>
+<script src="../assets/probe-lab.js"></script>
+</body>
+</html>
