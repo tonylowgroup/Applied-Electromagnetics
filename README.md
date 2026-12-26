@@ -128,6 +128,10 @@ $$
 
 **Lecture 29, coming soon to YouTube.** The box of a satellite dish says “gain 10 000”. You feed it with 1 watt, and a little less than 1 watt comes out. So where is the 10 000? Learn to read an antenna, and see how a thin wire can catch far more than its own size.
 
+![Lecture 30: Nothing moves?](images/video_30_thumbnail.png)
+
+**Lecture 30, coming soon to YouTube.** A flat panel on a roof follows a satellite across the sky, and nothing on it moves. It only changes when each of its small antennas sends, by trillionths of a second. Build a beam from two antennas, then sixteen, then a whole surface.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -300,6 +304,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 29 cheat sheet (PDF)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_cheat_sheet.pdf)**
 
+### Video 30. Steering a beam: apertures and arrays
+
+[![Cheat sheet for Video 30, Steering a beam: apertures and arrays](images/video_30_cheat_sheet.png)](Video_30_Steering_a_Beam_cheat_sheet.pdf)
+
+**[Open the Video 30 cheat sheet (PDF)](Video_30_Steering_a_Beam_cheat_sheet.pdf)**
+
 ## Labs
 
 Set the values yourself, watch what happens, and compare it with the equations. The labs run in your browser, with nothing to install.
@@ -423,7 +433,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | --- | --- | --- | --- |
 | 28 | **How a wire lets go of a wave** | Only accelerating charge radiates. | Far field of a Hertzian dipole |
 | 29 | **Reading an antenna: pattern, gain and link** <br> [Cheat sheet (PDF)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_cheat_sheet.pdf) | An antenna does not create power. It takes it from some directions and gives it to others. | Friis transmission formula |
-| 30 | **Steering a beam: apertures and arrays** | Many small sources agree in one direction and cancel in the others. | Array factor |
+| 30 | **Steering a beam: apertures and arrays** <br> [Cheat sheet (PDF)](Video_30_Steering_a_Beam_cheat_sheet.pdf) | Many small sources agree in one direction and cancel in the others. | Array factor |
 
 New videos are added as they are finished. Titles may change slightly as each one is finished.
 
