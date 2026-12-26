@@ -96,6 +96,10 @@ $$
 
 **Lecture 20, coming soon to YouTube.** Put a strong magnet into a coil and hold it still: the meter shows nothing at all. Pull it out, and the needle kicks. A magnetic field doesn't drive a current. A change does, and that is Faraday's law.
 
+![Lecture 23: Add a filter, get light?](images/video_23_thumbnail.png)
+
+**Lecture 23, coming soon to YouTube.** Put two polarizing filters across each other, and no light gets through. Slide a third one in between, and light comes back. How can a filter that only takes light away give some back? The answer is the direction of the electric field.
+
 ![Lecture 25: Make the echo vanish](images/video_25_thumbnail.png)
 
 **Lecture 25, coming soon to YouTube.** In the evening, with the lamp on, you see your own face in the window. Glass is clear, so why does any light turn around, and why four percent? Answer it with one formula you already know from cables, then make the echo vanish.
@@ -228,6 +232,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 20 cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf)**
 
+### Video 23. Polarization: the shape the arrow draws
+
+[![Cheat sheet for Video 23, Polarization: the shape the arrow draws](images/video_23_cheat_sheet.png)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf)
+
+**[Open the Video 23 cheat sheet (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf)**
+
 ### Video 25. Light meets glass head-on
 
 [![Cheat sheet for Video 25, Light meets glass head-on](images/video_25_cheat_sheet.png)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf)
@@ -346,7 +356,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
 | 22 | **Light falls out of the equations** | Remove all charge and current, and Maxwell's equations still have a solution that moves. | Uniform plane wave |
-| 23 | **Polarization: the shape the arrow draws** | As a wave goes by, the tip of E draws a line, a circle or an ellipse. | Circular polarization |
+| 23 | **Polarization: the shape the arrow draws** <br> [Cheat sheet (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf) | As a wave goes by, the tip of E draws a line, a circle or an ellipse. | Circular polarization |
 | 24 | **Waves that fade: loss and skin depth** | Whether a material counts as a conductor depends on the frequency. | Skin depth of a good conductor |
 
 ### H. Boundaries and guides
