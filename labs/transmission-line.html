@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lab 1: Transmission line</title>
-<meta name="claude:search" content="Interactive lab on a transmission line, part of the Applied Electromagnetics lecture course. Students set the source resistance, the characteristic impedance and the load, watch the waves bounce from the transient to the steady state, and compare the lab's readings with the equations for reflection, standing-wave ratio, input impedance and power. Dark bench beside a white sheet of equations.">
+<meta name="claude:search" content="Interactive lab on a transmission line, part of the Applied Electromagnetics lecture course. Students set the source resistance, the characteristic impedance and the load, a resistance with a coil or capacitor, watch the waves bounce from the transient to the steady state, and compare the lab's readings with the equations for reflection, standing-wave ratio, input impedance and power. Dark bench beside a white sheet of equations.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Set the source, the cable and the load, watch the echoes settle, and compare the lab’s readings with the equations: reflection, standing-wave ratio, input impedance and power.">
 <meta name="theme-color" content="#191a1d">
@@ -40,19 +40,22 @@
           <label><input type="radio" name="source" id="battery" value="battery"><span>Battery</span></label>
         </fieldset>
           <div class="quick" id="quick" role="group" aria-label="Ready-made settings">
-            <button type="button" data-set='{"Rg":12.5,"Z0":50,"RL":150,"length":1.5}'>As in lecture 9</button>
-            <button type="button" data-set='{"RL":"Z0"}'>Matched load</button>
+            <button type="button" data-set='{"Rg":12.5,"Z0":50,"RL":150,"XL":0,"length":1.5}'>Lecture 9</button>
+            <button type="button" data-set='{"RL":"Z0","XL":0}'>Matched load</button>
             <button type="button" data-set='{"Rg":"Z0"}'>Matched source</button>
-            <button type="button" data-set='{"RL":"open"}'>Open</button>
-            <button type="button" data-set='{"RL":0}'>Short</button>
+            <button type="button" data-set='{"RL":"open","XL":0}'>Open</button>
+            <button type="button" data-set='{"RL":0,"XL":0}'>Short</button>
+            <button type="button" data-set='{"RL":30,"XL":40}'>Coil</button>
           </div>
         </div>
         <div class="knobs" id="knobs">
-          <div><label for="Rg"><i class="tex" data-tex="R_g"></i> Source resistance</label><span class="val"><input id="Rg" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Rg-r" min="0" max="182" aria-label="Source resistance"></div>
-          <div><label for="Z0"><i class="tex" data-tex="Z_0"></i> Cable impedance</label><span class="val"><input id="Z0" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z0-r" min="0" max="100" aria-label="Characteristic impedance of the cable"></div>
-          <div><label for="length"><i class="tex" data-tex="l"></i> Cable length</label><span class="val"><input id="length" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="length-r" min="0.5" max="4" step="0.05" aria-label="Length of the cable"></div>
-          <div><label for="RL"><i class="tex" data-tex="R_L"></i> Load resistance</label><span class="val"><input id="RL" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="RL-r" min="0" max="200" aria-label="Load resistance, from a short circuit to an open end"></div>
+          <div><label for="Rg">Source<span class="more"> resistance</span></label><span class="val"><i class="tex" data-tex="R_g"></i><input id="Rg" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Rg-r" min="0" max="182" aria-label="Source resistance"></div>
+          <div><label for="Z0">Cable<span class="more"> impedance</span></label><span class="val"><i class="tex" data-tex="Z_0"></i><input id="Z0" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z0-r" min="0" max="100" aria-label="Characteristic impedance of the cable"></div>
+          <div class="long"><label for="length">Length<span class="more"> of the cable</span></label><span class="val"><i class="tex" data-tex="l"></i><input id="length" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="length-r" min="0.5" max="4" step="0.05" aria-label="Length of the cable"></div>
+          <div><label for="RL">Load<span class="more"> resistance</span></label><span class="val"><i class="tex" data-tex="R_L"></i><input id="RL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="RL-r" min="0" max="200" aria-label="Load resistance, from a short circuit to an open end"></div>
+          <div><label for="XL">Reactance<span class="more"> of the load</span></label><span class="val"><i class="tex" data-tex="X_L"></i><input id="XL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="XL-r" min="-182" max="182" aria-label="Load reactance: below zero a capacitor, above zero a coil"></div>
         </div>
+        <p class="note" id="load-is" aria-live="polite"></p>
       </div>
 
       <figure class="view">
@@ -78,7 +81,7 @@
       </figure>
 
       <figure class="view">
-        <figcaption><h2>The bounce diagram</h2><span class="note">Time runs down. Each line is one wave, and the shading is the voltage.</span></figcaption>
+        <figcaption><h2>The bounce diagram</h2><span class="note" id="bounce-note"></span></figcaption>
         <canvas id="bounce" role="img" aria-label="Bounce diagram: place along the cable across, time downwards, one line for each wave"></canvas>
       </figure>
 
@@ -110,38 +113,44 @@
   </div>
 
   <section class="tries band" aria-labelledby="tries-title">
-    <div><h2 id="tries-title">Five things to try</h2>
+    <div><h2 id="tries-title">Six things to try</h2>
     <p>Make your prediction first. Then set it up, and see whether the lab agrees with you.</p></div>
     <ol id="tries">
       <li>
         <h3>Match the load</h3>
         <p>Make the load equal to the cable’s 50 Ω. Predict: how many waves will run on the cable, and what will the standing-wave ratio be?</p>
-        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":50,"length":1.5}'>Set it up</button>
+        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":50,"XL":0,"length":1.5}'>Set it up</button>
         <details><summary>Check your answer</summary><p>One wave, and <i class="tex" data-tex="S=1"></i>. The load takes everything, so there is no echo, and the peak is 4 V at every place. The first wave is already the steady state.</p></details>
       </li>
       <li>
         <h3>Match the source instead</h3>
         <p>Put the load back to 150 Ω, and make the source 50 Ω. Predict: does the standing-wave ratio go back to 1?</p>
-        <button type="button" data-set='{"sine":true,"Rg":50,"Z0":50,"RL":150,"length":1.5}'>Set it up</button>
+        <button type="button" data-set='{"sine":true,"Rg":50,"Z0":50,"RL":150,"XL":0,"length":1.5}'>Set it up</button>
         <details><summary>Check your answer</summary><p>No. <i class="tex" data-tex="S"></i> depends only on the load and the cable, so it stays 3. What changes is the transient: the first echo to come home is also the last, and the steady state is there soon after <i class="tex" data-tex="2T"></i> = 15 ns.</p></details>
       </li>
       <li>
         <h3>Change only the length</h3>
         <p>Go back to the 12.5 Ω source and shorten the cable from 1.5 m to 1 m. Predict: does <i class="tex" data-tex="S"></i> change? Does the voltage at the load?</p>
-        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":150,"length":1}'>Set it up</button>
+        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":150,"XL":0,"length":1}'>Set it up</button>
         <details><summary>Check your answer</summary><p><i class="tex" data-tex="S"></i> stays 3. But at 1.5 m, every new forward wave came back in step with the last one, and at 1 m it comes back turned over. So the forward waves add up to 3.08 V instead of 5.71 V, and the peak at the load falls from 8.57 V to 4.62 V.</p></details>
       </li>
       <li>
         <h3>Twice as much, or half as much</h3>
         <p>Try a load of 100 Ω, twice the cable’s 50 Ω, and then one of 25 Ω, half of it. Predict: which one makes the bigger echo? Where is the voltage highest?</p>
-        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":100,"length":1.5}'>Set up 100 Ω</button>
-        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":25,"length":1.5}'>Set up 25 Ω</button>
+        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":100,"XL":0,"length":1.5}'>Set up 100 Ω</button>
+        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":25,"XL":0,"length":1.5}'>Set up 25 Ω</button>
         <details><summary>Check your answer</summary><p>The echoes are the same size, a third of the wave, so <i class="tex" data-tex="S"></i> is 2 for both. But with 25 Ω the echo is turned over. The load then sits at a minimum, and the first maximum is a quarter wavelength away, 50 cm from the load.</p></details>
+      </li>
+      <li>
+        <h3>Give the load a coil</h3>
+        <p>Put 30 Ω in series with a coil, which adds j40 Ω at 100 MHz. The size of this impedance is 50 Ω, the same as the cable. Predict: is there an echo?</p>
+        <button type="button" data-set='{"sine":true,"Rg":12.5,"Z0":50,"RL":30,"XL":40,"length":1.5}'>Set it up</button>
+        <details><summary>Check your answer</summary><p>Yes, and a big one. It is half as tall as the wave, so <i class="tex" data-tex="S"></i> is 3, just as with 150 Ω. To match the cable, the whole complex number has to be right, not just its size. But this echo starts a quarter turn ahead, so the first maximum isn’t at the load. It is an eighth of a wavelength away, 25 cm.</p></details>
       </li>
       <li>
         <h3>Take away all resistance</h3>
         <p>A battery with no resistance, and nothing at the far end. Your circuits course says 5 V. Predict: where does the voltage at the open end settle?</p>
-        <button type="button" data-set='{"sine":false,"Rg":0,"Z0":50,"RL":"open","length":1.5}'>Set it up</button>
+        <button type="button" data-set='{"sine":false,"Rg":0,"Z0":50,"RL":"open","XL":0,"length":1.5}'>Set it up</button>
         <details><summary>Check your answer</summary><p>It never does. It jumps between 10 V and 0 V for ever, because every echo is as big as the one before it. The 5 V is only the average. Any resistance at the source, however small, makes it settle there in the end.</p></details>
       </li>
     </ol>
@@ -150,8 +159,8 @@
   <section class="method band" aria-labelledby="how-title">
     <h2 id="how-title">What the lab does, and what it leaves out</h2>
     <div>
-      <p><strong>The lab doesn’t use the equations it is compared with.</strong> It moves the two waves along the cable step by step, and applies Ohm’s law at each end: <i class="tex" data-tex="V=V_g-R_gI"></i> at the source and <i class="tex" data-tex="V=R_LI"></i> at the load. Every reading comes from those voltages and currents.</p>
-      <p><strong>Left out:</strong> loss in the cable, and coils or capacitors at the ends. The source is 5 V, as a peak value for the sine wave. Waves run at 2 × 10⁸ m/s, so at 100 MHz one wavelength on this cable is 2 m. <i class="tex" data-tex="T"></i> is the time for one trip, as in lecture 9. At normal speed, everything is slowed down 160 million times.</p>
+      <p><strong>The lab doesn’t use the equations it is compared with.</strong> It moves the two waves along the cable step by step, and applies Ohm’s law at each end: <i class="tex" data-tex="V=V_g-R_gI"></i> at the source and <i class="tex" data-tex="V=R_LI"></i> at the load. A coil adds <i class="tex" data-tex="L\,dI/dt"></i> to the load’s voltage, and a capacitor adds its charge divided by <i class="tex" data-tex="C"></i>. Every reading comes from those voltages and currents.</p>
+      <p><strong>Left out:</strong> loss in the cable, and coils or capacitors at the source. At the load, the coil or capacitor is in series with the resistor. Its value is the one that gives your reactance at 100 MHz, and the battery meets the same part. The source is 5 V, as a peak value for the sine wave. Waves run at 2 × 10⁸ m/s, so at 100 MHz one wavelength on this cable is 2 m. <i class="tex" data-tex="T"></i> is the time for one trip, as in lecture 9. At normal speed, everything is slowed down 160 million times.</p>
       <p><strong>From the lectures:</strong> an equation numbered (5.4) is number 4 of lecture 5. Cheat sheets: <a href="../Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf">lecture 5</a>, <a href="../Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf">lecture 6</a>, <a href="../Video_09_Bouncing_Pulses_cheat_sheet.pdf">lecture 9</a>.</p>
     </div>
   </section>
@@ -162,6 +171,7 @@
   <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
 </footer>
 <script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
 <script src="../assets/line-engine.js"></script>
 <script src="../assets/line-lab.js"></script>
 </body>

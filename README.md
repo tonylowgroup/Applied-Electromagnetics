@@ -138,6 +138,10 @@ Set the values yourself, watch what happens, and compare it with the equations. 
 
 **[Open Lab 1: Transmission line](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/transmission-line.html)**
 
+[![Lab 2: a source, line 1, line 2 and a load, with the impedance as a staircase and the voltage along the lines](images/lab_02_matching.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/matching.html)
+
+**[Open Lab 2: Matching with a second line](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/matching.html)**
+
 ## Homework
 
 Pen-and-paper problems on the ideas of each video, with worked solutions in a separate file. Try the problems first.
