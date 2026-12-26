@@ -142,6 +142,10 @@ Set the values yourself, watch what happens, and compare it with the equations. 
 
 **[Open Lab 2: Matching with a second line](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/matching.html)**
 
+[![Lab 3: a source, a feed line, a shorted stub that branches off like the arm of a Y, and a load, with the voltage along the line](images/lab_03_stub.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/stub.html)
+
+**[Open Lab 3: Matching with a stub](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/stub.html)**
+
 ## Homework
 
 Pen-and-paper problems on the ideas of each video, with worked solutions in a separate file. Try the problems first.

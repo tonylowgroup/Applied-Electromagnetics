@@ -2,8 +2,8 @@
 // All physics is in match-engine.js: `lab` is the lab, `p` holds what the equations predict. Drawing and text: lab-kit.js.
 {
   const E = MatchEngine, { DT, DZ, L1, F0 } = E;
-  const { $, INK, neat, round3, digits, plain, unit, ohms, angle, real, polar, series, put, fill, f_, e_, n_, par, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
-    extremes, listEquations, compare, fit, texOnPage } = LabKit;
+  const { $, INK, neat, round3, digits, plain, unit, ohms, angle, real, polar, series, put, fill, f_, e_, n_, par, byRatio, evenly, bothSigns, number, boxes, sheet, stroke, curve, say, dot, axis, drag,
+    edges, arrowHead, sineSource, loadAtEnd, smithGrid, heat, extremes, listEquations, compare, fit, texOnPage, taskBar } = LabKit;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const DARK = '#191a1d', AMBER = '#ffb347', PLASTIC2 = '#2c5a63';
 
@@ -20,15 +20,8 @@
   const limits = { Z01: [20, 150], Z02: [10, 300], RL: [5, 500], XL: [-300, 300], l: [0.01, 1], d: [0, 1], f: [80, 320] };
   const tenth = v => Math.round(v * 10) / 10 || 0, cm = v => Math.round(v * 100) / 100;
   const clean = { Z01: tenth, Z02: tenth, RL: tenth, XL: tenth, l: cm, d: cm, f: tenth };
-  const snap = R => R < 20 ? Math.round(R * 2) / 2 : R < 200 ? Math.round(R) : Math.round(R / 5) * 5;
-  const log = (key, steps) => { const [a, b] = limits[key], r = Math.log(b / a); return { from: i => Math.min(b, Math.max(a, snap(a * Math.exp(r * i / steps)))), to: v => steps * Math.log(v / a) / r }; };
-  const same = { from: v => v, to: v => v };
-  const slide = { Z01: log('Z01', 100), RL: log('RL', 100), Z02: log('Z02', 200), l: same, d: same, f: same,
-    XL: { from: i => Math.sign(i) * Math.min(300, snap(50 * Math.abs(i) / (200 - Math.abs(i)))) || 0, to: X => 200 * X / (Math.abs(X) + 50) } };
-  const parse = (key, text) => {
-    const w = text.trim().toLowerCase().replace(',', '.').replace('−', '-').replace(/^([+-]?)\s*j/, '$1'), v = parseFloat(w);
-    return Number.isNaN(v) ? null : clean[key](Math.min(limits[key][1], Math.max(limits[key][0], v)));
-  };
+  const slide = { Z01: byRatio(limits.Z01, 100), RL: byRatio(limits.RL, 100), Z02: byRatio(limits.Z02, 200), l: evenly, d: evenly, f: evenly, XL: bothSigns(300) };
+  const parse = (key, text) => { const v = number(text); return Number.isNaN(v) ? null : clean[key](Math.min(limits[key][1], Math.max(limits[key][0], v))); };
 
   // ---------- New lines for new settings
   const nice = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200];
@@ -99,14 +92,12 @@
   function showMap(on) { whole = on; $('whole').setAttribute('aria-pressed', on); put($('whole'), on ? 'Hide the map' : 'Show every design'); }
 
   // ---------- Drawing
-  const edges = w => w < 620 ? [58, w - 62] : [150, w - 118];
   const strip = document.createElement('canvas'); strip.height = 1;
   function shade() { // the voltage along the lines as a shade, lavender for plus and orange for minus
     strip.width = N + 1; const g = strip.getContext('2d'), img = g.createImageData(N + 1, 1);
     for (let k = 0, q = 0; k <= N; k++, q += 4) { const v = lab.v(k, t); img.data.set(v < 0 ? INK.minus : INK.plus, q); img.data[q + 3] = 205 * Math.min(1, Math.abs(v) / limit); }
     g.putImageData(img, 0, 0);
   }
-  const arrow = (g, x, y, color) => { g.fillStyle = color; g.beginPath(); g.moveTo(x + 9, y); g.lineTo(x - 2, y - 5.5); g.lineTo(x - 2, y + 5.5); g.fill(); };
   const lookAt = () => from === null ? A : Math.min(N, from / DZ);
   const lookName = k => k === A ? '{Z_in}' : k === B && s.d ? '{Z_B}' : k === N ? '{Z_L}' : '{Z}';
   const seen = k => { // the impedance that the equations give, looking towards the load from cell k
@@ -124,18 +115,8 @@
   function drawCircuit() {
     const c = sheet('circuit'); if (!c) return;
     const { g, w, h, small } = c, { x0, X, x1, xa, xb } = layout(c);
-    const yc = 58, half = 21, top = yc - 32, foot = yc + 36, cx = small ? 19 : 32, xr = x0 - (small ? 11 : 20);
-
-    // Source
-    const za = cx + (small ? 6 : 26), zb = xr - (small ? 2 : 8);
-    stroke(g, INK.wire, 2, [[cx, yc - 15], [cx, top], [za, t <= 0 ? top - 11 : top]]);
-    stroke(g, INK.wire, 2, [[zb, top], [xr, top], [xr, yc], [x0, yc]]);
-    stroke(g, INK.wire, 2, [[cx, yc + 15], [cx, foot], [xr, foot], [xr, yc + half], [x0, yc + half]]);
-    stroke(g, INK.white, 2.4, zigzag(za, top, zb, top, 6));
-    g.strokeStyle = INK.white; g.lineWidth = 2; g.beginPath(); g.arc(cx, yc, 14, 0, 7); g.stroke();
-    curve(g, INK.white, 2, -8, 8, 1, q => [cx + q, yc - 5 * Math.sin(q / 8 * Math.PI)]);
-    say(g, small ? '{R_g}' : `{R_g} = ${plain(s.Z01)} Ω`, (za + zb) / 2 - (small ? 0 : 4), top - (small ? 14 : 11), { align: 'center' });
-    if (!small) say(g, '{V_g} = 10 V', cx + 21, yc + 5);
+    const yc = 58, half = 21;
+    sineSource(g, { x0, yc, half, small, on: t > 0, R: s.Z01 });
 
     // The lines, filled with the voltage they have now. A thinner inner conductor means a higher impedance.
     for (const q of lab.segs) { g.fillStyle = q.id === 1 ? PLASTIC2 : INK.plastic; g.fillRect(X(q.from), yc - half, scale * q.N, 2 * half); }
@@ -161,18 +142,11 @@
     if (xb - xa > 74) say(g, 'line 2', (xa + xb) / 2, yc - half - 10, { color: INK.section, align: 'center' });
 
     // Load, with its values beside it
-    const xl = x1 + (small ? 18 : 30), a = x1 + (small ? 8 : 13), both = s.XL !== 0, up = yc - (both ? 32 : 28), dn = yc + (both ? 38 : 32);
-    stroke(g, INK.wire, 2, [[x1, yc], [a, yc], [a, up], [xl, up], [xl, both ? yc - 28 : yc - 22]]);
-    stroke(g, INK.wire, 2, [[xl, both ? yc + 33 : yc + 22], [xl, dn], [a, dn], [a, yc + half], [x1, yc + half]]);
-    stroke(g, INK.white, 2.4, zigzag(xl, both ? yc - 28 : yc - 22, xl, both ? yc - 1 : yc + 22, 7));
-    if (both) { stroke(g, INK.wire, 2, [[xl, yc - 1], [xl, yc + 5]]); reactor(g, xl, yc + 5, yc + 33, p.L > 0); }
-    const tag = { size: small ? 13 : 15 }, ohm = small ? '' : ' Ω';
-    say(g, plain(s.RL) + ohm, xl + 13, both ? yc - 9 : yc + 5, tag);
-    if (both) say(g, (p.X < 0 ? '−j' : 'j') + plain(Math.abs(p.X), 0) + ohm, xl + 14, yc + 25, tag);
+    loadAtEnd(g, { x1, yc, half, small, R: s.RL, X: p.X });
 
     // Look towards the load from here. The label gives what the equations say, so it holds in the steady state.
     const kl = lookAt(), xk = X(kl), yl = yc + half + 25, away = (N - kl) * DZ, z = `${lookName(kl)} = ${ohms(seen(kl))}` + (kl === A ? t < settled ? ' in the end' : '' : away > 0.004 ? `, ${plain(away, 2)} m from the load` : '');
-    stroke(g, INK.orange, 2, [[xk, yc + half + 3], [xk, yl], [xk + 20, yl]]); arrow(g, xk + 20, yl, INK.orange);
+    stroke(g, INK.orange, 2, [[xk, yc + half + 3], [xk, yl], [xk + 20, yl]]); arrowHead(g, xk + 20, yl, INK.orange);
     const flip = xk + 36 + (kl === A ? 150 : 250) > w; say(g, z, flip ? xk - 10 : xk + 36, yl + 5, { color: INK.orange, size: 16, weight: 750, align: flip ? 'right' : 'left' });
 
     // The impedance as a staircase: line 1, line 2, and what B sees. Equal ratios are equally tall steps.
@@ -273,10 +247,6 @@
   }
 
   // ---------- The map of designs: length across, impedance upwards
-  const heat = share => { // from the background to amber, in ten steps, like the height lines on a map
-    const q = Math.min(1, Math.max(0, share)), f = q > 0.99 ? 1 : Math.floor(q * 10) / 10 * 0.92, mix = (a, b) => Math.round(a + (b - a) * f ** 1.6);
-    return [mix(34, 255), mix(36, 179), mix(41, 71)];
-  };
   const chart = document.createElement('canvas');
   function paintMap() {
     chart.width = 201; chart.height = 161; const g = chart.getContext('2d'), img = g.createImageData(201, 161), set = real_();
@@ -303,12 +273,7 @@
   function drawSmith() {
     const c = sheet('smith'); if (!c) return;
     const { g, w, h } = c, R = Math.min(w / 2 - 8, h / 2 - 10), cx = w / 2, cy = h / 2, at = z => { const q = E.gamma(z, s.Z01); return [cx + R * q[0], cy - R * q[1]]; };
-    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
-    for (const r of [0.2, 0.5, 1, 2, 5]) { g.strokeStyle = r === 1 ? '#a8986a' : '#5d573f'; g.lineWidth = r === 1 ? 1.4 : 1; g.beginPath(); g.arc(cx + R * r / (1 + r), cy, R / (1 + r), 0, 7); g.stroke(); }
-    for (const x of [0.5, 1, 2]) for (const q of [1, -1]) { g.strokeStyle = '#3d5b68'; g.lineWidth = 1; g.beginPath(); g.arc(cx + R, cy - q * R / x, R / x, 0, 7); g.stroke(); }
-    g.restore();
-    stroke(g, '#3d5b68', 1, [[cx - R, cy], [cx + R, cy]]);
-    g.strokeStyle = INK.soft; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+    smithGrid(g, cx, cy, R);
     // Every length of line 2, then the way from the load: d along line 1's cable, l along line 2
     const path = (Z, z, x, color, width, dash) => curve(g, color, width, 0, 60, 1, j => at(E.look(Z, z, x * j / 60)), dash);
     path(s.Z02, p.ZB, Math.PI, '#3f8f80', 1.4, [3, 4]);
@@ -499,35 +464,10 @@
   drag('scope', x => { if (!scopeMap) return; const { x0, x1, m0 } = scopeMap; t = Math.max(0, m0 + Math.min(1, Math.max(0, (x - x0) / (x1 - x0))) * span); playing ? play(false) : refresh(); });
   drag('band', (x, w) => { const [a, b] = bandBox(w); s.f = Math.round(80 + 240 * Math.min(1, Math.max(0, (x - a) / (b - a)))); build(); refresh(); });
 
-  // ---------- Tasks. Their texts are in the list at the end of the page, and the bar at the foot of the lab shows one of them.
-  const tasks = [...$('tries').children], html = (id, x) => { $(id).innerHTML = x; };
-  let task = 0;
-  function answer(open) {
-    $('task-a').hidden = !open; $('task-check').setAttribute('aria-expanded', open); put($('task-check'), open ? 'Hide the answer' : 'Check your answer'); $('task-guess').classList.toggle('checked', open);
-  }
-  function fold(shut) { $('task').classList.toggle('shut', shut); $('task-fold').setAttribute('aria-expanded', !shut); put($('task-fold'), shut ? 'Show' : 'Hide'); }
-  function showTask(j) {
-    task = j; const li = tasks[j], { guess, right } = li.dataset;
-    html('task-name', `<small>Task ${j + 1} of ${tasks.length}</small> ${li.querySelector('h3').innerHTML}`); html('task-q', li.querySelector('.q').innerHTML);
-    html('task-a', `<p>${li.querySelector('.a').innerHTML}</p><p class="from">${li.querySelector('.from').innerHTML}</p>`);
-    html('task-guess', guess ? guess.split('|').map((x, k) => `<button type="button" aria-pressed="false"${k === +right ? ' data-right' : ''}>${x}</button>`).join('') : '');
-    $('task-prev').disabled = !j; $('task-next').disabled = j === tasks.length - 1; answer(false);
-  }
-  function setUp() {
-    const { task: set, to } = tasks[task].dataset; use({ Z01: 50, RL: 150, XL: 0, d: 0, f: 100, ...JSON.parse(set) });
-    $(to || 'bench').scrollIntoView();
-  }
-  $('task-set').addEventListener('click', setUp);
-  $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); setUp(); });
-  $('task-check').addEventListener('click', () => answer($('task-a').hidden));
-  $('task-prev').addEventListener('click', () => showTask(task - 1));
-  $('task-next').addEventListener('click', () => showTask(task + 1));
-  $('task-fold').addEventListener('click', () => fold(!$('task').classList.contains('shut')));
-  tasks.forEach((li, j) => li.querySelector('button').addEventListener('click', () => { showTask(j); fold(false); $('bench').scrollIntoView(); }));
+  taskBar(({ task: set, to }) => { use({ Z01: 50, RL: 150, XL: 0, d: 0, f: 100, ...JSON.parse(set) }); $(to || 'bench').scrollIntoView(); });
 
   // ---------- Start
   texOnPage();
-  showTask(0); if (matchMedia('(max-width: 680px)').matches) fold(true);
   recall(); build(); t = settled;
   if (still.matches) { playing = false; $('play').textContent = 'Play'; }
   const resized = new ResizeObserver(list => {

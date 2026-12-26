@@ -276,4 +276,20 @@ details p{margin-top:.3em}
   .match .set .val input{font-size:16px}
   .group.yours{padding-inline:12px}
 }
-@media(max-width:380px){.ln .katex{font-size:.9em}}
+@media(max-width:430px){.ln .katex{font-size:.9em}}
+
+/* Lab 3: the stub has two settings, and the currents at the junction get more room */
+.stub .yours .knobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stub .goal{grid-template-columns:minmax(0,1fr) minmax(320px,430px)}
+.stub .goal .view{gap:0}
+.stub .goal h2{font-size:16px}
+.stub #goal-see :is(b,span){white-space:nowrap}
+.stub #two{height:176px}
+.stub #circuit{height:166px;cursor:ew-resize}
+@media(min-width:1121px){.stub #volts{height:250px}.stub #scope{height:236px}}
+.stub #part{height:400px;cursor:ew-resize}
+.keys .k-other::before{border-color:var(--teal)}
+@media(max-width:680px){
+  .stub .goal{grid-template-columns:minmax(0,1fr)}
+  .stub #part{height:300px}
+}
