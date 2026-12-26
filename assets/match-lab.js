@@ -3,12 +3,12 @@
 {
   const E = MatchEngine, { DT, DZ, L1, F0 } = E;
   const { $, INK, neat, round3, plain, unit, ohms, angle, real, polar, series, put, fill, f_, e_, n_, par, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
-    drawArrows, extremes, listEquations, compare, fit, texOnPage } = LabKit;
+    extremes, listEquations, compare, fit, texOnPage } = LabKit;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const DARK = '#191a1d', AMBER = '#ffb347', PLASTIC2 = '#2c5a63';
 
   // ---------- State. The frequency is in MHz here, and in Hz for the engine.
-  const start = { Z01: 50, Z02: 50, RL: 150, XL: 0, l: 0.3, d: 0, f: 100 };
+  const start = { Z01: 50, Z02: 50, RL: 150, XL: 0, l: 0.25, d: 0, f: 100 };
   const s = { ...start };
   const show = { fwd: true, echo: true, steady: true, first: true, second: true };
   let lab, p, A, B, N, span, settled, near, limit, low;        // A, B and N: places, in cells. near: step from which line 1's echo stays within 2% of the steady state.
@@ -46,9 +46,16 @@
     if (old) { const P = lab.P; t = Math.min(longest, settled + ((old.t / old.P - settled / P) % 1 + 1) % 1 * P); }   // stay settled, and keep the phase
     const now = JSON.stringify([s.Z01, s.RL, s.XL, s.d, s.f]);
     if (now !== given) { given = now; tried = []; paintMap(); }
-    const last = tried[tried.length - 1];
-    if (!last || last.l !== s.l || last.Z !== s.Z02) { tried = tried.filter(q => Math.hypot((q.l - s.l) * 28, Math.log(q.Z / s.Z02) * 8) > 0.45).slice(-160); tried.push({ l: s.l, Z: s.Z02, share: p.share }); }
+    clearTimeout(pause); pause = setTimeout(remark, 400);
     writeEquations(); writeSum(); writeDrift(); showSettings(); remember();
+  }
+
+  // A design leaves a mark on the map when the student pauses there. Of two marks that nearly touch, the better one stays.
+  let pause = 0;
+  function remark() {
+    const now = { l: s.l, Z: s.Z02, share: p.share }, near = q => Math.hypot((q.l - now.l) * 28, Math.log(q.Z / now.Z) * 8) < 0.7;
+    if (tried.some(q => near(q) && q.share >= now.share)) return;
+    tried = tried.filter(q => !near(q)).slice(-160); tried.push(now); refresh();
   }
 
   // ---------- Settings on the page
@@ -57,6 +64,7 @@
     const x = v / p.lambda, known = [[1 / 8, 'λ/8'], [1 / 4, 'λ/4'], [3 / 8, '3λ/8'], [1 / 2, 'λ/2'], [3 / 4, '3λ/4'], [1, 'λ']].find(([a]) => Math.abs(x - a) < sure);
     return known ? known[1] : plain(x, 2) + ' λ';
   };
+  const pc = x => unit.percent(Math.round(x * 1000) / 1000), matched = () => p.share >= 0.9995;
   const partName = () => p.L ? 'coil' : 'capacitor';
   function showSettings() {
     for (const key of KEYS) {
@@ -80,12 +88,15 @@
     const q = new URLSearchParams(location.search);
     for (const key of KEYS) { const v = q.has(key) ? parse(key, q.get(key)) : null; if (v !== null) s[key] = v; }
   }
-  function use({ rule: open, slow, ...set }) {
+  // New settings start in the steady state. Only the task about the build-up switches the source on again.
+  function use({ hide, slow, ...set }) {
     Object.assign(s, set); from = null;
-    if (open === false) { rule = false; whole = false; $('whole').setAttribute('aria-pressed', false); given = ''; }
-    if (slow) { speed = 0.3; $('speed').value = '0.3'; }
-    t = 0; lab = null; build(); play(true);
+    if (hide) { rule = false; showMap(false); given = ''; }
+    speed = slow ? 0.3 : 1; $('speed').value = String(speed);
+    lab = null; build(); t = slow ? 0.6 * A : settled;
+    play(true);
   }
+  function showMap(on) { whole = on; $('whole').setAttribute('aria-pressed', on); put($('whole'), on ? 'Hide the map' : 'Show every design'); }
 
   // ---------- Drawing
   const edges = w => w < 620 ? [58, w - 62] : [150, w - 118];
@@ -104,23 +115,27 @@
   };
   let scale = 1;
 
-  function drawLines(env) {
-    const c = sheet('lines'); if (!c) return;
-    const { g, w, h, small } = c, [x0, right] = edges(w); scale = (right - x0) / Math.max(200, N);     // the picture shrinks only if the lines get longer than 2 m
-    const X = k => x0 + scale * k, x1 = X(N), xa = X(A), xb = X(B), row = $('look-row').style, bar = $('look');
-    row.setProperty('--left', x0 + 'px'); row.setProperty('--right', w - x1 + 'px'); if (document.activeElement !== bar) bar.value = lookAt() / N; fill(bar);
-    const yc = 66, half = 23, top = yc - 36, foot = yc + 38, cx = small ? 19 : 32, xr = x0 - (small ? 11 : 20);
+  const layout = c => { // the same places in the circuit and in the picture of the voltage
+    const [x0, right] = edges(c.w); scale = (right - x0) / Math.max(200, N);       // the picture shrinks only if the lines get longer than 2 m
+    const X = k => x0 + scale * k; return { x0, X, x1: X(N), xa: X(A), xb: X(B) };
+  };
+  const plainB = () => Math.abs(p.ZB[1]) < 0.01 * p.ZB[0];       // does B see a plain resistance?
+
+  function drawCircuit() {
+    const c = sheet('circuit'); if (!c) return;
+    const { g, w, h, small } = c, { x0, X, x1, xa, xb } = layout(c);
+    const yc = 58, half = 21, top = yc - 32, foot = yc + 36, cx = small ? 19 : 32, xr = x0 - (small ? 11 : 20);
 
     // Source
     const za = cx + (small ? 6 : 26), zb = xr - (small ? 2 : 8);
-    stroke(g, INK.wire, 2, [[cx, yc - 16], [cx, top], [za, t <= 0 ? top - 11 : top]]);
+    stroke(g, INK.wire, 2, [[cx, yc - 15], [cx, top], [za, t <= 0 ? top - 11 : top]]);
     stroke(g, INK.wire, 2, [[zb, top], [xr, top], [xr, yc], [x0, yc]]);
-    stroke(g, INK.wire, 2, [[cx, yc + 16], [cx, foot], [xr, foot], [xr, yc + half], [x0, yc + half]]);
-    stroke(g, INK.white, 2.4, zigzag(za, top, zb, top, 7));
-    g.strokeStyle = INK.white; g.lineWidth = 2; g.beginPath(); g.arc(cx, yc, 15, 0, 7); g.stroke();
+    stroke(g, INK.wire, 2, [[cx, yc + 15], [cx, foot], [xr, foot], [xr, yc + half], [x0, yc + half]]);
+    stroke(g, INK.white, 2.4, zigzag(za, top, zb, top, 6));
+    g.strokeStyle = INK.white; g.lineWidth = 2; g.beginPath(); g.arc(cx, yc, 14, 0, 7); g.stroke();
     curve(g, INK.white, 2, -8, 8, 1, q => [cx + q, yc - 5 * Math.sin(q / 8 * Math.PI)]);
-    say(g, small ? '{R_g}' : `{R_g} = ${plain(s.Z01)} Ω`, (za + zb) / 2 - (small ? 0 : 4), top - (small ? 16 : 13), { align: 'center' });
-    if (!small) say(g, '{V_g} = 10 V', cx + 22, yc + 5);
+    say(g, small ? '{R_g}' : `{R_g} = ${plain(s.Z01)} Ω`, (za + zb) / 2 - (small ? 0 : 4), top - (small ? 14 : 11), { align: 'center' });
+    if (!small) say(g, '{V_g} = 10 V', cx + 21, yc + 5);
 
     // The lines, filled with the voltage they have now. A thinner inner conductor means a higher impedance.
     for (const q of lab.segs) { g.fillStyle = q.id === 1 ? PLASTIC2 : INK.plastic; g.fillRect(X(q.from), yc - half, scale * q.N, 2 * half); }
@@ -137,39 +152,51 @@
         last = f;
       }
     }
-    // The two ends of line 2, its size, and the way to the load
+    // The two ends of line 2
     for (const [x, name, side] of [[xa, 'A', -1], [xb, 'B', 1]]) {
-      stroke(g, INK.orange, 2, [[x, yc - half - 13], [x, yc + half + 13]]);
-      say(g, name, x + side * 5, yc - half - 9, { color: INK.orange, size: 16, weight: 800, align: side < 0 ? 'right' : 'left' });
+      stroke(g, INK.orange, 2, [[x, yc - half - 12], [x, yc + half + 8]]);
+      say(g, name, x + side * 5, yc - half - (small ? 13 : 8), { color: INK.orange, size: 16, weight: 800, align: side < 0 ? 'right' : 'left' });
     }
-    say(g, `${small ? '' : 'line 1: '}{Z_01} = ${plain(s.Z01)} Ω`, (x0 + xa) / 2 - 8, yc - half - 12, { align: 'center' });
-    const yd = yc + half + 22, bracket = (a, b, color) => { stroke(g, color, 1.6, [[a, yd], [b, yd]]); for (const x of [a, b]) stroke(g, color, 1.6, [[x, yd - 5], [x, yd + 5]]); };
-    bracket(xa, xb, INK.section);
-    if (s.d) bracket(xb + 3, x1, INK.white);
+    if (!small || xa - x0 > 110) say(g, 'line 1', (x0 + xa) / 2, yc - half - 10, { align: 'center' });
+    if (xb - xa > 74) say(g, 'line 2', (xa + xb) / 2, yc - half - 10, { color: INK.section, align: 'center' });
 
     // Load, with its values beside it
-    const xl = x1 + (small ? 18 : 30), a = x1 + (small ? 8 : 13), both = s.XL !== 0, up = yc - (both ? 32 : 28), dn = yc + (both ? 40 : 32);
+    const xl = x1 + (small ? 18 : 30), a = x1 + (small ? 8 : 13), both = s.XL !== 0, up = yc - (both ? 32 : 28), dn = yc + (both ? 38 : 32);
     stroke(g, INK.wire, 2, [[x1, yc], [a, yc], [a, up], [xl, up], [xl, both ? yc - 28 : yc - 22]]);
-    stroke(g, INK.wire, 2, [[xl, both ? yc + 34 : yc + 22], [xl, dn], [a, dn], [a, yc + half], [x1, yc + half]]);
+    stroke(g, INK.wire, 2, [[xl, both ? yc + 33 : yc + 22], [xl, dn], [a, dn], [a, yc + half], [x1, yc + half]]);
     stroke(g, INK.white, 2.4, zigzag(xl, both ? yc - 28 : yc - 22, xl, both ? yc - 1 : yc + 22, 7));
-    if (both) { stroke(g, INK.wire, 2, [[xl, yc - 1], [xl, yc + 5]]); reactor(g, xl, yc + 5, yc + 34, p.L > 0); }
+    if (both) { stroke(g, INK.wire, 2, [[xl, yc - 1], [xl, yc + 5]]); reactor(g, xl, yc + 5, yc + 33, p.L > 0); }
     const tag = { size: small ? 13 : 15 }, ohm = small ? '' : ' Ω';
     say(g, plain(s.RL) + ohm, xl + 13, both ? yc - 9 : yc + 5, tag);
     if (both) say(g, (p.X < 0 ? '−j' : 'j') + plain(Math.abs(p.X), 0) + ohm, xl + 14, yc + 25, tag);
 
-    // Look towards the load from here
-    const kl = lookAt(), xk = X(kl), yl = yd + 44, z = `${lookName(kl)} = ${ohms(seen(kl))}`;
-    stroke(g, INK.orange, 2, [[xk, yc + half + 3], [xk, yl], [xk + 22, yl]]); arrow(g, xk + 22, yl, INK.orange);
-    const flip = xk + 40 + (small ? 110 : 130) > w; say(g, z, flip ? xk - 10 : xk + 38, yl + 5, { color: INK.orange, size: 16, weight: 750, align: flip ? 'right' : 'left' });
+    // Look towards the load from here. The label gives what the equations say, so it holds in the steady state.
+    const kl = lookAt(), xk = X(kl), yl = yc + half + 25, away = (N - kl) * DZ, z = `${lookName(kl)} = ${ohms(seen(kl))}` + (kl === A ? t < settled ? ' in the end' : '' : away > 0.004 ? `, ${plain(away, 2)} m from the load` : '');
+    stroke(g, INK.orange, 2, [[xk, yc + half + 3], [xk, yl], [xk + 20, yl]]); arrow(g, xk + 20, yl, INK.orange);
+    const flip = xk + 36 + (kl === A ? 150 : 250) > w; say(g, z, flip ? xk - 10 : xk + 36, yl + 5, { color: INK.orange, size: 16, weight: 750, align: flip ? 'right' : 'left' });
 
-    const name = small && s.d ? `${plain(s.Z02)} Ω, ${plain(s.l, 2)} m` : `${small ? '' : 'line 2: '}{Z_02} = ${plain(s.Z02)} Ω, {l} = ${plain(s.l, 2)} m`, size = small ? 14 : 15, halo = DARK;
-    const after = Math.min(xa + 8, w - (small ? s.d ? 178 : 150 : s.d ? 298 : 214)), wide = say(g, name, after, yd + 21, { color: INK.section, size, halo });
-    if (s.d) say(g, `{d} = ${plain(s.d, 2)} m`, Math.max((xb + x1) / 2 - 30, after + wide + 14), yd + 21, { size, halo });
+    // The impedance as a staircase: line 1, line 2, and what B sees. Equal ratios are equally tall steps.
+    const y1 = h - 10, tall = 34, end = w - 8, levels = [s.Z01, s.Z02, ...(plainB() ? [p.ZB[0]] : [])], lo = Math.min(...levels), range = Math.log(Math.max(...levels) / lo), per = Math.min(46, range ? tall / range : 0);
+    const Y = Z => y1 - 12 - per * Math.log(Z / lo), tread = (from, to, Z, color, back) => { g.fillStyle = back; g.fillRect(from, Y(Z), to - from, y1 - Y(Z)); stroke(g, color, 3, [[from, Y(Z)], [to, Y(Z)]]); };
+    tread(x0, xa, s.Z01, INK.white, '#2a2c31'); tread(xa, xb, s.Z02, INK.section, '#1f3a38'); if (plainB()) tread(xb, end, p.ZB[0], INK.white, '#2a2c31');
+    if (!small) say(g, 'impedance', x0 - 9, y1 - 6, { color: INK.soft, size: 14, weight: 500, align: 'right' });
+    const times = (b, a) => `× ${plain(b / a, 2)}`, one = plain(s.Z01) + ' Ω', two = plain(s.Z02) + ' Ω';
+    say(g, one, x0 + 6, Y(s.Z01) - 7, { size: 14 });
+    const tight = xb - xa < 62; if (!tight) say(g, two, (xa + xb) / 2, Y(s.Z02) - 7, { size: 14, color: INK.section, align: 'center' });
+    say(g, times(s.Z02, s.Z01), xa - 7, Y(s.Z01) - 7, { size: 14, color: INK.orange, align: 'right' });
+    if (plainB()) {
+      say(g, unit.ohm(p.ZB[0]).replace('.0 ', ' '), end - 4, Y(p.ZB[0]) - 7, { size: 14, align: 'right' });
+      if (end - xb > 128) say(g, times(p.ZB[0], s.Z02), xb + 7, Y(p.ZB[0]) - 7, { size: 14, color: INK.orange });
+    } else say(g, `B sees ${ohms(p.ZB)}`, Math.min(xb + 8, end - 130), y1 - 4, { size: 14, halo: DARK });
+  }
 
-    // Voltage against place
-    const y0 = 176, y1 = h - 26, Y = v => y1 - (v - low) / (limit - low) * (y1 - y0);
+  function drawVolts(env) {
+    const c = sheet('volts'); if (!c) return;
+    const { g, w, h, small } = c, { x0, X, x1, xa, xb } = layout(c), row = $('look-row').style, bar = $('look');
+    row.setProperty('--left', x0 + 'px'); row.setProperty('--right', w - x1 + 'px'); if (document.activeElement !== bar) bar.value = lookAt() / N; fill(bar);
+    const y0 = 22, y1 = h - 26, Y = v => y1 - (v - low) / (limit - low) * (y1 - y0);
     axis(g, x0, x1, Y, small, low, limit);
-    for (const x of [xa, xb]) stroke(g, INK.orange, 1, [[x, y0], [x, y1]], [2, 4]);
+    for (const [x, name] of [[xa, 'A'], [xb, 'B']]) { stroke(g, INK.orange, 1, [[x, y0 - 4], [x, y1]], [2, 4]); say(g, name, x, 13, { color: INK.orange, weight: 800, size: 14, align: xb - xa > 16 ? 'center' : name === 'A' ? 'right' : 'left' }); }
     for (let z = 0; z <= N * DZ + 1e-9; z += 0.5) say(g, plain(z), X(z / DZ), h - 6, { color: INK.soft, size: 14, weight: 500, align: 'center' });
     say(g, small ? '{z}' : '{z} (m)', x1 + (small ? 14 : 22), h - 6, { color: INK.soft, size: 14, weight: 500 });
     g.fillStyle = 'rgba(244,244,244,.09)'; g.beginPath();
@@ -181,17 +208,42 @@
     if (show.echo) each(INK.echo, 2.2, (k, q) => lab.echo(k, t, q));
     if (show.fwd) each(INK.fwd, 2.2, (k, q) => lab.forward(k, t, q));
     each(INK.white, 3.2, (k, q) => lab.v(k, t, q));
+    const kl = lookAt(); if (kl !== A) stroke(g, INK.orange, 1.6, [[X(kl), y0], [X(kl), y1]]);
 
-    // The highest and the lowest place that the lab finds on line 1
+    // The highest and the lowest place that the lab finds on line 1. If line 2 is the same cable, the search goes on to its end.
     if (t > 2 * A + lab.P / 2) {
-      const { hi, lo, max, min } = line1(env);
-      if (max > 1.04 * min) for (const [k, word, peak] of [[hi, 'highest', max], [lo, 'lowest', min]]) {
+      const same = s.Z02 === s.Z01, { hi, lo, max, min } = same ? extremes(env.peak, 2 * lab.w, 0.03) : line1(env), stop = same ? N : A, marks = [];
+      if (max > 1.04 * min) marks.push([hi, small ? '' : 'highest ', max], [lo, small ? '' : 'lowest ', min]);
+      if (!same) marks.push([N, small ? '' : 'at the load ', env.peak[N]]);
+      for (const [k, word, peak] of marks) {
         const x = X(k), y = Y(Math.min(env.top[Math.round(k)], limit)); dot(g, x, y, 4, INK.white);
-        const l = x < x0 + 60, r = x > xa - 50; say(g, (small ? '' : word + ' ') + unit.V(peak), l ? x0 + 4 : r ? x - 6 : x, y - 9, { size: 14, align: l ? 'left' : r ? 'right' : 'center', halo: 'rgba(25,26,29,.8)' });
+        const right = k > stop - 40, left = x < x0 + 60; say(g, word + unit.V(peak), left ? x0 + 4 : right ? x - 6 : x, y - 9, { size: 14, align: left ? 'left' : right ? 'right' : 'center', halo: 'rgba(25,26,29,.8)' });
       }
     }
   }
   const line1 = env => extremes(env.peak.subarray(0, A + 1), 2 * lab.w, 0.03);
+
+  // ---------- The two echoes on line 1 as arrows, tip to tail, over the last period: size, and turn against the wave that arrives at A
+  function drawTwo() {
+    const c = sheet('two'); if (!c) return;
+    const { g, w, h } = c, one = lab.segs[0], go = lab.fit(m => lab.forward(A, m, one), t), on = E.size(go) > 1e-9, phase = on ? E.div(go, [E.size(go), 0]) : [1, 0];
+    const a = on ? E.div(lab.fit(m => lab.at(lab.first, m), t), phase) : [0, 0], all = on ? E.div(lab.fit(m => lab.at(one.left, m), t), phase) : [0, 0], b = E.sub(all, a);
+    const wide = w - 176, plainEcho = 5 * E.size(E.gamma(p.ZL, s.Z01)), pts = [[0, 0], a, all], xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+    const span = f => Math.max(0.01, Math.max(...f) - Math.min(...f)), k = Math.min(100 / Math.max(1, plainEcho), (wide - 30) / span(xs), (h - 24) / span(ys));
+    const ox = wide / 2 - k * (Math.max(...xs) + Math.min(...xs)) / 2, oy = h / 2 + k * (Math.max(...ys) + Math.min(...ys)) / 2, at = q => [ox + k * q[0], oy - k * q[1]];
+    const pointer = ([x0, y0], [x1, y1], color, dash, off = 0) => {
+      const len = Math.hypot(x1 - x0, y1 - y0); if (len < 2.5) return; const ux = (x1 - x0) / len, uy = (y1 - y0) / len, q = Math.min(11, len * 0.6), mx = -uy * off, my = ux * off;
+      stroke(g, color, 3.2, [[x0 + mx, y0 + my], [x1 - ux * q + mx, y1 - uy * q + my]], dash ? [6, 4] : []);
+      g.fillStyle = color; g.beginPath(); g.moveTo(x1 + mx, y1 + my); g.lineTo(x1 - ux * q - uy * q * 0.55 + mx, y1 - uy * q + ux * q * 0.55 + my); g.lineTo(x1 - ux * q + uy * q * 0.55 + mx, y1 - uy * q - ux * q * 0.55 + my); g.fill();
+    };
+    const cross = Math.abs(a[0] * b[1] - a[1] * b[0]), flat = cross <= 0.12 * E.size(a) * E.size(b) ? 5 : 0;      // arrows on one line are drawn side by side
+    pointer(at([0, 0]), at(all), INK.white, false, 0); pointer(at([0, 0]), at(a), INK.echo, false, -flat); pointer(at(a), at(all), INK.echo, true, -flat);
+    dot(g, ...at([0, 0]), 4, INK.white); if (k * E.size(all) < 2.5) { g.strokeStyle = INK.white; g.lineWidth = 2; g.beginPath(); g.arc(...at([0, 0]), 8, 0, 7); g.stroke(); }
+    const v = q => unit.V(q < 5e-3 ? 0 : q), rel = E.size(a) > 0.02 && E.size(b) > 0.02 ? Math.round(angle(E.div(b, a))) : null, x = wide + 6, soft = { size: 14, color: INK.soft, weight: 500 };
+    const lines = [['echo from A', v(E.size(a)), INK.echo, []], ['from line 2', v(E.size(b)), INK.echo, [5, 4]], ['left on line 1', v(E.size(all)), INK.white, []]];
+    lines.forEach(([name, value, color, dash], j) => { const y = 26 + 44 * j; stroke(g, color, 3, [[x, y - 5], [x + 20, y - 5]], dash); say(g, name, x + 28, y, soft); say(g, value, w - 2, y, { size: 16, weight: 800, align: 'right' });
+      if (j === 1 && rel !== null) say(g, Math.abs(rel) >= 179 ? 'upside down' : !rel ? 'in step with it' : `turned by ${neat(rel + '°')}`, x + 28, y + 17, soft); });
+  }
 
   // ---------- The echo at A against time. Time 0 is when the wave reaches A.
   let scopeMap = null;
@@ -244,7 +296,7 @@
     stroke(g, INK.section, 1, [[x0, Y(s.Z02)], [x1, Y(s.Z02)]], [3, 4]); stroke(g, INK.section, 1, [[X(s.l), y0], [X(s.l), y1]], [3, 4]);
     for (const q of tried) { const [r, gr, b] = heat(q.share); if (whole) { g.strokeStyle = DARK; g.lineWidth = 1; } else { g.strokeStyle = '#5b5f69'; g.lineWidth = 1; } g.fillStyle = `rgb(${r},${gr},${b})`; g.beginPath(); g.arc(X(q.l), Y(q.Z), 5, 0, 7); g.fill(); g.stroke(); }
     const x = X(s.l), y = Y(s.Z02), [r, gr, b] = heat(p.share); dot(g, x, y, 11, DARK); dot(g, x, y, 9, INK.white); dot(g, x, y, 6.5, `rgb(${r},${gr},${b})`);
-    const label = unit.percent(Math.round(p.share * 1000) / 1000), left = x > (x0 + x1) / 2; say(g, label, x + (left ? -16 : 16), y > y0 + 26 ? y - 10 : y + 22, { weight: 800, size: 16, align: left ? 'right' : 'left', halo: 'rgba(25,26,29,.82)' });
+    const label = pc(p.share), left = x > (x0 + x1) / 2; say(g, label, x + (left ? -16 : 16), y > y0 + 26 ? y - 10 : y + 22, { weight: 800, size: 16, align: left ? 'right' : 'left', halo: 'rgba(25,26,29,.82)' });
   }
 
   // ---------- The Smith chart, for line 1's impedance
@@ -265,7 +317,7 @@
     g.strokeStyle = INK.white; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, 9, 0, 7); g.stroke();
     const mark = (z, name, color, r = 5.5, left = false) => { const [x, y] = at(z); dot(g, x, y, r + 2, DARK); dot(g, x, y, r, color); if (name) { const down = y > cy + 8, flip = x > cx + R * 0.6 || left; say(g, name, x + (flip ? -10 : 10), y + (down ? 22 : -10), { color, weight: 800, align: flip ? 'right' : 'left', halo: 'rgba(25,26,29,.8)' }); } };
     mark(p.ZL, 'load', INK.white); if (s.d) mark(p.ZB, 'B', INK.orange);
-    mark(p.Zin, p.G < 0.03 ? 'A: matched' : 'A', INK.orange, 6.5, at(p.Zin)[0] <= at(p.ZL)[0]);
+    mark(p.Zin, matched() ? 'A: matched' : 'A', INK.orange, 6.5, at(p.Zin)[0] <= at(p.ZL)[0]);
     const k = lookAt(); if (k !== A && k !== B && k !== N) mark(seen(k), '', AMBER, 4);
   }
   // ---------- How much power gets through at other frequencies
@@ -280,11 +332,11 @@
     curve(g, '#8b8f99', 2, 80, 320, 2, f => [X(f), Y(at(f, { Z02: s.Z01 }))], [6, 5]);
     curve(g, AMBER, 3, 80, 320, 1, f => [X(f), Y(at(f))]);
     stroke(g, INK.orange, 1.2, [[X(s.f), y0], [X(s.f), y1]], [3, 4]); dot(g, X(s.f), Y(p.share), 7, DARK); dot(g, X(s.f), Y(p.share), 5.5, INK.white);
-    const left = s.f > 240, yy = Y(p.share); say(g, unit.percent(Math.round(p.share * 1000) / 1000), X(s.f) + (left ? -11 : 11), yy < y0 + 30 ? yy + 24 : yy - 10, { weight: 800, align: left ? 'right' : 'left', halo: 'rgba(25,26,29,.82)' });
+    const left = s.f > 240, yy = Y(p.share); say(g, pc(p.share), X(s.f) + (left ? -11 : 11), yy < y0 + 30 ? yy + 24 : yy - 10, { weight: 800, align: left ? 'right' : 'left', halo: 'rgba(25,26,29,.82)' });
   }
   function writeDrift() {
     const back = 1 - p.share, half = plain(s.f), at = f => E.share({ ...s, f: f * 1e6 });
-    let words = `At ${half} MHz, line 2 is ${waves(s.l)} long, and ${unit.percent(Math.round(back * 1000) / 1000)} of the power goes back.`;
+    let words = `At ${half} MHz, line 2 is ${waves(s.l)} long, and ${pc(back)} of the power goes back.`;
     if (at(100) > 0.99) {
       let a = 100, b = 100; while (a > 20 && at(a - 0.5) >= 0.99) a -= 0.5; while (b < 320 && at(b + 0.5) >= 0.99) b += 0.5;
       words += ` This design lets at least 99% through from ${Math.ceil(a)} to ${Math.floor(b)} MHz.`;
@@ -297,11 +349,11 @@
   function writeSum() {
     const list = E.echoes(p, 5), trip = 2 * (B - A), v = x => unit.V(x < 5e-4 ? 0 : x), ns = m => plain(m * trip * DT * 1e9, 1) + ' ns', later = s.d || p.X;
     const R = p.ZB[0], plainR = Math.abs(p.ZB[1]) < 0.01 * R, up = (a, b) => `from ${plain(a, 1)} to ${plain(b, 1)} Ω (× ${plain(b / a, 2)})`;
-    const lone = Math.abs(p.a) < 1e-9;
-    const steps = !plainR ? '' : lone ? '' : ` The impedance changes in two steps: ${up(s.Z01, s.Z02)} at A, and ${up(s.Z02, R)} at B.`;
-    const size = E.size(list[1]);
-    $('sum-text').textContent = (lone ? 'Both lines have the same impedance, so A sends nothing back. The only echo comes from B, and nothing cancels it.'
-      : size < 1e-6 ? 'Line 2 fits the load, so B sends nothing back. The only echo comes from A, and nothing cancels it.'
+    const lone = Math.abs(p.a) < 1e-9, size = E.size(list[1]), fits = E.size(p.b) < 1e-6;
+    const steps = !plainR || lone || fits ? '' : ` The impedance changes in two steps: ${up(s.Z01, s.Z02)} at A, and ${up(s.Z02, R)} at B.`;
+    $('sum-text').textContent = (lone && fits ? `Everything is ${plain(s.Z01)} Ω, so there is no step and no echo.`
+      : lone ? 'Both lines have the same impedance, so A sends nothing back. The only echo comes from B, and nothing cancels it.'
+      : fits ? 'Line 2 fits what comes after it, so B sends nothing back. The only echo comes from A, and nothing cancels it.'
       : `The first echo leaves A at once. The second one goes through line 2 and back, so it comes out ${ns(1)} later. Later ones are smaller.`) + steps
       + (later ? ' The sizes and angles below hold once the part behind B has settled.' : '');
     let sum = [0, 0], html = `<thead><tr>${['After', 'New echo', 'Turned by', 'All together'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead>`; rowsAt = [];
@@ -311,9 +363,6 @@
     });
     html += `<tr class="end"><td>in the end</td><td></td><td></td><td>${v(5 * p.G)}</td></tr>`;
     $('sum').innerHTML = html;
-    const many = E.echoes(p, 12).map(e => E.by(5, e)), big = Math.max(...many.map(E.size)), shown = many.filter((e, m) => m < 2 && E.size(e) > 1e-6 || E.size(e) > 0.02 * big);
-    $('arrows').style.display = big > 1e-6 ? '' : 'none';
-    if (big > 1e-6) drawArrows($('arrows'), shown.map(e => [e, INK.echo]), E.by(5, p.GA), v(5 * p.G));
   }
 
   // ---------- The equations, with their numbers and the lab's readings
@@ -352,7 +401,7 @@
       // Equation 5.5 gives the maxima, and the minima lie a quarter wavelength from them.
       const more = w.top ? (w.theta > 0 ? '' : '+2\\pi') : '+\\pi', wrap = a => more ? `(${a}${more})` : a;
       const back = w.d < 0.005 ? [] : [{ tex: [`d=\\frac{${wrap('\\theta_r')}\\lambda}{4\\pi}`, `=\\frac{${wrap(e_(plain(w.theta / Math.PI) + '\\pi'))}\\times${lam}\\,{\\rm m}}{4\\pi}`], value: w.d, unit: 'm', scale: 5, how: `there the voltage has a ${w.top ? 'maximum' : 'minimum'}, and the impedance is ${unit.ohm(w.R)}`, read: () => s.d }];
-      list.push({ name: 'The design rule', num: '8.2', tag: 'your design', star: true, line: true, lines: [...back,
+      list.push({ name: 'The design rule', num: back.length ? '5.5, 8.2' : '8.2', tag: 'your design', star: true, line: true, lines: [...back,
         { tex: [`${Z02}=\\sqrt{Z_{01}\\,${back.length ? 'Z_B' : 'R_L'}}`, `=\\sqrt{${n_(s.Z01)}\\times${Rs}}`], value: w.Z02, unit: 'ohm', scale: 3 * w.Z02, how: 'two steps with the same ratio', read: () => s.Z02 },
         { tex: ['l=\\frac{\\lambda}{4}', `=\\frac{${lam}\\,{\\rm m}}{4}`], value: w.l, unit: 'm', scale: 5, how: 'the second echo comes back upside down', read: () => s.l }] });
     }
@@ -370,8 +419,8 @@
     }
     li.append(b); $('equations').append(li);
     put($('eq-foot'), '★ the ones to remember. A tick means that the lab and the equation agree within 0.2%. (8.2) is equation 2 of lecture 8, as on its cheat sheet.');
-    const quarter = p.G < 0.03 ? 'A is at the centre, so line 1 has no echo.' : 'The dashed circle shows every length of line 2. For a match, it has to pass through the centre.';
-    put($('smith-note'), quarter);
+    put($('smith-note'), matched() ? 'A is at the centre: line 1 sees its own impedance, and has no echo.' : s.Z02 === s.Z01 ? 'The dashed circle shows every length of line 2. For a match, it has to pass through the centre.'
+      : `The dashed circle shows every length of line 2. It isn’t around the centre, because line 2 has another impedance than line 1. ${'First change Z₀₂ until the circle passes through the centre, and then l until A gets there.'}`);
   }
 
   function readLab(env) {
@@ -382,14 +431,17 @@
     Object.assign(r, line1(env));
     const all = compare(lines, r, true, s.Z01);
     // The goal
-    const got = t < N ? 0 : Math.max(0, r.load.power), back = E.size(come) ** 2 / (2 * s.Z01), share = got / p.Pmax, pc = x => unit.percent(Math.round(x * 1000) / 1000);
-    put($('share'), pc(share)); put($('goal-mw'), `of the power reaches the load: ${unit.mW1(got)} of ${unit.mW1(p.Pmax)}`);
+    const got = t < N ? 0 : Math.max(0, r.load.power), back = E.size(come) ** 2 / (2 * s.Z01), share = got / p.Pmax, z = r.A.z;
+    put($('share'), pc(share)); put($('goal-mw'), `reaches the load: ${plain(got * 1e3, 1)} of ${unit.mW1(p.Pmax)}`);
     $('to-load').style.width = 100 * Math.min(1, share) + '%'; $('to-back').style.width = 100 * Math.min(1, back / p.Pmax) + '%'; $('aim').style.left = 100 * p.share + '%';
-    const goal = $('goal'), done = all && p.share > 0.995;
-    goal.classList.toggle('done', done);
-    put($('goal-say'), !all ? (t < N ? 'The wave is still on its way.' : 'The echoes are still adding up.')
+    const done = all && matched(), own = plain(s.Z01) + ' Ω';
+    $('goal').classList.toggle('done', done);
+    const see = t < A + 20 || !z ? 'The wave is still on its way to A.' : `At A, line 1 sees <b>${ohms(all ? p.Zin : z)}</b>${done ? ', its own impedance.' : `${all ? '' : ' so far'}. A match needs <b>${own}</b>.`}`;
+    if ($('goal-see').dataset.is !== see) { $('goal-see').dataset.is = see; $('goal-see').innerHTML = see; }
+    put($('goal-say'), !all ? (t < A + 20 ? '' : 'The echoes are still adding up. ') + 'The white mark shows where the power will settle.'
       : done ? 'Matched. The load gets all that this source can give.'
-      : `${pc(1 - p.share)} goes back to the source. ${s.Z02 === s.Z01 ? 'Line 2 is the same cable as line 1, so it changes nothing yet.' : 'Change line 2 until nothing goes back.'}`);
+      : p.share > 0.99 ? `Almost: ${unit.percent(Math.round((1 - p.share) * 1e4) / 1e4)} still goes back. In practice that is good enough, but can you find the exact match?`
+      : `${pc(1 - p.share)} goes back to the source${s.Z02 === s.Z01 && (!s.XL || s.f === 100) ? ', as much as without line 2.' : '. Change line 2 until nothing goes back.'}`);
     const html = all ? '<b>Steady state.</b> Every reading in the dark boxes agrees with its equation.'
       : t <= 0 ? '<b>Switched off.</b> The equations already say where it will end. The dark boxes are the lab’s own readings.'
       : '<b>Transient.</b> The echoes are still adding up, so the lab’s readings, in the dark boxes, haven’t reached the steady state yet.';
@@ -404,7 +456,7 @@
   const paint = (now = performance.now()) => {
     lab.run(t);
     const env = lab.envelope(t);
-    drawLines(env); drawScope();
+    drawCircuit(); drawVolts(env); drawTwo(); drawScope();
     if (stale) { drawMap(); drawSmith(); drawBand(); }
     if (stale || now - lastRead > 120) { readLab(env); lastRead = now; stale = false; }
     const bar = $('time'); bar.value = Math.min(1000, 1000 * t / (A + span)); fill(bar);
@@ -423,10 +475,10 @@
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.set) { use(JSON.parse(b.dataset.set)); if (b.closest('.tries')) $(b.dataset.to || 'lab').scrollIntoView(); }
+    if (b.dataset.set) use(JSON.parse(b.dataset.set));
     if (b.dataset.key) { show[b.dataset.key] = !show[b.dataset.key]; b.setAttribute('aria-pressed', show[b.dataset.key]); refresh(); }
   });
-  $('whole').addEventListener('click', () => { whole = !whole; $('whole').setAttribute('aria-pressed', whole); put($('whole'), whole ? 'Hide the map' : 'Show every design'); refresh(); });
+  $('whole').addEventListener('click', () => { showMap(!whole); refresh(); });
   $('f-home').addEventListener('click', () => { s.f = 100; build(); refresh(); });
   $('play').addEventListener('click', () => play(!playing));
   $('again').addEventListener('click', () => { t = 0; play(true); });
@@ -434,26 +486,53 @@
   $('time').addEventListener('input', e => { t = e.target.value / 1000 * (A + span); if (playing) play(false); else refresh(); });
   $('speed').addEventListener('change', e => { speed = +e.target.value; });
   const lookFrom = z => { // A, B and the load hold on to the arrow
-    const k = z / DZ, stop = [A, B, N].find(q => Math.abs(q - k) < 4); from = stop === A ? null : (stop ?? Math.max(0, Math.min(N, k))) * DZ; refresh();
+    const k = Math.round(z / DZ), stop = [A, B, N].find(q => Math.abs(q - k) < 3); from = stop === A ? null : (stop ?? Math.max(0, Math.min(N, k))) * DZ; refresh();
   };
   $('look').addEventListener('input', e => lookFrom(+e.target.value * N * DZ));
-  drag('lines', (x, w) => lookFrom((x - edges(w)[0]) / scale * DZ));
+  for (const id of ['circuit', 'volts']) drag(id, (x, w) => lookFrom((x - edges(w)[0]) / scale * DZ));
   drag('map', (x, w, y, h) => {
     const { x0, x1, y0, y1 } = mapBox(w, h), q = Math.min(1, Math.max(0, (y - y0) / (y1 - y0)));
     s.l = parse('l', String((x - x0) / (x1 - x0))); s.Z02 = clean.Z02(slide.Z02.from(200 * (1 - q))); build(); refresh();
-  });
+  }, (x, w, y, h) => { const { x0, x1, y0, y1 } = mapBox(w, h); return Math.hypot(x - x0 - (x1 - x0) * s.l, y - y0 - (y1 - y0) * Math.log(300 / s.Z02) / Math.log(30)) < 30; });
   drag('scope', x => { if (!scopeMap) return; const { x0, x1, m0 } = scopeMap; t = Math.max(0, m0 + Math.min(1, Math.max(0, (x - x0) / (x1 - x0))) * span); playing ? play(false) : refresh(); });
   drag('band', (x, w) => { const [a, b] = bandBox(w); s.f = Math.round(80 + 240 * Math.min(1, Math.max(0, (x - a) / (b - a)))); build(); refresh(); });
 
+  // ---------- Tasks. Their texts are in the list at the end of the page, and the bar at the foot of the lab shows one of them.
+  const tasks = [...$('tries').children], html = (id, x) => { $(id).innerHTML = x; };
+  let task = 0;
+  function answer(open) {
+    $('task-a').hidden = !open; $('task-check').setAttribute('aria-expanded', open); put($('task-check'), open ? 'Hide the answer' : 'Check your answer'); $('task-guess').classList.toggle('checked', open);
+  }
+  function fold(shut) { $('task').classList.toggle('shut', shut); $('task-fold').setAttribute('aria-expanded', !shut); put($('task-fold'), shut ? 'Show' : 'Hide'); }
+  function showTask(j) {
+    task = j; const li = tasks[j], { guess, right } = li.dataset;
+    html('task-name', `<small>Task ${j + 1} of ${tasks.length}</small> ${li.querySelector('h3').innerHTML}`); html('task-q', li.querySelector('.q').innerHTML);
+    html('task-a', `<p>${li.querySelector('.a').innerHTML}</p><p class="from">${li.querySelector('.from').innerHTML}</p>`);
+    html('task-guess', guess ? guess.split('|').map((x, k) => `<button type="button" aria-pressed="false"${k === +right ? ' data-right' : ''}>${x}</button>`).join('') : '');
+    $('task-prev').disabled = !j; $('task-next').disabled = j === tasks.length - 1; answer(false);
+  }
+  function setUp() {
+    const { task: set, to } = tasks[task].dataset; use({ Z01: 50, RL: 150, XL: 0, d: 0, f: 100, ...JSON.parse(set) });
+    $(to || 'bench').scrollIntoView();
+  }
+  $('task-set').addEventListener('click', setUp);
+  $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); setUp(); });
+  $('task-check').addEventListener('click', () => answer($('task-a').hidden));
+  $('task-prev').addEventListener('click', () => showTask(task - 1));
+  $('task-next').addEventListener('click', () => showTask(task + 1));
+  $('task-fold').addEventListener('click', () => fold(!$('task').classList.contains('shut')));
+  tasks.forEach((li, j) => li.querySelector('button').addEventListener('click', () => { showTask(j); fold(false); $('bench').scrollIntoView(); }));
+
   // ---------- Start
   texOnPage();
-  recall(); build(); t = 0.7 * A;
-  if (still.matches) { t = settled; playing = false; $('play').textContent = 'Play'; }
+  showTask(0); if (matchMedia('(max-width: 680px)').matches) fold(true);
+  recall(); build(); t = settled;
+  if (still.matches) { playing = false; $('play').textContent = 'Play'; }
   const resized = new ResizeObserver(list => {
     for (const e of list) boxes.set(e.target, { w: e.contentRect.width, h: e.contentRect.height });
     writeSum(); fit(lines); refresh();
   });
-  for (const id of ['lines', 'scope', 'map', 'smith', 'band']) resized.observe($(id));
+  for (const id of ['two', 'circuit', 'volts', 'scope', 'map', 'smith', 'band']) resized.observe($(id));
   const onScreen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && playing) schedule(); }); onScreen.observe($('lab'));
   document.fonts?.ready.then(() => fit(lines));
   document.fonts?.load('italic 17px KaTeX_Math').then(refresh, () => {}); document.fonts?.load('17px KaTeX_Main').then(refresh, () => {});

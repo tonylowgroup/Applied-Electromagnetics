@@ -207,12 +207,15 @@ const LabKit = (() => {
   }
   const texOnPage = () => { for (const el of document.querySelectorAll('.tex[data-tex]')) { try { katex.render(el.dataset.tex, el, { throwOnError: false }); } catch { el.textContent = el.dataset.tex; } } };
 
-  // Drag on a canvas: act gets the place of the pointer and the size of the canvas.
-  const drag = (id, act) => {
-    let on = false; const c = $(id), go = e => { const r = c.getBoundingClientRect(); act(e.clientX - r.left, r.width, e.clientY - r.top, r.height); };
-    c.addEventListener('pointerdown', e => { on = true; c.setPointerCapture(e.pointerId); go(e); });
-    c.addEventListener('pointermove', e => { if (on) go(e); });
-    for (const x of ['pointerup', 'pointercancel']) c.addEventListener(x, () => { on = false; });
+  // Drag on a canvas: act gets the place of the pointer and the size of the canvas. A finger may also want to scroll the page,
+  // so it only counts when it moves sideways or taps, or when `grab` says that it has landed on a handle.
+  const drag = (id, act, grab) => {
+    let on = false, sure = false, x0 = 0; const c = $(id), place = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, r.width, e.clientY - r.top, r.height]; };
+    c.addEventListener('pointerdown', e => { on = true; x0 = e.clientX; sure = e.pointerType !== 'touch'; c.setPointerCapture(e.pointerId); if (sure) act(...place(e)); });
+    c.addEventListener('pointermove', e => { if (on && (sure ||= Math.abs(e.clientX - x0) > 6)) act(...place(e)); });
+    c.addEventListener('pointerup', e => { if (on && !sure) act(...place(e)); on = false; });
+    c.addEventListener('pointercancel', () => { on = false; });
+    if (grab) c.addEventListener('touchstart', e => { if (e.touches.length === 1 && grab(...place(e.touches[0]))) { sure = true; e.preventDefault(); } }, { passive: false });
   };
 
   return { $, INK, neat, round3, plain, unit, ohms, angle, real, polar, series, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
