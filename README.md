@@ -84,6 +84,14 @@ $$
 
 **Lecture 17, coming soon to YouTube.** A magnetic field can turn a moving charge, but it can never make it faster. So what lifts the load when an electric motor runs? Start with one proton on a circle and end inside a motor, where you see who pays for the work.
 
+![Lecture 18: Cut a magnet in half?](images/video_18_thumbnail.png)
+
+**Lecture 18, coming soon to YouTube.** Cut a bar magnet in half, and you get two magnets, each with a north and a south pole. Nobody has ever found a pole on its own. Build the magnetic field from small pieces of current, and see why its lines have no beginning and no end.
+
+![Lecture 19: Same current. 1800× stronger?](images/video_19_thumbnail.png)
+
+**Lecture 19, coming soon to YouTube.** Slide an iron rod into a long coil, and the magnetic field in the middle grows about 1800 times. The current stays the same. Look for the magnets inside iron, then ask how much field, and how much energy, a current can hold.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -190,6 +198,18 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 17 cheat sheet (PDF)](Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf)**
 
+### Video 18. Currents make swirls: Biot–Savart and Ampère
+
+[![Cheat sheet for Video 18, Currents make swirls: Biot–Savart and Ampère](images/video_18_cheat_sheet.png)](Video_18_Currents_Make_Swirls_Biot_Savart_and_Ampere_cheat_sheet.pdf)
+
+**[Open the Video 18 cheat sheet (PDF)](Video_18_Currents_Make_Swirls_Biot_Savart_and_Ampere_cheat_sheet.pdf)**
+
+### Video 19. Magnetic matter, inductance and energy
+
+[![Cheat sheet for Video 19, Magnetic matter, inductance and energy](images/video_19_cheat_sheet.png)](Video_19_Magnetic_Matter_Inductance_and_Energy_cheat_sheet.pdf)
+
+**[Open the Video 19 cheat sheet (PDF)](Video_19_Magnetic_Matter_Inductance_and_Energy_cheat_sheet.pdf)**
+
 ## Labs
 
 Set the values yourself, watch what happens, and compare it with the equations. The labs run in your browser, with nothing to install.
@@ -281,8 +301,8 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
 | 17 | **The force that only turns** <br> [Cheat sheet (PDF)](Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf) | A magnetic field never speeds a charge up. It pushes sideways. | Lorentz force |
-| 18 | **Currents make swirls: Biot–Savart and Ampère** | Magnetic field lines never start or end. They loop around current. | Ampère's law for steady currents |
-| 19 | **Magnetic matter, inductance and energy** | Inductance measures how much flux a current links, and that flux is stored energy. | Inductance |
+| 18 | **Currents make swirls: Biot–Savart and Ampère** <br> [Cheat sheet (PDF)](Video_18_Currents_Make_Swirls_Biot_Savart_and_Ampere_cheat_sheet.pdf) | Magnetic field lines never start or end. They loop around current. | Ampère's law for steady currents |
+| 19 | **Magnetic matter, inductance and energy** <br> [Cheat sheet (PDF)](Video_19_Magnetic_Matter_Inductance_and_Energy_cheat_sheet.pdf) | Inductance measures how much flux a current links, and that flux is stored energy. | Inductance |
 
 ### F. Maxwell's equations
 
