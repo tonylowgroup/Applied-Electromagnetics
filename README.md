@@ -116,6 +116,10 @@ $$
 
 **Lecture 26, coming soon to YouTube.** Send light through a piece of bare glass and tilt the beam. At one angle, nearly all of it gets out. At another, every bit comes back, with no silver and no coating. Find out why, then use the answer to build an optical fibre.
 
+![Lecture 27: Empty pipe. Blocked?](images/video_27_thumbnail.png)
+
+**Lecture 27, coming soon to YouTube.** Send two microwaves into the same empty metal pipe. The short one comes out at the far end, and the long one is sent back, although nothing is in its way. Find out how an empty pipe can tell two waves apart, then close the pipe to make it ring.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -270,6 +274,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 26 cheat sheet (PDF)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_cheat_sheet.pdf)**
 
+### Video 27. Waves in a box: guides and cavities
+
+[![Cheat sheet for Video 27, Waves in a box: guides and cavities](images/video_27_cheat_sheet.png)](Video_27_Waves_in_a_Box_Guides_and_Cavities_cheat_sheet.pdf)
+
+**[Open the Video 27 cheat sheet (PDF)](Video_27_Waves_in_a_Box_Guides_and_Cavities_cheat_sheet.pdf)**
+
 ## Labs
 
 Set the values yourself, watch what happens, and compare it with the equations. The labs run in your browser, with nothing to install.
@@ -385,7 +395,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | --- | --- | --- | --- |
 | 25 | **Light meets glass head-on** <br> [Cheat sheet (PDF)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf) | This is the cable from Video 5 again, with new names. | Reflection and transmission coefficients |
 | 26 | **Light at an angle: Snell, Brewster and fibres** <br> [Cheat sheet (PDF)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_cheat_sheet.pdf) | Wave crests on both sides must line up along the surface. | Snell's laws |
-| 27 | **Waves in a box: guides and cavities** | A guided wave is a plane wave bouncing between walls, and only certain angles fit. | Cutoff frequency |
+| 27 | **Waves in a box: guides and cavities** <br> [Cheat sheet (PDF)](Video_27_Waves_in_a_Box_Guides_and_Cavities_cheat_sheet.pdf) | A guided wave is a plane wave bouncing between walls, and only certain angles fit. | Cutoff frequency |
 
 ### I. Antennas
 
