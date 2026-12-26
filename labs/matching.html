@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 2: Matching with a second line</title>
+<meta name="claude:search" content="Interactive lab on impedance matching, part of the Applied Electromagnetics lecture course. Students put a second transmission line between the first line and the load, choose its impedance, length and place, watch the two echoes cancel, and see the impedance at the junction, the power that reaches the load, a map of all designs, a Smith chart, and the equations with live numbers. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Put a second line between a cable and its load, and choose its impedance and length so that the load gets all the power. Watch the two echoes cancel, and compare the lab with the equations.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 2: Matching with a second line">
+<meta property="og:description" content="Choose the impedance and length of a second line, so that the load gets all the power.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/matching.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_02_matching.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match" id="lab">
+    <header>
+      <h1>Lab 2: Matching with a second line</h1>
+      <p>You can’t change the load. But you can put a second line in front of it, and choose that line so that the load gets all the power. Goes with <a href="../#lecture-8">lecture 8</a>.</p>
+    </header>
+
+    <div class="bench">
+      <div class="set">
+        <fieldset class="group">
+          <legend>Given</legend>
+          <div class="quick" role="group" aria-label="Ready-made loads">
+            <button type="button" data-set='{"Z01":50,"RL":150,"XL":0}'>150 Ω</button>
+            <button type="button" data-set='{"Z01":50,"RL":112.5,"XL":0}'>112.5 Ω</button>
+            <button type="button" data-set='{"Z01":50,"RL":25,"XL":0}'>25 Ω</button>
+            <button type="button" data-set='{"Z01":50,"RL":30,"XL":40}'>30 + j40 Ω</button>
+          </div>
+          <div class="knobs">
+            <div><label for="Z01">Line 1, source</label><span class="val"><i class="tex" data-tex="Z_{01}"></i><input id="Z01" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z01-r" min="0" max="100" aria-label="Impedance of line 1, and of the source"></div>
+            <div><label for="RL">Load resistance</label><span class="val"><i class="tex" data-tex="R_L"></i><input id="RL" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="RL-r" min="0" max="100" aria-label="Load resistance"></div>
+            <div><label for="XL">Load reactance</label><span class="val"><i class="tex" data-tex="X_L"></i><input id="XL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="XL-r" min="-171" max="171" aria-label="Load reactance: below zero a capacitor, above zero a coil"></div>
+          </div>
+        </fieldset>
+        <fieldset class="group yours">
+          <legend>Your design: line 2</legend>
+          <p class="note" id="design-is" aria-live="polite"></p>
+          <div class="knobs">
+            <div><label for="Z02">Its impedance</label><span class="val"><i class="tex" data-tex="Z_{02}"></i><input id="Z02" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z02-r" min="0" max="200" aria-label="Impedance of line 2"></div>
+            <div><label for="l">Its length</label><span class="val"><i class="tex" data-tex="l"></i><input id="l" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="l-r" min="0.01" max="1" step="0.01" aria-label="Length of line 2"></div>
+            <div><label for="d">From the load</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="d-r" min="0" max="1" step="0.01" aria-label="Distance between line 2 and the load"></div>
+          </div>
+        </fieldset>
+        <p class="note" id="load-is" aria-live="polite"></p>
+      </div>
+
+      <div class="goal" id="goal">
+        <p class="goal-now"><strong id="share"></strong> <span id="goal-mw"></span></p>
+        <div class="meter" role="img" aria-label="Power that reaches the load, out of all that the source can give"><i id="to-load"></i><i id="to-back"></i><b id="aim"></b></div>
+        <p class="goal-say" id="goal-say" aria-live="polite"></p>
+      </div>
+
+      <figure class="view">
+        <figcaption><h2>Along the two lines, now</h2>
+          <span class="keys">
+            <b class="k-total">total voltage</b>
+            <button type="button" class="k-fwd" data-key="fwd" aria-pressed="true">forward wave</button>
+            <button type="button" class="k-echo" data-key="echo" aria-pressed="true">echo</button>
+            <button type="button" class="k-steady" data-key="steady" aria-pressed="true">steady state, from the equations</button>
+          </span></figcaption>
+        <canvas id="lines" role="img" aria-label="The source, line 1, line 2 and the load, and the voltage along the lines at this moment"></canvas>
+        <label class="probe" id="look-row"><span>Look from</span><input type="range" id="look" min="0" max="1" step="0.001" aria-label="Place from which to look towards the load"></label>
+      </figure>
+
+      <figure class="view">
+        <figcaption><h2>What comes back on line 1, at A</h2>
+          <span class="keys">
+            <b class="k-total">all of it</b>
+            <button type="button" class="k-echo" data-key="first" aria-pressed="true">first echo, from A</button>
+            <button type="button" class="k-echo dash" data-key="second" aria-pressed="true">what line 2 sends back</button>
+            <b class="k-steady">steady state</b>
+          </span></figcaption>
+        <canvas id="scope" role="img" aria-label="The echo on line 1 against time: the first echo, what comes out of line 2, and their sum"></canvas>
+      </figure>
+
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <p class="small" id="eq-foot"></p>
+      </section>
+    </div>
+
+    <section class="trio">
+      <figure class="view">
+        <figcaption><h2>Your designs so far</h2><button type="button" class="link" id="whole" aria-pressed="false">Show every design</button></figcaption>
+        <canvas id="map" role="img" aria-label="Map of designs: length of line 2 across, its impedance upwards. Each design you try leaves a mark. The brighter it is, the more power reaches the load."></canvas>
+        <p class="note" id="map-note">Drag here to change both at once. The brighter the mark, the more power reaches the load.</p>
+      </figure>
+      <figure class="view">
+        <figcaption><h2>On the Smith chart</h2><span class="note">z = Z / <i class="tex" data-tex="Z_{01}"></i></span></figcaption>
+        <canvas id="smith" role="img" aria-label="Smith chart with the way from the load through line 2 to A"></canvas>
+        <p class="note" id="smith-note"></p>
+      </figure>
+      <div class="sum">
+        <h2 id="sum-title">The echoes on line 1, added up</h2>
+        <p class="note" id="sum-text"></p>
+        <svg id="arrows" role="img" aria-label="The echoes as arrows, tip to tail, and their sum"></svg>
+        <table id="sum"></table>
+      </div>
+    </section>
+
+    <section class="echoes drift" aria-labelledby="drift-title">
+      <div>
+        <h2 id="drift-title">When the frequency drifts</h2>
+        <p id="drift-text"></p>
+        <div class="knobs one">
+          <div><label for="f">Frequency of the source</label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="f-r" min="80" max="320" step="1" aria-label="Frequency of the source"></div>
+          <button type="button" id="f-home">Back to 100 MHz</button>
+        </div>
+      </div>
+      <figure class="view">
+        <figcaption><h2 class="sr">Power against frequency</h2><span class="keys"><b class="k-load">reaches the load, with your line 2</b><b class="k-plain">without line 2</b></span></figcaption>
+        <canvas id="band" role="img" aria-label="Share of the power that reaches the load, against frequency"></canvas>
+      </figure>
+    </section>
+
+    <div class="clock" role="group" aria-label="Clock">
+      <button type="button" id="play" class="main">Pause</button>
+      <button type="button" id="again" aria-label="Switch on again"><span class="long">Switch on again</span><span class="short">Again</span></button>
+      <button type="button" id="skip" aria-label="Skip to steady state"><span class="long">Skip to steady state</span><span class="short">Steady state</span></button>
+      <label class="scrub"><span class="sr">Time</span><input type="range" id="time" min="0" max="1000" value="0"></label>
+      <output id="time-out" for="time"></output>
+      <label class="speed"><span>Speed</span> <select id="speed"><option value="0.3">slow</option><option value="1" selected>normal</option><option value="4">fast</option></select></label>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">Seven things to try</h2>
+    <p>Make your prediction first. Then set it up, and see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li>
+        <h3>Change only the length</h3>
+        <p>Make line 2 from the same 50 Ω cable as line 1, and slide its length. Predict: can the length alone bring more power to the load?</p>
+        <button type="button" data-set='{"Z01":50,"Z02":50,"RL":150,"XL":0,"l":0.3,"d":0,"f":100}'>Set it up</button>
+        <details><summary>Check your answer</summary><p>No. What A sees changes a lot, from 150 Ω down to 16.7 Ω and back. But a quarter of the power goes back at every length. The same cable adds no echo of its own, so there is nothing to cancel the load’s echo with.</p></details>
+        <p class="from">Lecture <a href="../#lecture-6">6</a>: a cable that changes what you see</p>
+      </li>
+      <li>
+        <h3>Find the match</h3>
+        <p>Now change both the impedance and the length, until the load gets all 250 mW. How many designs can you find?</p>
+        <button type="button" data-set='{"Z01":50,"Z02":50,"RL":150,"XL":0,"l":0.3,"d":0,"f":100,"rule":false}'>Set it up</button>
+        <details><summary>Check your answer</summary><p>Only one on this map: 86.6 Ω and 0.5 m, a quarter of a wavelength. Then the two steps, from 50 to 86.6 Ω and from 86.6 to 150 Ω, have the same ratio. So the two echoes are equally tall, and the second one comes back upside down.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: two steps instead of one</p>
+      </li>
+      <li>
+        <h3>Watch the match build up</h3>
+        <p>Keep that design, and switch on again at slow speed. Predict: is there an echo on line 1 in the first few nanoseconds?</p>
+        <button type="button" data-set='{"Z01":50,"Z02":86.6,"RL":150,"XL":0,"l":0.5,"d":0,"f":100,"slow":true}'>Set it up</button>
+        <details><summary>Check your answer</summary><p>Yes. For 5 ns, the echo from A is alone: 1.34 V. Then the second echo arrives from B, upside down, and 0.10 V is left. After 10 ns, it is only 0.007 V. The match isn’t there at once. It is a steady state, like the ones in Lab 1.</p></details>
+        <p class="from">Lectures <a href="../#lecture-8">8</a> and <a href="../#lecture-9">9</a>: the echoes add up</p>
+      </li>
+      <li>
+        <h3>Twice the length</h3>
+        <p>Keep the 86.6 Ω, but make line 2 one metre long, half a wavelength. Predict: how much power does the load get?</p>
+        <button type="button" data-set='{"Z01":50,"Z02":86.6,"RL":150,"XL":0,"l":1,"d":0,"f":100}'>Set it up</button>
+        <details><summary>Check your answer</summary><p>Three quarters, as if line 2 weren’t there. Half a wavelength copies the load, whatever the cable, so A sees 150 Ω again. The second echo now comes back in step with the first, and they add up instead of cancelling.</p></details>
+        <p class="from">Lecture <a href="../#lecture-6">6</a>: half a wavelength copies the load</p>
+      </li>
+      <li>
+        <h3>Design it on paper first</h3>
+        <p>An antenna has 112.5 Ω. Work out line 2 on paper, then type in your two numbers. Do you get 100% at the first attempt?</p>
+        <button type="button" data-set='{"Z01":50,"Z02":50,"RL":112.5,"XL":0,"l":0.3,"d":0,"f":100,"rule":false}'>Set it up</button>
+        <details><summary>Check your answer</summary><p><i class="tex" data-tex="Z_{02}=\sqrt{50\times112.5}=75"></i> Ω, and a quarter of a wavelength is 0.5 m. An ordinary television cable has 75 Ω, so you could really build this one.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: your turn</p>
+      </li>
+      <li>
+        <h3>A load with a coil</h3>
+        <p>Now the load is 30 + j40 Ω. Predict: can line 2 match it, if it sits right at the load? Then move line 2 back by 0.25 m, and try again.</p>
+        <button type="button" data-set='{"Z01":50,"Z02":86.6,"RL":30,"XL":40,"l":0.5,"d":0,"f":100,"rule":false}'>Set it up</button>
+        <details><summary>Check your answer</summary><p>Not completely. No design on the map reaches 100%. But 0.25 m back along the old cable, the voltage has its maximum, and there the impedance is a plain 150 Ω. So the 86.6 Ω line works again. A load is two numbers, so a match needs two things to adjust.</p></details>
+        <p class="from">Lectures <a href="../#lecture-5">5</a> and <a href="../#lecture-8">8</a>: start at a voltage maximum</p>
+      </li>
+      <li>
+        <h3>Let the frequency drift</h3>
+        <p>Keep the match for 150 Ω, and change only the frequency: first 110 MHz, then 200, then 300. Predict: when does it still work?</p>
+        <button type="button" data-set='{"Z01":50,"Z02":86.6,"RL":150,"XL":0,"l":0.5,"d":0,"f":110}' data-to="drift-title">Set it up</button>
+        <details><summary>Check your answer</summary><p>At 110 MHz, less than 1% goes back. At 200 MHz, line 2 is half a wavelength long and does nothing, so a quarter goes back. At 300 MHz, it is three quarters of a wavelength long, and the match is perfect again.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: right at one frequency</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The lab doesn’t use the equations it is compared with.</strong> It moves the waves along each line step by step. Where two lines meet, both have the same voltage and the same current. At the load it applies Ohm’s law, with <i class="tex" data-tex="L\,dI/dt"></i> for a coil and the charge divided by <i class="tex" data-tex="C"></i> for a capacitor. The echoes, the impedance at A and the power all come out of that.</p>
+      <p><strong>Left out:</strong> loss in the lines, and a source that isn’t matched. The source gives 10 V behind a resistance equal to <i class="tex" data-tex="Z_{01}"></i>, so 5 V run down line 1, and no wave bounces at the source. That is why no echo on line 1 also means maximum power. In <a href="transmission-line.html">Lab 1</a> you can see what another source does. Line 1 is 1.25 m long. Waves run at 2 × 10⁸ m/s in both lines, so one wavelength is 2 m at 100 MHz. Time 0 is when the wave reaches A.</p>
+      <p><strong>From the lectures:</strong> an equation numbered (8.2) is number 2 of lecture 8. Cheat sheets: <a href="../Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf">5, echoes</a>, <a href="../Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf">6, input impedance and power</a>, <a href="../Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf">7, the Smith chart</a>, <a href="../Video_08_Matching_Making_the_Echo_Vanish_cheat_sheet.pdf">8, matching</a>. To draw your own way home, print a <a href="../Smith_chart_printable.pdf">blank Smith chart</a>. Lecture 8 also shows a second way to match, with a stub, which isn’t in this lab.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/match-engine.js"></script>
+<script src="../assets/match-lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+// What the labs share: numbers as text, drawing on a canvas, equations with KaTeX. No physics here.
+const LabKit = (() => {
+  const $ = id => document.getElementById(id);
+  // Colours as in the videos.
+  const INK = { white: '#f4f4f4', soft: '#b9bdc6', rule: '#34363c', wire: '#aab2bd', fwd: '#9d7bf0', echo: '#ef8fd0', current: '#8fd06c', zero: '#ea6678',
+    orange: '#ffb07a', section: '#5fd0b8', copper: '#c98b5a', shield: '#8f97a1', plastic: '#1d3330', plus: [174, 178, 240], minus: [226, 128, 96] };
+
+  // ---------- Numbers as text
+  const neat = s => s.replace('-', '−');
+  const round3 = v => { const a = Math.abs(v); return a < 1e-7 ? '0' : v.toFixed(a >= 99.95 ? 0 : a >= 9.995 ? 1 : a >= 0.9995 ? 2 : 3); };
+  const plain = (v, d = 3) => String(Number(v.toFixed(d)));      // no zeros at the end: 0.5, 12.5
+  const inf = f => v => v === Infinity ? '∞' : v === -Infinity ? '−∞' : neat(f(v));
+  const unit = { V: inf(v => round3(v) + ' V'), mA: inf(v => round3(v * 1e3) + ' mA'), mW: inf(v => round3(v * 1e3) + ' mW'), mW1: inf(v => plain(v * 1e3, 1) + ' mW'), ohm: inf(v => round3(v) + ' Ω'), m: inf(v => plain(v, 2) + ' m'),
+    none: inf(v => plain(v)), ratio: inf(v => v > 1000 ? 'over 1000' : round3(v)), ns: inf(v => round3(v * 1e9) + ' ns'), percent: inf(v => plain(v * 100, 2) + '%') };
+  const ohms = z => {
+    const big = Math.hypot(...z);
+    if (!(big < 1e5)) return '∞';
+    const [r, x] = z.map(v => Math.abs(v) < 2e-3 * big || Math.abs(v) < 1e-3 ? 0 : v);
+    if (!x) return neat(round3(r)) + ' Ω';
+    return (r ? neat(round3(r)) + (x < 0 ? ' − j' : ' + j') : x < 0 ? '−j' : 'j') + round3(Math.abs(x)) + ' Ω';
+  };
+
+  // Complex numbers: as size and angle, or as a sum with j. A load with its reactance is written R + jX.
+  const angle = z => { const d = Number((Math.atan2(z[1], z[0]) * 180 / Math.PI).toFixed(1)); return d === -180 ? 180 : d; };
+  const real = z => Math.abs(z[1]) < 1e-3 * Math.max(1, Math.abs(z[0]));
+  const polar = z => real(z) ? unit.none(z[0]) : `${plain(Math.hypot(...z))} at ${neat(angle(z) + '°')}`;
+  const series = (R, X, minus = '−') => X ? (R ? plain(R) + (X < 0 ? ` ${minus} j` : ' + j') : X < 0 ? minus + 'j' : 'j') + plain(Math.abs(X)) : plain(R);
+
+  // ---------- Page
+  const put = (el, value) => { if (el.textContent !== value) el.textContent = value; };
+  const fill = bar => {
+    const at = v => 100 * (v - bar.min) / (bar.max - bar.min), a = at(+bar.value), b = bar.min < 0 ? at(0) : 0;   // filled from zero
+    bar.style.setProperty('--from', Math.min(a, b) + '%'); bar.style.setProperty('--at', Math.max(a, b) + '%');
+  };
+  const tex = (el, code) => { try { katex.render('\\displaystyle ' + code, el, { throwOnError: false }); } catch { el.textContent = code; } };
+  // An equation comes in parts, first with symbols and then with numbers, so that it can wrap between them.
+  const parts = (el, list) => { el.textContent = ''; for (const code of [list].flat()) { const span = document.createElement('span'); tex(span, code); el.append(span); } };
+  const f_ = a => `\\textcolor{#6a3cc0}{${a}}`, e_ = a => `\\textcolor{#b02e8c}{${a}}`;
+  const n_ = (v, d = 3) => plain(v, d), par = v => v < 0 ? `(${n_(v)})` : n_(v);
+  // Two values agree if they differ by less than 0.2%, or are the same as written.
+  const close = (a, b, scale = Math.abs(a)) => a === b || Math.abs(a - b) <= 0.002 * scale;
+
+  // ---------- Drawing
+  const boxes = new Map();
+  const sheet = id => {
+    const c = $(id), b = boxes.get(c), k = Math.min(3, devicePixelRatio || 1);
+    if (!b || !b.w) return null;
+    if (c.width !== Math.round(b.w * k) || c.height !== Math.round(b.h * k)) { c.width = Math.round(b.w * k); c.height = Math.round(b.h * k); }
+    const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, b.w, b.h); g.lineJoin = 'round'; g.lineCap = 'butt';
+    return { g, w: b.w, h: b.h, small: b.w < 620 };
+  };
+  const stroke = (g, color, width, points, dash = []) => {
+    g.strokeStyle = color; g.lineWidth = width; g.setLineDash(dash); g.beginPath();
+    points.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); g.setLineDash([]);
+  };
+  const curve = (g, color, width, from, to, step, f, dash = []) => {
+    g.strokeStyle = color; g.lineWidth = width; g.setLineDash(dash); g.beginPath();
+    for (let m = from, first = true; ; m = Math.min(to, m + step), first = false) { const [x, y] = f(m); first ? g.moveTo(x, y) : g.lineTo(x, y); if (m >= to) break; }
+    g.stroke(); g.setLineDash([]);
+  };
+  const SANS = '"Nunito Sans","Avenir Next",Avenir,system-ui,sans-serif';
+  // Text with symbols: say(g, '{R_g} = 12.5 Ω', x, y). Braces hold a symbol with an optional subscript.
+  const say = (g, line, x, y, { color = INK.white, size = 15, align = 'left', weight = 600, halo } = {}) => {
+    const parts = [];
+    for (const piece of line.split(/(\{[^}]*\})/)) {
+      if (!piece) continue;
+      if (piece[0] !== '{') { parts.push([piece, `${weight} ${size}px ${SANS}`, 0]); continue; }
+      const [a, b] = piece.slice(1, -1).split('_');
+      parts.push([a, `${/[Α-Ω]/.test(a) ? '' : 'italic '}${size * 1.16}px KaTeX_${/[Α-Ω]/.test(a) ? 'Main' : 'Math'},"Times New Roman",serif`, 0]);
+      if (b) parts.push([b, `${/\d|^in$/.test(b) ? '' : 'italic '}${size * 0.8}px KaTeX_${/\d|^in$/.test(b) ? 'Main' : 'Math'},"Times New Roman",serif`, size * 0.24]);
+    }
+    const widths = parts.map(([a, f]) => { g.font = f; return g.measureText(a).width; }), total = widths.reduce((a, b) => a + b, 0);
+    let at = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    if (halo) { g.fillStyle = halo; g.beginPath(); g.roundRect(at - 4, y - size * 0.95, total + 8, size * 1.3, 4); g.fill(); }
+    parts.forEach(([a, f, drop], j) => { g.font = f; g.fillStyle = color; g.fillText(a, at, y + drop); at += widths[j]; });
+    return total;
+  };
+  const zigzag = (x0, y0, x1, y1, r) => { // a resistor between two points
+    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), nx = -dy / len * r, ny = dx / len * r, out = [[x0, y0]];
+    for (let j = 0; j < 6; j++) { const f = (j + 0.5) / 6, q = j % 2 ? -1 : 1; out.push([x0 + dx * f + nx * q, y0 + dy * f + ny * q]); }
+    out.push([x1, y1]); return out;
+  };
+  const dot = (g, x, y, r, color) => { g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  // The part of a load that has a reactance, drawn downwards from (x, from) to (x, to): a coil or a capacitor
+  const reactor = (g, x, from, to, coil) => {
+    if (coil) { // four turns
+      const r = (to - from) / 8; g.strokeStyle = INK.white; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, from);
+      for (let j = 0; j < 4; j++) g.ellipse(x, from + r * (2 * j + 1), 8, r, 0, -Math.PI / 2, Math.PI / 2);
+      g.stroke();
+    } else { // two plates
+      const m = (from + to) / 2;
+      stroke(g, INK.wire, 2, [[x, from], [x, m - 4]]); stroke(g, INK.wire, 2, [[x, m + 4], [x, to]]);
+      for (const y of [m - 4, m + 4]) stroke(g, INK.white, 3, [[x - 10, y], [x + 10, y]]);
+    }
+  };
+  // Horizontal lines and numbers for a voltage axis
+  const axis = (g, x0, x1, Y, small, low, limit) => {
+    const step = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].find(q => limit / q <= (low < 0 ? 2.5 : 4)) || limit;
+    for (let v = Math.ceil(low / step) * step; v <= limit + 1e-9; v += step) {
+      const zero = Math.abs(v) < 1e-9;
+      stroke(g, zero ? INK.zero : INK.rule, zero ? 1.5 : 1, [[x0, Y(v)], [x1, Y(v)]]);
+      say(g, zero ? '0' : neat(plain(v)) + ' V', x0 - 9, Y(v) + 5, { color: zero ? INK.zero : INK.soft, size: small ? 13 : 14, align: 'right', weight: 500 });
+    }
+  };
+  // Waves as arrows, tip to tail, and their sum. If all lie along one line, they are drawn one below the other.
+  function drawArrows(svg, list, sum, name) {
+    const w = svg.clientWidth || 420, h = 190, pts = [[0, 0]];
+    for (const [a] of list) { const b = pts[pts.length - 1]; pts.push([b[0] + a[0], b[1] + a[1]]); }
+    const flat = pts.every(b => Math.abs(b[1]) < 0.06 * list[0][0][0]);
+    const xs = pts.map(b => b[0]), ys = pts.map(b => b[1]), lo = Math.min(...xs), hi = Math.max(...xs), dn = Math.min(...ys), up = Math.max(...ys);
+    const k = Math.min((w - 30) / (hi - lo), flat ? 1e9 : (h - 50) / (up - dn)), ox = (w - k * (hi - lo)) / 2 - k * lo, oy = flat ? 46 : 32 + k * up, down = 20;
+    const X = b => ox + k * b[0], Y = (b, m = 0) => oy + (flat ? m * down : -k * b[1]);
+    const line = (x0, y0, x1, y1, color, width, dash) => {
+      const len = Math.hypot(x1 - x0, y1 - y0); if (len < 0.5) return `<circle cx="${x0}" cy="${y0}" r="4" fill="${color}"/>`;
+      const size = Math.min(11, len * 0.6), ux = (x1 - x0) / len, uy = (y1 - y0) / len, bx = x1 - ux * size, by = y1 - uy * size;
+      return `<path d="M${x0} ${y0}L${bx} ${by}" stroke="${color}" stroke-width="${width}" fill="none" ${dash ? 'stroke-dasharray="7 5"' : ''}/><path d="M${x1} ${y1}L${bx - uy * size * 0.5} ${by + ux * size * 0.5}L${bx + uy * size * 0.5} ${by - ux * size * 0.5}Z" fill="${color}"/>`;
+    };
+    const last = flat ? Math.min(list.length, Math.floor((h - oy - 4) / down) + 1) : list.length;
+    const high = flat ? oy + last * down : h;
+    let out = '';
+    for (let m = 0; m < last; m++) out += line(X(pts[m]), Y(pts[m], m), X(pts[m + 1]), Y(pts[m + 1], m), list[m][1], 3.5) + `<circle cx="${X(pts[m])}" cy="${Y(pts[m], m)}" r="3" fill="${INK.soft}"/>`;
+    const top = oy - 20, from = X([0, 0]), to = X(sum);
+    out += line(from, flat ? top : Y([0, 0]), to, flat ? top : Y(sum), INK.white, 2, true);
+    out += `<text x="${flat ? Math.min(w - 80, Math.max(80, (from + to) / 2)) : w / 2}" y="15" fill="${INK.white}" text-anchor="middle" font-size="15" font-weight="700">all together, ${name}</text>`;
+    svg.setAttribute('viewBox', `0 0 ${w} ${high}`); svg.style.height = high + 'px'; svg.innerHTML = out;
+  }
+
+  // The highest and the lowest peak voltage. Several places can share it, so look from the load towards the source for the
+  // first maximum (minimum) that comes within 1% of the highest (lowest). The probe slides: it also reads between two
+  // cells. The square of the peak is a cosine of place, so three neighbours give the turning point.
+  // `step` is the angle 2β × one cell, and `near` how far beyond the end, as an angle, a maximum still counts as being at the end.
+  const extremes = (peak, step, near) => {
+    const N = peak.length - 1, max = Math.max(...peak), min = Math.min(...peak);
+    if (max - min < 1e-5 * max) return { hi: N, lo: N, max, min };
+    const find = sign => {
+      for (let k = N; k >= 0; k--) {
+        if (sign > 0 ? peak[k] < 0.99 * max : peak[k] > min + 0.01 * max) continue;
+        if (k < N && sign * (peak[k] - peak[k + 1]) < 0 || k > 0 && sign * (peak[k] - peak[k - 1]) < 0) continue;
+        const j = Math.min(N - 1, Math.max(1, k)), [a, b, c] = [peak[j - 1] ** 2, peak[j] ** 2, peak[j + 1] ** 2];
+        const mean = (a + c - 2 * Math.cos(step) * b) / (2 * (1 - Math.cos(step))), C = b - mean, D = (c - a) / (2 * Math.sin(step));
+        const at = j + Math.atan2(sign * D, sign * C) / step, value = Math.sqrt(Math.max(0, mean + sign * Math.hypot(C, D)));
+        // The turning point may lie beyond the end of the cable, in cells: a few millimetres still count as the end.
+        const past = k === N ? at - N : k === 0 ? -at : 0;
+        if (past > (sign > 0 ? near / step : 0.05)) { if (k === N) continue; return [k, peak[k], true]; }
+        if (Math.abs(value - peak[k]) > 0.03 * max || Math.abs(at - k) > 1) return [k, peak[k], false];
+        return [past > 0 ? k : at, value, false];
+      }
+      const k = sign > 0 ? peak.indexOf(max) : peak.indexOf(min); return [k, peak[k], true];
+    };
+    const [hi, high, noMax] = find(1), [lo, least, noMin] = find(-1);
+    return { hi, lo, max: high, min: least, noMax, noMin };
+  };
+
+  // ---------- The list of equations. Each entry has a name, a number, a tag and lines. A line has its equation as TeX, a value
+  // with its unit, how to read the same thing in the lab, and a function that does so.
+  const write = (line, v) => line.text || (line.unit === 'ohms' ? ohms(v) : line.unit === 'polar' ? polar(v) : unit[line.unit](v));
+  // An equation that is too wide for its row gets the whole width, with the numbers below it.
+  function fit(lines) {
+    for (const { eTex, unit, value } of lines) eTex.parentNode.classList.toggle('wide', unit === 'ohms' && value[1] !== 0);
+    const tight = lines.filter(({ eTex }) => eTex.scrollWidth > eTex.clientWidth + 1);       // read all widths first, so that the page is laid out only once
+    for (const { eTex } of tight) eTex.parentNode.classList.add('wide');
+  }
+  function listEquations(list, equations, settles) {
+    const lines = []; list.textContent = '';
+    for (const eq of equations) {
+      const li = document.createElement('li'); if (eq.line) li.className = 'star';
+      li.innerHTML = `<h3>${eq.name}${eq.star ? ' ★' : ''} ${eq.num ? `<small>(${eq.num})</small>` : ''}<em class="${{ transient: 'trans', 'any moment': 'any' }[eq.tag] || ''}">${eq.tag}</em></h3>`;
+      for (const line of eq.lines) {
+        const box = document.createElement('div'); box.className = 'ln';
+        box.innerHTML = '<div class="tex"></div><output class="res"></output><div class="how"></div><output class="chip"></output>';
+        [line.eTex, line.eRes, line.eHow, line.eChip] = box.children;
+        line.steady = eq.steady;
+        if (line.tex) parts(line.eTex, line.tex);
+        put(line.eRes, eq.steady && !settles ? 'none' : line.live ? '' : write(line, line.value));
+        li.append(box); lines.push(line);
+      }
+      list.append(li);
+    }
+    fit(lines);
+    return lines;
+  }
+  // Put the lab's readings beside the equations, with a tick where they agree. Returns whether every steady-state line agrees.
+  // r holds what the lab read just now, and Z0 is the size of a typical impedance.
+  function compare(lines, r, settles, Z0) {
+    const zero = a => a === 0 || Array.isArray(a) && Math.hypot(...a) < 1e-9 * Z0;
+    const closeZ = (a, b) => a.every((v, j) => close(v, b[j], zero(a) ? Z0 : Math.hypot(...a)));
+    let all = true, wider = false;
+    for (const line of lines) {
+      if (line.live) { const code = line.live(); if (code !== line.code) { line.code = code; tex(line.eTex, code); put(line.eRes, settles ? write(line, line.value()) : '100%'); } }
+      const how = typeof line.how === 'function' ? line.how(r) : line.how, target = typeof line.value === 'function' ? line.value() : line.value;
+      let got = line.read(r), ok, said;
+      if (got && got.wait) { said = got.wait; ok = !!(got.ok || got.skip); }
+      else {
+        said = write(line, got);
+        ok = line.unit === 'ohms' ? said === ohms(target) || closeZ(target, got) : line.unit === 'polar' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002) : close(target, got, line.scale) || said === write(line, target);
+      }
+      if (ok && !(got && got.wait) && zero(target)) said = write(line, target);   // zero, within the same 0.2%
+      if (line.steady && !settles) ok = false;
+      if (line.steady && !ok) all = false;
+      put(line.eHow, how); put(line.eChip, said);
+      if (said.length > (line.room || 0)) { line.room = said.length; wider = true; }
+      const cls = 'chip' + (got && got.wait && !got.ok ? ' none' : ok ? ' ok' : ''); if (line.eChip.className !== cls) line.eChip.className = cls;
+    }
+    if (wider) fit(lines);
+    return all;
+  }
+  const texOnPage = () => { for (const el of document.querySelectorAll('.tex[data-tex]')) { try { katex.render(el.dataset.tex, el, { throwOnError: false }); } catch { el.textContent = el.dataset.tex; } } };
+
+  // Drag on a canvas: act gets the place of the pointer and the size of the canvas.
+  const drag = (id, act) => {
+    let on = false; const c = $(id), go = e => { const r = c.getBoundingClientRect(); act(e.clientX - r.left, r.width, e.clientY - r.top, r.height); };
+    c.addEventListener('pointerdown', e => { on = true; c.setPointerCapture(e.pointerId); go(e); });
+    c.addEventListener('pointermove', e => { if (on) go(e); });
+    for (const x of ['pointerup', 'pointercancel']) c.addEventListener(x, () => { on = false; });
+  };
+
+  return { $, INK, neat, round3, plain, unit, ohms, angle, real, polar, series, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
+    drawArrows, extremes, listEquations, compare, fit, texOnPage };
+})();
