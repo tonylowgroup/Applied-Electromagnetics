@@ -452,57 +452,57 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 10 | **Vectors, coordinates and the gradient** <br> [Cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf) | The gradient is the arrow that points straight uphill. | Gradient |
-| 11 | **Divergence: is there a source here?** <br> [Cheat sheet (PDF)](Video_11_Divergence_Is_There_a_Source_Here_cheat_sheet.pdf) | Put a tiny box in a flow. If more leaves than enters, there is a source inside. | Divergence as a measurement |
-| 12 | **Curl: does the field push you around a loop?** <br> [Cheat sheet (PDF)](Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_cheat_sheet.pdf) | Put a tiny paddle wheel in a flow. If it spins, there is curl. | Curl as a measurement |
+| 10 | **Vectors, coordinates and the gradient** <br> [Cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf) · [Homework (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_homework.pdf) · [Solutions (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_homework_solutions.pdf) | The gradient is the arrow that points straight uphill. | Gradient |
+| 11 | **Divergence: is there a source here?** <br> [Cheat sheet (PDF)](Video_11_Divergence_Is_There_a_Source_Here_cheat_sheet.pdf) · [Homework (PDF)](Video_11_Divergence_Is_There_a_Source_Here_homework.pdf) · [Solutions (PDF)](Video_11_Divergence_Is_There_a_Source_Here_homework_solutions.pdf) | Put a tiny box in a flow. If more leaves than enters, there is a source inside. | Divergence as a measurement |
+| 12 | **Curl: does the field push you around a loop?** <br> [Cheat sheet (PDF)](Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_cheat_sheet.pdf) · [Homework (PDF)](Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_homework.pdf) · [Solutions (PDF)](Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_homework_solutions.pdf) | Put a tiny paddle wheel in a flow. If it spins, there is curl. | Curl as a measurement |
 
 ### D. Electrostatics
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 13 | **Coulomb and Gauss: two views of one law** <br> [Cheat sheet (PDF)](Video_13_Coulomb_and_Gauss_cheat_sheet.pdf) | Charge is where field lines begin and end. | Gauss's law |
-| 14 | **Potential: the landscape behind the field** <br> [Cheat sheet (PDF)](Video_14_Potential_the_Landscape_Behind_the_Field_cheat_sheet.pdf) | A static electric field is the slope of a landscape. | Field from potential |
-| 15 | **Fields inside matter** <br> [Cheat sheet (PDF)](Video_15_Fields_Inside_Matter_cheat_sheet.pdf) | A conductor removes the field inside it. A dielectric only weakens it. | Boundary conditions |
-| 16 | **Capacitance, energy and the mirror trick** <br> [Cheat sheet (PDF)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf) | Capacitance depends only on geometry and material, and the energy sits in the field. | Capacitance |
+| 13 | **Coulomb and Gauss: two views of one law** <br> [Cheat sheet (PDF)](Video_13_Coulomb_and_Gauss_cheat_sheet.pdf) · [Homework (PDF)](Video_13_Coulomb_and_Gauss_homework.pdf) · [Solutions (PDF)](Video_13_Coulomb_and_Gauss_homework_solutions.pdf) | Charge is where field lines begin and end. | Gauss's law |
+| 14 | **Potential: the landscape behind the field** <br> [Cheat sheet (PDF)](Video_14_Potential_the_Landscape_Behind_the_Field_cheat_sheet.pdf) · [Homework (PDF)](Video_14_Potential_the_Landscape_Behind_the_Field_homework.pdf) · [Solutions (PDF)](Video_14_Potential_the_Landscape_Behind_the_Field_homework_solutions.pdf) | A static electric field is the slope of a landscape. | Field from potential |
+| 15 | **Fields inside matter** <br> [Cheat sheet (PDF)](Video_15_Fields_Inside_Matter_cheat_sheet.pdf) · [Homework (PDF)](Video_15_Fields_Inside_Matter_homework.pdf) · [Solutions (PDF)](Video_15_Fields_Inside_Matter_homework_solutions.pdf) | A conductor removes the field inside it. A dielectric only weakens it. | Boundary conditions |
+| 16 | **Capacitance, energy and the mirror trick** <br> [Cheat sheet (PDF)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf) · [Homework (PDF)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_homework.pdf) · [Solutions (PDF)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_homework_solutions.pdf) | Capacitance depends only on geometry and material, and the energy sits in the field. | Capacitance |
 
 ### E. Magnetostatics
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 17 | **The force that only turns** <br> [Cheat sheet (PDF)](Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf) | A magnetic field never speeds a charge up. It pushes sideways. | Lorentz force |
-| 18 | **Currents make swirls: Biot–Savart and Ampère** <br> [Cheat sheet (PDF)](Video_18_Currents_Make_Swirls_Biot_Savart_and_Ampere_cheat_sheet.pdf) | Magnetic field lines never start or end. They loop around current. | Ampère's law for steady currents |
-| 19 | **Magnetic matter, inductance and energy** <br> [Cheat sheet (PDF)](Video_19_Magnetic_Matter_Inductance_and_Energy_cheat_sheet.pdf) | Inductance measures how much flux a current links, and that flux is stored energy. | Inductance |
+| 17 | **The force that only turns** <br> [Cheat sheet (PDF)](Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf) · [Homework (PDF)](Video_17_The_Force_That_Only_Turns_homework.pdf) · [Solutions (PDF)](Video_17_The_Force_That_Only_Turns_homework_solutions.pdf) | A magnetic field never speeds a charge up. It pushes sideways. | Lorentz force |
+| 18 | **Currents make swirls: Biot–Savart and Ampère** <br> [Cheat sheet (PDF)](Video_18_Currents_Make_Swirls_Biot_Savart_and_Ampere_cheat_sheet.pdf) · [Homework (PDF)](Video_18_Currents_Make_Swirls_Biot_Savart_and_Ampere_homework.pdf) · [Solutions (PDF)](Video_18_Currents_Make_Swirls_Biot_Savart_and_Ampere_homework_solutions.pdf) | Magnetic field lines never start or end. They loop around current. | Ampère's law for steady currents |
+| 19 | **Magnetic matter, inductance and energy** <br> [Cheat sheet (PDF)](Video_19_Magnetic_Matter_Inductance_and_Energy_cheat_sheet.pdf) · [Homework (PDF)](Video_19_Magnetic_Matter_Inductance_and_Energy_homework.pdf) · [Solutions (PDF)](Video_19_Magnetic_Matter_Inductance_and_Energy_homework_solutions.pdf) | Inductance measures how much flux a current links, and that flux is stored energy. | Inductance |
 
 ### F. Maxwell's equations
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 20 | **Faraday: a changing magnetic field drives current** <br> [Cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf) | What matters is the change of flux through the loop, not the flux itself. | Faraday's law |
-| 21 | **The missing term, and Maxwell's four equations** <br> [Cheat sheet (PDF)](Video_21_The_Missing_Term_and_the_Four_Maxwell_Equations_cheat_sheet.pdf) | A changing E makes H, so fields can sustain each other with no charge nearby. | Maxwell's equations |
+| 20 | **Faraday: a changing magnetic field drives current** <br> [Cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf) · [Homework (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_homework.pdf) · [Solutions (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_homework_solutions.pdf) | What matters is the change of flux through the loop, not the flux itself. | Faraday's law |
+| 21 | **The missing term, and Maxwell's four equations** <br> [Cheat sheet (PDF)](Video_21_The_Missing_Term_and_the_Four_Maxwell_Equations_cheat_sheet.pdf) · [Homework (PDF)](Video_21_The_Missing_Term_and_the_Four_Maxwell_Equations_homework.pdf) · [Solutions (PDF)](Video_21_The_Missing_Term_and_the_Four_Maxwell_Equations_homework_solutions.pdf) | A changing E makes H, so fields can sustain each other with no charge nearby. | Maxwell's equations |
 
 ### G. Plane waves
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 22 | **Light falls out of the equations** <br> [Cheat sheet (PDF)](Video_22_Light_Falls_Out_of_the_Equations_cheat_sheet.pdf) | Remove all charge and current, and Maxwell's equations still have a solution that moves. | Uniform plane wave |
-| 23 | **Polarization: the shape the arrow draws** <br> [Cheat sheet (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf) | As a wave goes by, the tip of E draws a line, a circle or an ellipse. | Circular polarization |
-| 24 | **Waves that fade: loss and skin depth** <br> [Cheat sheet (PDF)](Video_24_Waves_That_Fade_cheat_sheet.pdf) | Whether a material counts as a conductor depends on the frequency. | Skin depth of a good conductor |
+| 22 | **Light falls out of the equations** <br> [Cheat sheet (PDF)](Video_22_Light_Falls_Out_of_the_Equations_cheat_sheet.pdf) · [Homework (PDF)](Video_22_Light_Falls_Out_of_the_Equations_homework.pdf) · [Solutions (PDF)](Video_22_Light_Falls_Out_of_the_Equations_homework_solutions.pdf) | Remove all charge and current, and Maxwell's equations still have a solution that moves. | Uniform plane wave |
+| 23 | **Polarization: the shape the arrow draws** <br> [Cheat sheet (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf) · [Homework (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_homework.pdf) · [Solutions (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_homework_solutions.pdf) | As a wave goes by, the tip of E draws a line, a circle or an ellipse. | Circular polarization |
+| 24 | **Waves that fade: loss and skin depth** <br> [Cheat sheet (PDF)](Video_24_Waves_That_Fade_cheat_sheet.pdf) · [Homework (PDF)](Video_24_Waves_That_Fade_homework.pdf) · [Solutions (PDF)](Video_24_Waves_That_Fade_homework_solutions.pdf) | Whether a material counts as a conductor depends on the frequency. | Skin depth of a good conductor |
 
 ### H. Boundaries and guides
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 25 | **Light meets glass head-on** <br> [Cheat sheet (PDF)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf) | This is the cable from Video 5 again, with new names. | Reflection and transmission coefficients |
-| 26 | **Light at an angle: Snell, Brewster and fibres** <br> [Cheat sheet (PDF)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_cheat_sheet.pdf) | Wave crests on both sides must line up along the surface. | Snell's laws |
-| 27 | **Waves in a box: guides and cavities** <br> [Cheat sheet (PDF)](Video_27_Waves_in_a_Box_Guides_and_Cavities_cheat_sheet.pdf) | A guided wave is a plane wave bouncing between walls, and only certain angles fit. | Cutoff frequency |
+| 25 | **Light meets glass head-on** <br> [Cheat sheet (PDF)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf) · [Homework (PDF)](Video_25_Light_Meets_Glass_Head_On_homework.pdf) · [Solutions (PDF)](Video_25_Light_Meets_Glass_Head_On_homework_solutions.pdf) | This is the cable from Video 5 again, with new names. | Reflection and transmission coefficients |
+| 26 | **Light at an angle: Snell, Brewster and fibres** <br> [Cheat sheet (PDF)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_cheat_sheet.pdf) · [Homework (PDF)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_homework.pdf) · [Solutions (PDF)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_homework_solutions.pdf) | Wave crests on both sides must line up along the surface. | Snell's laws |
+| 27 | **Waves in a box: guides and cavities** <br> [Cheat sheet (PDF)](Video_27_Waves_in_a_Box_Guides_and_Cavities_cheat_sheet.pdf) · [Homework (PDF)](Video_27_Waves_in_a_Box_Guides_and_Cavities_homework.pdf) · [Solutions (PDF)](Video_27_Waves_in_a_Box_Guides_and_Cavities_homework_solutions.pdf) | A guided wave is a plane wave bouncing between walls, and only certain angles fit. | Cutoff frequency |
 
 ### I. Antennas
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 28 | **How a wire lets go of a wave** <br> [Cheat sheet (PDF)](Video_28_How_a_Wire_Lets_Go_of_a_Wave_cheat_sheet.pdf) | Only accelerating charge radiates. | Far field of a Hertzian dipole |
-| 29 | **Reading an antenna: pattern, gain and link** <br> [Cheat sheet (PDF)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_cheat_sheet.pdf) | An antenna does not create power. It takes it from some directions and gives it to others. | Friis transmission formula |
-| 30 | **Steering a beam: apertures and arrays** <br> [Cheat sheet (PDF)](Video_30_Steering_a_Beam_cheat_sheet.pdf) | Many small sources agree in one direction and cancel in the others. | Array factor |
+| 28 | **How a wire lets go of a wave** <br> [Cheat sheet (PDF)](Video_28_How_a_Wire_Lets_Go_of_a_Wave_cheat_sheet.pdf) · [Homework (PDF)](Video_28_How_a_Wire_Lets_Go_of_a_Wave_homework.pdf) · [Solutions (PDF)](Video_28_How_a_Wire_Lets_Go_of_a_Wave_homework_solutions.pdf) | Only accelerating charge radiates. | Far field of a Hertzian dipole |
+| 29 | **Reading an antenna: pattern, gain and link** <br> [Cheat sheet (PDF)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_cheat_sheet.pdf) · [Homework (PDF)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_homework.pdf) · [Solutions (PDF)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_homework_solutions.pdf) | An antenna does not create power. It takes it from some directions and gives it to others. | Friis transmission formula |
+| 30 | **Steering a beam: apertures and arrays** <br> [Cheat sheet (PDF)](Video_30_Steering_a_Beam_cheat_sheet.pdf) · [Homework (PDF)](Video_30_Steering_a_Beam_homework.pdf) · [Solutions (PDF)](Video_30_Steering_a_Beam_homework_solutions.pdf) | Many small sources agree in one direction and cancel in the others. | Array factor |
 
 New videos are added as they are finished. Titles may change slightly as each one is finished.
 
