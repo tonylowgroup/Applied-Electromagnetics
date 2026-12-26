@@ -293,3 +293,94 @@ details p{margin-top:.3em}
   .stub .goal{grid-template-columns:minmax(0,1fr)}
   .stub #part{height:300px}
 }
+
+/* Lab 4: the chart with its settings and readings beside it */
+.smith .bench{grid-template-rows:auto auto 1fr}
+.side{grid-column:2!important;grid-row:1/4;display:flex;flex-direction:column;gap:26px}
+.side>*{flex:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,2.8vw,40px);padding-top:18px;border-top:1px solid var(--rule)}
+.playing .side{opacity:.2;pointer-events:none}
+.board{display:grid;grid-template:"chart set" auto "chart read" 1fr / minmax(0,1fr) minmax(262px,290px);gap:14px 24px;align-items:start}
+.board .view{grid-area:chart}
+.board .set{grid-area:set;grid-template-columns:minmax(0,1fr);gap:12px}
+.board .set .knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.read,.game{grid-area:read;display:grid;gap:10px;align-content:start}
+.smith #chart{aspect-ratio:1/1;max-width:640px;margin-inline:auto;cursor:crosshair}
+.read table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.read :is(th,td){padding:3px 0 3px 8px;border-bottom:1px solid var(--rule);text-align:right;font-weight:650;white-space:nowrap}
+.read thead th{font-weight:500;font-size:14px;color:var(--soft)}
+.read tbody th{padding-left:0;text-align:left;font-weight:500}
+.read tr.e td{color:var(--echo)}
+.read tr:last-child td{border:0;font-weight:500;font-size:14px;line-height:1.3;color:var(--soft)}
+.smith:not(.mystery) .read tr:last-child td{height:3em;vertical-align:top;white-space:normal}
+.read .note{margin:0;font-size:14.5px;line-height:1.35}
+.read tr:last-child th{border:0}
+#g-start{justify-content:center}
+.playing .board .keys button:not(.k-grid),.playing #chart-note{display:none}
+.keys .k-grid::before{border-color:#c9b36a;border-top-width:1.5px}
+.game{display:none}
+.playing .game{display:grid}
+.playing :is(.read,.board .set){display:none}
+.playing .game{grid-row:1/3}
+.game p{margin:0}
+.game .row{display:flex;flex-wrap:wrap;gap:8px}
+.playing :is(.foot,#cable-fig,.pair){display:none}
+.game #g-ask{font-size:19px;line-height:1.35}
+.game b{color:var(--amber)}
+.game .main{background:var(--amber);border-color:var(--amber);color:var(--dark)}
+.game.hit #g-say{color:#7fe0ca}.game.miss #g-say{color:var(--orange)}
+.smith #cable{height:290px;cursor:ew-resize}
+.smith :is(#page,#long){height:380px}
+/* The load is at the right end of the cable, so these sliders start there too */
+.smith #walk{direction:rtl}
+.smith #walk::-webkit-slider-runnable-track{background:linear-gradient(270deg,#50535b var(--from,0%),var(--amber) var(--from,0%) var(--at,50%),#50535b var(--at,50%))}
+.smith #walk::-moz-range-track{background:linear-gradient(270deg,#50535b var(--from,0%),var(--amber) var(--from,0%) var(--at,50%),#50535b var(--at,50%))}
+.bend{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;color:var(--soft)}
+.smith .knobs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.how ol{margin:8px 0 0;padding-left:1.3em}
+.how li{margin-top:9px;line-height:1.4}
+.how p{color:var(--soft);font-size:16px}
+/* Lab 5: the slotted line, the notebook below it, and the chart */
+.mystery .bench{gap:14px clamp(24px,2.6vw,44px)}
+.mystery .quick{align-items:center}
+.mystery .quick h2{margin-right:4px}
+.mystery [data-box]{min-width:38px;justify-content:center}
+.mystery [data-box][aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+.number{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--soft)}
+.number input{width:74px;height:38px;padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:750 15px/1 "Nunito Sans","Avenir Next",Avenir,system-ui,sans-serif;text-align:right}
+#swap{min-height:38px;padding:5px 12px;font-size:14.5px;border-color:var(--orange)}
+#swap[hidden]{display:none}
+.mystery #line{height:380px;cursor:ew-resize}
+.notebook{display:grid;gap:8px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px 20px}
+.cells>div{display:grid;gap:4px;justify-items:start;align-content:start}
+.cells>[hidden]{display:none}
+.cells button{min-height:42px;padding:6px 14px;font-size:16px;border-color:var(--echo)}
+.cells output{font-weight:750;font-variant-numeric:tabular-nums;font-size:16px}
+.cells .empty{font-weight:500;color:var(--soft);font-size:14.5px}
+.mystery .board{grid-template:"chart read" auto / minmax(0,1fr) minmax(262px,290px)}
+.mystery .read tr:last-child td{font-weight:650;font-size:15px;color:var(--ink)}
+.mystery .read tbody th{color:var(--soft);font-size:14.5px}
+.mystery .main{justify-content:center}
+.read .main{background:var(--amber);border-color:var(--amber);color:var(--dark)}
+.read p{margin:0;font-size:16px;line-height:1.4}
+.read.hit #verdict-box b{color:#7fe0ca}.read.miss #verdict-box b{color:var(--orange)}
+.keys .k-turn::before{border-color:var(--orange)}
+.mystery .step{min-width:44px;justify-content:center;padding-inline:8px}
+#show{justify-content:center}
+#show[hidden]{display:none}
+@media(min-width:1241px){.smith #cable{height:360px}}
+@media(max-width:1240px){.side{grid-column:1!important;grid-row:4}}
+@media(max-width:680px){
+  .smith .clock output{min-width:0;order:2;margin-left:auto}
+  .board{grid-template:"set" auto "chart" auto "read" auto / minmax(0,1fr)}
+  .mystery .board{grid-template:"chart" auto "read" auto / minmax(0,1fr)}
+  .mystery #line{height:330px}
+  .mystery .scrub{flex-basis:100%;order:3}
+  .cells{grid-auto-flow:row;gap:8px}
+  .cells>div{grid-template-columns:148px minmax(0,1fr);align-items:center;gap:10px}
+  .cells button{width:100%;justify-content:center}
+  .playing .game{grid-row:auto}
+  .smith :is(#page,#long){height:330px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+}

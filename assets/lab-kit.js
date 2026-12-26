@@ -21,6 +21,11 @@ const LabKit = (() => {
     return (r ? neat(round3(r)) + (x < 0 ? ' − j' : ' + j') : x < 0 ? '−j' : 'j') + round3(Math.abs(x)) + end;
   };
   const ohms = z => sum(z, ' Ω');
+  const short = (z, end = '') => { // three digits, without zeros at the end: 0.6 − j0.8
+    const big = Math.hypot(...z); if (!(big < 1e5)) return '∞';
+    const [r, x] = z.map(v => Math.abs(v) < 2e-3 * big || Math.abs(v) < 1e-3 ? 0 : Number(v.toPrecision(3)));
+    return (x ? (r ? neat(String(r)) + (x < 0 ? ' − j' : ' + j') : x < 0 ? '−j' : 'j') + Math.abs(x) : neat(String(r))) + end;
+  };
 
   // Complex numbers: as size and angle, or as a sum with j. A load with its reactance is written R + jX.
   const angle = z => { const d = Number((Math.atan2(z[1], z[0]) * 180 / Math.PI).toFixed(1)); return d === -180 ? 180 : d; };
@@ -34,6 +39,11 @@ const LabKit = (() => {
   const bothSigns = most => ({ from: i => Math.sign(i) * Math.min(most, snap(50 * Math.abs(i) / (200 - Math.abs(i)))) || 0, to: X => 200 * X / (Math.abs(X) + 50) });
   const evenly = { from: v => v, to: v => v };
   const number = text => parseFloat(text.trim().toLowerCase().replace(',', '.').replace('−', '-').replace(/^([+-]?)\s*j/, '$1'));    // also 86,6 and −j40
+
+  const impedance = text => { // a load typed in one go: 30 + j40, 30-j40, 30+40j. Null if there is no sum with a j in it
+    const m = text.replaceAll('−', '-').replaceAll(',', '.').replace(/[\sΩ]/g, '').toLowerCase().match(/^(\d+(?:\.\d+)?)([+-])(?:j(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)j)$/);
+    return m && [+m[1], (m[2] === '-' ? -1 : 1) * (m[3] || m[4])];
+  };
 
   // ---------- Page
   const put = (el, value) => { if (el.textContent !== value) el.textContent = value; };
@@ -136,6 +146,42 @@ const LabKit = (() => {
     stroke(g, '#3d5b68', 1, [[cx - R, cy], [cx + R, cy]]);
     g.strokeStyle = INK.soft; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
   };
+  // The whole Smith chart, with its numbers: circles of equal r, arcs of equal x and, with `ruler`, the wavelengths around the
+  // rim, towards the generator or, with ruler = 'load', towards the load. `fine` adds more lines. Labels keep clear of the points in `busy`.
+  const smithChart = (g, cx, cy, R, { fine, ruler, busy = [] } = {}) => {
+    const gold = '#6b6446', blue = '#41647a', at = (x, y) => [cx + R * x, cy - R * y], free = ([x, y], most = 20) => busy.every(q => Math.hypot(q[0] - x, q[1] - y) > most), tag = { size: 13, weight: 600, align: 'center' };
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+    const circle = (r, color, width) => { g.strokeStyle = color; g.lineWidth = width; g.beginPath(); g.arc(cx + R * r / (1 + r), cy, R / (1 + r), 0, 7); g.stroke(); };
+    const arc = (x, color, width) => { g.strokeStyle = color; g.lineWidth = width; g.beginPath(); g.arc(cx + R, cy - R / x, R / Math.abs(x), 0, 7); g.stroke(); };
+    if (fine) { for (const r of [0.1, 0.3, 0.4, 0.6, 0.8, 1.2, 1.5, 3, 4, 10]) circle(r, '#46422f', 1); for (const x of [0.1, 0.3, 0.4, 0.6, 0.8, 1.2, 1.5, 3, 4, 10]) for (const q of [1, -1]) arc(q * x, '#2c4453', 1); }
+    for (const r of [0.2, 0.5, 1, 2, 5]) circle(r, r === 1 ? '#a8986a' : gold, r === 1 ? 1.5 : 1.1);
+    for (const x of [0.2, 0.5, 1, 2, 5]) for (const q of [1, -1]) arc(q * x, blue, 1.1);
+    g.restore();
+    stroke(g, blue, 1.1, [at(-1, 0), at(1, 0)]);
+    g.strokeStyle = INK.soft; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+    for (const r of [0.2, 0.5, 1, 2, 5]) { const [x, y] = at((r - 1) / (r + 1), 0); if (free([x + 9, y + 9])) say(g, String(r), x + 4, y + 15, { ...tag, align: 'left', color: '#c9b36a', halo: 'rgba(25,26,29,.7)' }); }
+    for (const x of [0.2, 0.5, 1, 2, 5]) for (const q of [1, -1]) { const a = Math.PI - 2 * Math.atan(x), k = 1 - 17 / R, X = cx + R * k * Math.cos(a), Y = cy - q * R * k * Math.sin(a) + 5; if (free([X, Y - 4])) say(g, (q < 0 ? '−j' : 'j') + x, X, Y, { ...tag, color: '#7fb4d6', halo: 'rgba(25,26,29,.7)' }); }
+    if (ruler) { // 0 at the left edge, half a wavelength for one turn: clockwise towards the generator, anticlockwise towards the load
+      const way = ruler === 'load' ? 1 : -1;
+      const r0 = R + 12; g.strokeStyle = '#5b5f69'; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, r0, 0, 7); g.stroke();
+      for (let j = 0; j < 50; j++) { const a = Math.PI + way * 2 * Math.PI * j / 50, [c, q] = [Math.cos(a), Math.sin(a)], long = j % 5 ? 4 : 8; stroke(g, '#8b8f99', 1, [[cx + r0 * c, cy - r0 * q], [cx + (r0 + long) * c, cy - (r0 + long) * q]]); if (!(j % 5)) say(g, String(j / 100), cx + (r0 + 21) * c, cy - (r0 + 17) * q + 4, { ...tag, size: 12, weight: 500, color: INK.soft }); }
+    }
+  };
+  // The golden circle and the blue arc that cross at the load z, and a point on the chart with its name. `p` is the place of
+  // the point in units of the radius, and [x, y] on the canvas.
+  const loadLines = (g, cx, cy, R, z, { width = 2.4, away = [] } = {}) => { // their numbers keep clear of the points in `away`
+    if (z === null || !(Math.hypot(...z) < 60)) return; const [r, x] = z;
+    g.save(); g.beginPath(); g.arc(cx, cy, R + 1, 0, 7); g.clip(); g.lineWidth = width;
+    g.strokeStyle = '#f0d27a'; g.beginPath(); g.arc(cx + R * r / (1 + r), cy, R / (1 + r), 0, 7); g.stroke();
+    g.strokeStyle = '#7cc4ee'; g.beginPath(); if (Math.abs(x) < 2e-3) { g.moveTo(cx - R, cy); g.lineTo(cx + R, cy); } else g.arc(cx + R, cy - R / x, R / Math.abs(x), 0, 7); g.stroke(); g.restore();
+    const tag = { size: 14, weight: 800, align: 'center', halo: 'rgba(25,26,29,.9)' }, value = v => neat(String(Number(v.toPrecision(2)))), clear = (a, b, most) => away.every(q => Math.hypot(q[0] - a, q[1] - b) > most);
+    if (r > 0.02 && r < 12) { const a = cx + R * (r - 1) / (r + 1), b = cy - 16; if (clear(a, b, 36)) say(g, value(r), a, b + 5, { ...tag, color: '#f0d27a' }); }
+    if (Math.abs(x) > 0.05 && Math.abs(x) < 12) { const p = Math.PI - 2 * Math.atan(Math.abs(x)), a = cx + (R - 19) * Math.cos(p), b = cy - Math.sign(x) * (R - 19) * Math.sin(p); if (clear(a, b, 40)) say(g, (x < 0 ? '−j' : 'j') + value(Math.abs(x)), a, b + 5, { ...tag, color: '#7cc4ee' }); }
+  };
+  const chartMark = (g, p, [x, y], name, color, { r = 6.5, hollow } = {}) => {
+    dot(g, x, y, r + 2, '#191a1d'); dot(g, x, y, r, color); if (hollow) dot(g, x, y, r - 2.6, '#191a1d');
+    if (name) { const flip = p[0] > 0.55, low = p[1] < -0.02; say(g, name, x + (flip ? -11 : 11), y + (low ? 25 : -12), { color, size: 17, weight: 800, align: flip ? 'right' : 'left', halo: 'rgba(25,26,29,.82)' }); }
+  };
   // The colour of a design on the map, by the share of the power that reaches the load
   const heat = share => { // from the background to amber, in ten steps, like the height lines on a map
     const q = Math.min(1, Math.max(0, share)), f = q > 0.99 ? 1 : Math.floor(q * 10) / 10 * 0.92, mix = (a, b) => Math.round(a + (b - a) * f ** 1.6);
@@ -201,7 +247,7 @@ const LabKit = (() => {
 
   // ---------- The list of equations. Each entry has a name, a number, a tag and lines. A line has its equation as TeX, a value
   // with its unit, how to read the same thing in the lab, and a function that does so.
-  const write = (line, v) => line.text || (line.unit === 'ohms' ? ohms(v) : line.unit === 'sum' ? sum(v) : line.unit === 'polar' ? polar(v) : unit[line.unit](v));
+  const write = (line, v) => line.text || (line.unit === 'ohms' ? ohms(v) : line.unit === 'sum' ? sum(v) : line.unit === 'short' ? short(v, line.end) : line.unit === 'polar' ? polar(v) : unit[line.unit](v));
   // An equation that is too wide for its row gets the whole width, with the numbers below it.
   function fit(lines) {
     for (const { eTex, unit, value } of lines) eTex.parentNode.classList.toggle('wide', unit === 'ohms' && value[1] !== 0);
@@ -240,7 +286,7 @@ const LabKit = (() => {
       if (got && got.wait) { said = got.wait; ok = !!(got.ok || got.skip); }
       else {
         said = write(line, got);
-        ok = line.unit === 'ohms' ? said === ohms(target) || closeZ(target, got) : line.unit === 'sum' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002 * Math.max(1, Math.hypot(...target))) : line.unit === 'polar' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002) : close(target, got, line.scale) || said === write(line, target);
+        ok = line.unit === 'ohms' ? said === ohms(target) || closeZ(target, got) : line.unit === 'sum' || line.unit === 'short' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002 * Math.max(1, Math.hypot(...target))) : line.unit === 'polar' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002) : close(target, got, line.scale) || said === write(line, target);
       }
       if (ok && !(got && got.wait) && zero(target)) said = write(line, target);   // zero, within the same 0.2%
       if (line.steady && !settles) ok = false;
@@ -266,10 +312,11 @@ const LabKit = (() => {
   };
 
   // ---------- Tasks. Their texts are in the list #tries at the end of the page, and the bar at the foot of the lab shows one of
-  // them. `setUp` gets a task's data attributes, and sets the lab to it.
+  // them. `setUp` gets a task's data attributes, and sets the lab to it. A prediction does so too, but only the first time, so
+  // that no work is lost.
   function taskBar(setUp) {
     const tasks = [...$('tries').children], html = (id, x) => { $(id).innerHTML = x; };
-    let task = 0;
+    let task = 0, ready = -1;                                             // the task that the lab is set up for
     const answer = open => {
       $('task-a').hidden = !open; $('task-check').setAttribute('aria-expanded', open); put($('task-check'), open ? 'Hide the answer' : 'Check your answer'); $('task-guess').classList.toggle('checked', open);
     };
@@ -281,9 +328,9 @@ const LabKit = (() => {
       html('task-guess', guess ? guess.split('|').map((x, k) => `<button type="button" aria-pressed="false"${k === +right ? ' data-right' : ''}>${x}</button>`).join('') : '');
       $('task-prev').disabled = !j; $('task-next').disabled = j === tasks.length - 1; answer(false);
     };
-    const begin = () => setUp(tasks[task].dataset);
-    $('task-set').addEventListener('click', begin);
-    $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); begin(); });
+    const begin = byGuess => { ready = task; setUp(tasks[task].dataset, byGuess); };
+    $('task-set').addEventListener('click', () => begin(false));
+    $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); if (ready !== task) begin(true); });
     $('task-check').addEventListener('click', () => answer($('task-a').hidden));
     $('task-prev').addEventListener('click', () => showTask(task - 1));
     $('task-next').addEventListener('click', () => showTask(task + 1));
@@ -292,6 +339,6 @@ const LabKit = (() => {
     showTask(0); if (matchMedia('(max-width: 680px)').matches) fold(true);
   }
 
-  return { $, INK, neat, round3, digits, plain, unit, sum, ohms, angle, real, polar, series, byRatio, evenly, bothSigns, number, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
-    edges, arrowHead, sineSource, loadAtEnd, smithGrid, heat, drawArrows, extremes, listEquations, compare, fit, texOnPage, taskBar };
+  return { $, INK, neat, round3, digits, plain, unit, sum, short, ohms, angle, real, polar, series, byRatio, evenly, bothSigns, number, impedance, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
+    edges, arrowHead, sineSource, loadAtEnd, smithGrid, smithChart, loadLines, chartMark, heat, drawArrows, extremes, listEquations, compare, write, fit, texOnPage, taskBar };
 })();

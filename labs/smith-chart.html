@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 4: The Smith chart</title>
+<meta name="claude:search" content="Interactive lab on the Smith chart, part of the Applied Electromagnetics lecture course. Students drag a load around the chart, walk along a cable and watch the dot turn, bend the endless page of impedances into the disk, read S and admittance, and play a target game. Dark bench beside a white sheet of equations with live numbers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drag a load around the Smith chart, walk along the cable and watch the dot turn. Bend the endless page of impedances into the disk, and hit ten targets.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 4: The Smith chart">
+<meta property="og:description" content="Drag a load around the chart, walk along the cable, and hit ten targets.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/smith-chart.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_04_smith_chart.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match smith" id="lab">
+    <header>
+      <h1>Lab 4: The Smith chart</h1>
+      <p>A map that holds every load you can build. Drag the dot to any load, then walk back along the cable, and see the dot turn. It’s the map of <a href="../#lecture-7">lecture 7</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="board">
+        <div class="set">
+          <div class="quick" role="group" aria-label="Ready-made loads">
+            <button type="button" data-set='{"RL":"open","XL":0}'>Open</button>
+            <button type="button" data-set='{"RL":0,"XL":0}'>Short</button>
+            <button type="button" data-set='{"RL":"Z0","XL":0}'>Matched</button>
+            <button type="button" data-set='{"Z0":50,"RL":150,"XL":0}'>150 Ω</button>
+            <button type="button" data-set='{"Z0":50,"RL":30,"XL":40}'>30 + j40 Ω</button>
+          </div>
+          <div class="knobs">
+            <div><label for="Z0">Cable</label><span class="val"><i class="tex" data-tex="Z_0"></i><input id="Z0" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z0-r" min="0" max="100" aria-label="Impedance of the cable"></div>
+            <div><label for="RL">Load</label><span class="val"><i class="tex" data-tex="R_L"></i><input id="RL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="RL-r" min="0" max="200" aria-label="Load resistance, from a short to an open end"></div>
+            <div><label for="XL">Reactance</label><span class="val"><i class="tex" data-tex="X_L"></i><input id="XL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="XL-r" min="-182" max="182" aria-label="Load reactance: below zero a capacitor, above zero a coil"></div>
+            <div><label for="d">Probe</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="d-r" min="0" max="200" step="0.5" aria-label="Distance of the probe from the load"></div>
+          </div>
+        </div>
+        <figure class="view">
+          <canvas id="chart" tabindex="0" role="img" aria-label="Smith chart with the load, the circle and the arc that cross at the dot, and the turn from the load to the probe. Drag the dot, or use the arrow keys."></canvas>
+          <div class="keys">
+            <button type="button" class="k-other" data-key="across" aria-pressed="false">y, straight across</button>
+            <button type="button" data-key="two" aria-pressed="false">voltage and current</button>
+            <button type="button" class="k-grid" data-key="fine" aria-pressed="false">more lines</button>
+          </div>
+          <p class="note" id="chart-note"></p>
+        </figure>
+        <div class="read">
+          <table>
+            <thead><tr><th></th><th>at the load</th><th id="here"></th></tr></thead>
+            <tbody>
+              <tr><th><i class="tex" data-tex="z"></i></th><td id="q-z0"></td><td id="q-z1"></td></tr>
+              <tr><th><i class="tex" data-tex="Z"></i></th><td id="q-Z0"></td><td id="q-Z1"></td></tr>
+              <tr><th><i class="tex" data-tex="y"></i></th><td id="q-y0"></td><td id="q-y1"></td></tr>
+              <tr class="e"><th><i class="tex" data-tex="Γ"></i></th><td id="q-g0"></td><td id="q-g1"></td></tr>
+              <tr><th><span class="sr">looks</span></th><td id="q-is0"></td><td id="q-is1"></td></tr>
+            </tbody>
+          </table>
+          <button type="button" id="g-start">Play: ten targets</button>
+        </div>
+        <section class="game" id="game" aria-labelledby="g-count">
+          <h2 id="g-count"></h2>
+          <p id="g-ask"></p>
+          <p class="note" id="g-say" aria-live="polite"></p>
+          <div class="row"><button type="button" class="main" id="g-go">Check</button> <button type="button" id="g-leave">Back to the lab</button></div>
+        </section>
+      </div>
+
+      <figure class="view" id="cable-fig">
+        <figcaption><h2>Along the cable</h2><span class="keys"><b class="k-total">voltage now</b><b class="k-steady">peak, at each place</b></span></figcaption>
+        <canvas id="cable" role="img" aria-label="The source, two metres of cable with the probe, and the load. Below, the voltage along the cable, with its highest and lowest places."></canvas>
+      </figure>
+
+      <div class="pair">
+      <figure class="view" id="page-fig">
+        <figcaption><h2>Bend the endless page</h2><span class="note">the impedance z</span></figcaption>
+        <canvas id="page" role="img" aria-label="The plane of all impedances, with the same dots as on the chart. The slider bends it into the Smith chart."></canvas>
+        <label class="bend"><span>flat page</span><input type="range" id="bend" min="0" max="100" step="1" value="0" aria-label="Bend the page into the chart"><span>Smith chart</span></label>
+        <p class="note" id="page-text"></p>
+      </figure>
+      <figure class="view">
+        <figcaption><h2 id="long-title">On a long cable</h2><span class="note">same load, at the end of it</span></figcaption>
+        <canvas id="long" role="img" aria-label="Smith chart with the dot seen through the long cable, and how it moves with the frequency"></canvas>
+        <div class="knobs two">
+          <div><label for="len">Length</label><span class="val"><i class="tex" data-tex="l"></i><input id="len" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="len-r" min="0.5" max="20" step="0.5" aria-label="Length of the long cable"></div>
+          <div><label for="f">Frequency</label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="f-r" min="95" max="105" step="0.1" aria-label="Frequency on the long cable"></div>
+        </div>
+        <p class="note" id="long-text"></p>
+      </figure>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <p class="small">★ the ones to remember. A tick means that the lab and the equation agree within 0.2%, or 0.002 for numbers below 1. (7.2) is equation 2 of lecture 7, as on its cheat sheet.</p>
+      </section>
+      <div class="how">
+        <h2>How to use the map</h2>
+        <ol>
+          <li>Divide the load by <i class="tex" data-tex="Z_0"></i>. Find where its circle and its arc cross.</li>
+          <li>The circle about the centre through that point crosses the line on the right at <i class="tex" data-tex="S"></i>. There the voltage is highest.</li>
+          <li>Away from the load, turn clockwise. Towards the load, anticlockwise. Half a wavelength is one full turn.</li>
+          <li>Read <i class="tex" data-tex="z"></i>, and multiply by <i class="tex" data-tex="Z_0"></i>.</li>
+          <li>In parallel, go straight across to <i class="tex" data-tex="y"></i>, and add.</li>
+        </ol>
+        <p>Do it by hand as well: print a <a href="../Smith_chart_printable.pdf">blank Smith chart</a>.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Walk</button>
+        <button type="button" id="home"><span class="long">Back to the load</span><span class="short">Load</span></button>
+        <label class="scrub"><span class="sr">Distance of the probe from the load</span><input type="range" id="walk" min="0" max="200" step="0.5"></label>
+        <output id="walk-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All ten tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"RL":150,"d":0}' data-guess="The left edge|The centre|The right edge" data-right="2">
+        <h3>The ends of the map</h3>
+        <p class="q">The cable ends in 150 Ω, and its dot is right of the centre. Predict: where does it go if you take the load off, so that the end is open? Then try the buttons Open, Short and Matched.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">To the right edge. A huge resistor, a huge coil or a tiny capacitor all send the whole wave back, and <i class="tex" data-tex="Γ"></i> is 1. A short goes to the left edge, where <i class="tex" data-tex="Γ"></i> is −1, and a matched load to the centre, with no echo. So all of infinity is one point of the map.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: bending the page</p>
+      </li>
+      <li data-task='{"RL":150,"d":0}' data-guess="Closer to the centre|At the same place|Further out" data-right="1">
+        <h3>One map for every cable</h3>
+        <p class="q">Now take another cable: set <i class="tex" data-tex="Z_0"></i> to 75 Ω, and the load to 225 Ω. Predict: where will the dot be?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">At the same place. Only the load compared with the line counts: 225 ÷ 75 is 3, just like 150 ÷ 50. So one map does for every cable.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: every load on one page</p>
+      </li>
+      <li data-task='{"RL":50,"d":0,"fine":true}' data-guess="A quarter|Half|All of it" data-right="1">
+        <h3>Follow two lines</h3>
+        <p class="q">The load is 30 + j40 Ω. On the map that’s 0.6 + j0.8. Predict: how much of the wave comes back from it? Then drag the dot, until the golden circle says 0.6 and the blue arc says j0.8.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Half of it. The dot is straight above the centre, halfway to the rim, so <i class="tex" data-tex="Γ"></i> is 0.5 at 90°. The length of the pink arrow is the size of the echo, and its direction is the angle of the echo.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: two families of circles</p>
+      </li>
+      <li data-task='{"RL":500,"d":0}' data-guess="A smaller circle|The same circle|A larger circle" data-right="0">
+        <h3>The crowded edge</h3>
+        <p class="q">The load has 500 Ω. If you add a coil or a capacitor, the dot runs along the circle for <i class="tex" data-tex="r=10"></i>. Predict: compared with the circle for 50 Ω, is it smaller or larger? Then slide <i class="tex" data-tex="X_L"></i> from one end to the other, with both.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Smaller. Its radius is 1/(1 + 10), or 1/11 of the chart. With 50 Ω it’s a half, and with 0 Ω it’s the rim itself. So the map is roomy near a match, and crowded near an open end. That’s the price for putting infinity on a page.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: two families of circles</p>
+      </li>
+      <li data-task='{"RL":150,"d":0}' data-guess="50 cm|1 m|2 m" data-right="1">
+        <h3>One full turn</h3>
+        <p class="q">The wave is 2 m long. Predict: how far do you have to walk back from the load, until the dot is where it started? Then press Walk.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">After 1 m, half a wavelength. The echo has to cover the distance twice, out and back, so its angle falls behind twice as fast. That’s the 2 in 2<i class="tex" data-tex="\beta d"></i>. The dot turns clockwise, and never gets closer to the centre.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: moving is turning</p>
+      </li>
+      <li data-task='{"RL":150,"d":0}' data-guess="30 − j40 Ω|30 + j40 Ω|75 Ω" data-right="0">
+        <h3>Four stops</h3>
+        <p class="q">Stay with 150 Ω. Predict: what will you see 25 cm back from the load? Then stop at 25, 50, 75 and 100 cm, and read all four.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">30 − j40 Ω. An eighth of a wavelength is a quarter turn, and it ends at the bottom, with the capacitors. The next stops are 16.7 Ω, 30 + j40 Ω and 150 Ω again. All of them have <i class="tex" data-tex="S=3"></i>, and you can read it where the circle crosses the line on the right.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: moving is turning</p>
+      </li>
+      <li data-task='{"RL":150,"d":0,"walk":true}' data-to="page-fig" data-guess="Near 150 Ω|Near 16.7 Ω|It keeps its pace" data-right="0">
+        <h3>The same walk on the endless page</h3>
+        <p class="q">Here the dot walks on the page of impedances, before it’s bent. There’s one mark for every 2 cm of cable. Predict: where does the dot race? Then bend the page with the slider.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Near 150 Ω: there, each centimetre moves it by 12.6 Ω. Near 16.7 Ω it’s 1.4 Ω, nine times less. Bend the page, and the marks spread out evenly. On the chart, every centimetre of this cable is a turn of 3.6°.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: a circle that races and crawls</p>
+      </li>
+      <li data-task='{"RL":0,"d":0}' data-guess="A coil|A capacitor|Still a short" data-right="0">
+        <h3>A trip around the rim</h3>
+        <p class="q">The end is shorted, so the dot starts at the left edge. Predict: what does the cable look like 25 cm back?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A coil, j50 Ω. The dot runs along the rim, up over the top, where the coils are. At 50 cm it’s at the right edge, and the cable looks open. Then it comes back along the bottom, as a capacitor, and at 1 m it’s a short again.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: reading the map</p>
+      </li>
+      <li data-task='{"Z0":75,"RL":75,"XL":75,"d":0}' data-guess="A coil|A capacitor" data-right="1">
+        <h3>Straight across</h3>
+        <p class="q">A 75 Ω cable ends in 75 + j75 Ω. What do you see a quarter of a wavelength back, at 50 cm? Work it out first, with a printed chart if you like. Predict: does it look like a coil or like a capacitor?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Like a capacitor: 37.5 − j37.5 Ω. <i class="tex" data-tex="z_L"></i> is 1 + j1. A quarter of a wavelength is half a turn, straight across the centre, to 0.5 − j0.5. Times 75 Ω, that’s the answer. Now go back to the load, and turn on “y, straight across”. The ring <i class="tex" data-tex="y"></i> lands on the same point, 0.5 − j0.5. So that point is also the admittance of the load.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: straight across</p>
+      </li>
+      <li data-task='{"RL":150,"d":0,"len":10.5,"f":100}' data-to="long-title" data-guess="Hardly at all|A tenth of a turn|Half a turn" data-right="1">
+        <h3>One percent</h3>
+        <p class="q">150 Ω is at the end of a long cable, 10.5 m. At 100 MHz you see 16.7 Ω. Predict: how far does the dot move if the frequency goes up by one percent? Then set it to 101 MHz.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">By a tenth of a turn, to 18.4 + j15 Ω. The cable makes 10.5 turns, and one percent of that is a tenth. So on a long cable, a small change of frequency moves you far along the map. That’s why a match should sit close to its load, as in <a href="stub.html">Lab 3</a>.</p></details>
+        <p class="from">Lecture <a href="../#lecture-7">7</a>: reading the map</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The lab doesn’t use the equations it is compared with.</strong> It starts with Ohm’s law at the load and goes back along the cable, a millimetre at a time, with the cable’s inductance and capacitance per metre. That gives the voltage and the current at every place. The probe reads both, and dividing one by the other gives <i class="tex" data-tex="Z"></i>. The forward wave and the echo are worked out from the same two readings.</p>
+      <p><strong>Left out:</strong> loss in the cable, which would make the dot spiral slowly in towards the centre, and the transient, which is in <a href="transmission-line.html">Lab 1</a>. The source gives 10 V behind a resistance equal to <i class="tex" data-tex="Z_0"></i>, so the forward wave has 5 V. Waves run at 2 × 10⁸ m/s, and at 100 MHz one wavelength is 2 m. A coil or a capacitor has the reactance you set at 100 MHz. On the long cable it changes with the frequency.</p>
+      <p><strong>From the lectures:</strong> an equation numbered (7.2) is number 2 of lecture 7. Cheat sheets: <a href="../Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf">5, echoes</a>, <a href="../Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf">6, input impedance and power</a>, <a href="../Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf">7, the Smith chart</a>. Next, use the map: to match a load in <a href="stub.html">Lab 3</a>, and to find a hidden one in <a href="mystery-load.html">Lab 5</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/chart-engine.js"></script>
+<script src="../assets/chart-lab.js"></script>
+</body>
+</html>
