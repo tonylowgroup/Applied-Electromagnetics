@@ -128,6 +128,10 @@ $$
 
 **Lecture 27, coming soon to YouTube.** Send two microwaves into the same empty metal pipe. The short one comes out at the far end, and the long one is sent back, although nothing is in its way. Find out how an empty pipe can tell two waves apart, then close the pipe to make it ring.
 
+![Lecture 28: It lets go. How?](images/video_28_thumbnail.png)
+
+**Lecture 28, coming soon to YouTube.** Switch off a short wire, and the wave that has already left it just flies on. Find out how a field comes loose from its charges, why it never comes back, and how strong it is when it reaches you.
+
 ![Lecture 29: 130× its own size](images/video_29_thumbnail.png)
 
 **Lecture 29, coming soon to YouTube.** The box of a satellite dish says “gain 10 000”. You feed it with 1 watt, and a little less than 1 watt comes out. So where is the 10 000? Learn to read an antenna, and see how a thin wire can catch far more than its own size.
@@ -138,7 +142,7 @@ $$
 
 ## Cheat sheets
 
-The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
+The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. There is one for every lecture.
 
 ### Video 1. What is a field?
 
@@ -308,6 +312,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 27 cheat sheet (PDF)](Video_27_Waves_in_a_Box_Guides_and_Cavities_cheat_sheet.pdf)**
 
+### Video 28. How a wire lets go of a wave
+
+[![Cheat sheet for Video 28, How a wire lets go of a wave](images/video_28_cheat_sheet.png)](Video_28_How_a_Wire_Lets_Go_of_a_Wave_cheat_sheet.pdf)
+
+**[Open the Video 28 cheat sheet (PDF)](Video_28_How_a_Wire_Lets_Go_of_a_Wave_cheat_sheet.pdf)**
+
 ### Video 29. Reading an antenna: pattern, gain and link
 
 [![Cheat sheet for Video 29, Reading an antenna: pattern, gain and link](images/video_29_cheat_sheet.png)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_cheat_sheet.pdf)
@@ -466,7 +476,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 28 | **How a wire lets go of a wave** | Only accelerating charge radiates. | Far field of a Hertzian dipole |
+| 28 | **How a wire lets go of a wave** <br> [Cheat sheet (PDF)](Video_28_How_a_Wire_Lets_Go_of_a_Wave_cheat_sheet.pdf) | Only accelerating charge radiates. | Far field of a Hertzian dipole |
 | 29 | **Reading an antenna: pattern, gain and link** <br> [Cheat sheet (PDF)](Video_29_Reading_an_Antenna_Pattern_Gain_and_Link_cheat_sheet.pdf) | An antenna does not create power. It takes it from some directions and gives it to others. | Friis transmission formula |
 | 30 | **Steering a beam: apertures and arrays** <br> [Cheat sheet (PDF)](Video_30_Steering_a_Beam_cheat_sheet.pdf) | Many small sources agree in one direction and cancel in the others. | Array factor |
 
