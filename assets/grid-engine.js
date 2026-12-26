@@ -29,15 +29,19 @@ const GridEngine = (() => {
   // The picture has nx by ny squares. Around it, the grid goes on with wider and wider squares, so that the end of the grid is far
   // away. `edge` says what the edge of the picture is: 'open' (empty space goes on), 'on' (what touches the edge goes on, too), or
   // 'wall' (no field crosses the edge, as if the same picture was repeated on and on, like in a mirror).
+  // Beyond the upper and the lower edge, metal goes straight on. Glass moves `slant` squares to the left with each row further down,
+  // so that a slab at a slant stays straight. Then these rows don't grow so fast, because the slab has to be followed there.
   function field(nx, ny, { rim = 22, grow = 1.32 } = {}) {
     const X = nx + 2 * rim, Y = ny + 2 * rim, N = X * Y, wide = (n, len) => Float64Array.from({ length: len }, (_, i) => i < rim ? grow ** (rim - i) : i >= rim + n ? grow ** (i - rim - n + 1) : 1), hx = wide(nx, X), hy = wide(ny, Y);
     const V = new Float64Array(N), r = new Float64Array(N), z = new Float64Array(N), p = new Float64Array(N), Ap = new Float64Array(N), all = new Uint8Array(N), inv = new Float64Array(N), eps = new Float64Array(N), levels = [];
     for (let a = X, b = Y; ; a = (a + 1) >> 1, b = (b + 1) >> 1) { const n = a * b; levels.push({ X: a, Y: b, n, side: Math.min(a, Math.ceil(rim / 2 ** levels.length) + 1), gx: new Float64Array(n), gy: new Float64Array(n), leak: new Float64Array(n), di: new Float64Array(n), x: new Float64Array(n), f: new Float64Array(n), r: new Float64Array(n), cx: new Float64Array(n), px: new Float64Array(n), cy: new Float64Array(n), py: new Float64Array(n), t: new Float64Array(Math.max(a, b)) }); if (a <= 3 || b <= 3) break; }
     const top = levels[0], Gx = new Float64Array(N), Gy = new Float64Array(N); let what = null, rz = 0, size = 1, left = Infinity, ready = false, kind = 'open', steps = 0;
 
-    function set(mask, er, edge = 'open') { // er: the relative permittivity for each material
-      kind = edge;
-      for (let j = 0, k = 0; j < Y; j++) for (let i = 0; i < X; i++, k++) { const a = i - rim, b = j - rim, inside = a >= 0 && a < nx && b >= 0 && b < ny; all[k] = inside ? mask[b * nx + a] : edge !== 'on' ? AIR : mask[Math.min(ny - 1, Math.max(0, b)) * nx + Math.min(nx - 1, Math.max(0, a))]; }
+    function set(mask, er, edge = 'open', slant = 0) { // er: the relative permittivity for each material
+      kind = edge; for (let j = 1; j <= rim; j++) hy[rim - j] = hy[rim + ny + j - 1] = (slant ? 1.2 : grow) ** j;
+      const col = i => Math.min(nx - 1, Math.max(0, i)), away = new Float64Array(Y); if (slant) for (let j = 1, d = 0; j <= rim; j++) { const h = hy[rim - j]; d += h / 2; away[rim - j] = -d - 0.5; away[rim + ny + j - 1] = d + 0.5; d += h / 2; }      // `away`: how far below the last row of the picture, or above the first
+      const beyond = (a, j) => { const row = Math.min(ny - 1, Math.max(0, j - rim)) * nx, m = mask[row + col(a)]; if (!away[j] || metal(m) || a < 0 || a >= nx) return m; const from = Math.floor(a + 0.5 + slant * away[j]), g = from < 0 || from >= nx ? AIR : mask[row + from]; return metal(g) ? AIR : g; };
+      for (let j = 0, k = 0; j < Y; j++) for (let i = 0; i < X; i++, k++) { const a = i - rim, b = j - rim, inside = a >= 0 && a < nx && b >= 0 && b < ny; all[k] = inside ? mask[b * nx + a] : edge === 'on' ? beyond(a, j) : AIR; }
       corners(all, X, Y); what = pieces(all, X, Y); const { part } = what, stiff = {}; for (const { id, cells } of what.list) if (id >= LOOSE) { let x0 = X, x1 = 0, y0 = Y, y1 = 0; for (const k of cells) { const i = k % X, j = (k - i) / X; if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; } stiff[id] = (Math.max(x1 - x0, y1 - y0) + 1) ** 2; }
       for (let k = 0; k < N; k++) { eps[k] = part[k] ? Infinity : er[all[k]]; inv[k] = part[k] ? 0 : 1 / eps[k]; if (part[k] === PLUS) V[k] = 1; else if (part[k] === MINUS) V[k] = 0; }
       const wall = edge === 'wall';

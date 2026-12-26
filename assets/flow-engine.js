@@ -99,8 +99,10 @@ const FlowEngine = (() => {
     }
     return sum;
   }
-  // Is there a jump inside the tool, such as the edge of the ball? Then the slopes in the middle don't tell the whole story
-  const smooth = (F, [x, y], a, kind) => { const h = a / 2, test = (px, py, r) => { const X = Math.abs(x - px), Y = Math.abs(y - py), far = Math.hypot(X + h, Y + h, kind === 'box' && F.of === 'E' ? h : 0), near = Math.hypot(Math.max(0, X - h), Math.max(0, Y - h)); return far <= r + 1e-12 || near >= r - 1e-12; }; if (F.core) return Math.max(Math.abs(x), Math.abs(y)) > h; if (F.edge) return test(0, 0, F.edge); if (F.edges) return F.edges.every(p => test(p.x, p.y, p.r)); return true; };
+  // Is there a jump inside the tool, such as the edge of the ball? Then the slopes in the middle don't tell the whole story. Only jumps
+  // of what the tool measures count: at the surface of the wire, the curl of B jumps, but its divergence is zero on both sides
+  const jumps = (F, kind, p) => p ? p.turns === (kind === 'loop') : (F.of === 'E') === (kind === 'box');
+  const smooth = (F, [x, y], a, kind) => { const h = a / 2, test = (px, py, r) => { const X = Math.abs(x - px), Y = Math.abs(y - py), far = Math.hypot(X + h, Y + h, kind === 'box' && F.of === 'E' ? h : 0), near = Math.hypot(Math.max(0, X - h), Math.max(0, Y - h)); return far <= r + 1e-12 || near >= r - 1e-12; }; if (F.core) return Math.max(Math.abs(x), Math.abs(y)) > h; if (F.edge) return !jumps(F, kind) || test(0, 0, F.edge); if (F.edges) return F.edges.every(p => !jumps(F, kind, p) || test(p.x, p.y, p.r)); return true; };
 
   // ---------- Dots that drift with the water, and stay evenly spread. As much water comes in at an edge of the picture, so many dots
   // come in there. A spring makes dots, and a drain takes them. So a crowd or a gap never says anything that isn't so
@@ -133,7 +135,8 @@ const FlowEngine = (() => {
     return { angle: (best + 360) % 360, gain: most };
   }
   // Two thermometers can't see where it's flat on their own scale: below this many kelvins for 1 cm the lab says "level"
-  function climb(x, y, h = STEP, most = 400) { const path = [[x, y]]; let sum = 0; for (let i = 0; i < most; i++) { const { angle, gain } = steepest(x, y), a = angle * Math.PI / 180, X = x + h * Math.cos(a), Y = y + h * Math.sin(a), up = T(X, Y) - T(x, y); if (gain < 1e-4 || up <= 0 || Math.abs(X) > PLATE.w / 2 || Math.abs(Y) > PLATE.h / 2) break; sum += up; [x, y] = [X, Y]; path.push([x, y]); } return { path, sum }; }
+  // Near the top, a whole step leads down on the other side. Then the steps get shorter, until the robot stands on the top itself
+  function climb(x, y, most = 400) { const path = [[x, y]]; let sum = 0, h = STEP; for (let i = 0; i < most && h > 2e-5; i++) { const { angle, gain } = steepest(x, y), a = angle * Math.PI / 180, X = x + h * Math.cos(a), Y = y + h * Math.sin(a), up = T(X, Y) - T(x, y); if (gain < 1e-5) break; if (up <= 0 || Math.abs(X) > PLATE.w / 2 || Math.abs(Y) > PLATE.h / 2) { h /= 2; continue; } sum += up; [x, y] = [X, Y]; path.push([x, y]); } return { path, sum }; }
 
   return { FIELDS, own, pond, divergence, curl, box, loop, wheel, inside, smooth, Drifters, PLATE, T, grad, step, steepest, climb, STEP, EPS0, MU0, RB, RW };
 })();

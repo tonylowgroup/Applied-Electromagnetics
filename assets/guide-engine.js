@@ -140,6 +140,14 @@ const GuideEngine = (() => {
     for (let j = 0; j <= N; j++) { const r = X[2 * j], i = X[2 * j + 1]; X[2 * j] = r * cs[0] + i * cs[1]; X[2 * j + 1] = i * cs[0] - r * cs[1]; }      // the clock starts when the field is at its strongest
     return { X, n: N, h, L: d, most };
   }
+  // What the same antenna does in a pipe without end walls, at any frequency. Measured once for each pipe, at one frequency: the square of its answer
+  // goes with 1/|f² − fc²|, above the cutoff and below it
+  const free = new Map();
+  function openEnds(p, mode) {
+    const key = [p.a, p.b, p.er, mode].join(); let v = free.get(key);
+    if (!v) { const fc = cutoffK(p, mode) * speed(p) / TAU, f = 1.3 * fc, most = along(TAU * f / speed(p), cutoffK(p, mode), 0.1, false).push * Math.sqrt(f * f - fc * fc); if (free.size > 200) free.clear(); free.set(key, v = q => most / Math.sqrt(Math.max(1e-6 * fc * fc, Math.abs(q * q - fc * fc)))); }
+    return v;
+  }
   // Tune through a range and write down how strongly the box answers. The notes are the peaks, looked up in a box with less loss, where they're sharper
   function sweep(p, mode, d, from, to, steps = 340) {
     const list = [], notes = []; for (let j = 0; j <= steps; j++) { const f = from + (to - from) * j / steps; list.push([f, box(p, mode, f, d, 80, 90).most]); }
@@ -159,5 +167,5 @@ const GuideEngine = (() => {
     return { u, q, fc, k, root, beta: k * root, crest: TAU / (k * root), up: u / root, ug: u * root, alpha: Math.sqrt(q * q - k * k), angle: Math.asin(fc / f) };
   }
   const note = (p, [, m, n], j, d) => speed(p) / 2 * Math.hypot(m / p.a, n / p.b, j / d);
-  return { C0, across, cutoffK, count, speed, run, at, slope, zeroLines, sheetChange, track, chain, cross, pulse, frameAt, timeAt, middle, crests, ANTENNA, box, sweep, lengths, formulas, note };
+  return { C0, across, cutoffK, count, speed, run, at, slope, zeroLines, sheetChange, track, chain, cross, pulse, frameAt, timeAt, middle, crests, ANTENNA, box, openEnds, sweep, lengths, formulas, note };
 })();

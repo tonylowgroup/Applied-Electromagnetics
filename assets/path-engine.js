@@ -76,9 +76,15 @@ const PathEngine = (() => {
 
   // ---------- 4. A wire of copper, 1 mm² thick, in an even field along z. It lies in the plane of x and z, at the angle a to B
   const COPPER = { n: 8.49e28, A: 1e-6 };
+  function evenly(shape) { // the same line, but now equal steps of f are equal steps along the wire, because the electrons drift equally fast everywhere
+    const N = 4000, M = 960, way = [0], U = []; for (let i = 0; i < N; i++) { const a = shape(i / N), b = shape((i + 1) / N); way.push(way[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    for (let k = 0, j = 0; k <= M; k++) { const to = way[N] * k / M; while (j < N - 1 && way[j + 1] < to) j++; U.push((j + (to - way[j]) / (way[j + 1] - way[j])) / N); }
+    return f => { const i = Math.min(M - 1, Math.floor(f * M)); return shape(U[i] + (U[i + 1] - U[i]) * (f * M - i)); };
+  }
+  function oneWide(shape) { const xs = [], ys = []; for (let i = 0; i < 4000; i++) { const [x, y] = shape(i / 4000); xs.push(x); ys.push(y); } const [a, b, c, d] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; return f => { const [x, y] = shape(f); return [(x - a) / (b - a), (y - (c + d) / 2) / (b - a)]; }; }      // a closed line, drawn to the width 1
   const FORMS = { // a wire of length 1 from (0, 0): along the line between its ends, and across it
-    straight: f => [f, 0], bent: f => [f + 0.1 * Math.sin(2 * Math.PI * f), 0.34 * Math.sin(Math.PI * f) + 0.09 * Math.sin(3 * Math.PI * f)],
-    closed: f => { const t = 2 * Math.PI * f, r = 0.33 * (1 + 0.2 * Math.cos(2 * t + 0.6) + 0.12 * Math.cos(3 * t)); return [0.5 - r * Math.cos(t), r * Math.sin(t)]; },
+    straight: f => [f, 0], bent: evenly(f => [f + 0.1 * Math.sin(2 * Math.PI * f), 0.34 * Math.sin(Math.PI * f) + 0.09 * Math.sin(3 * Math.PI * f)]),
+    closed: evenly(oneWide(f => { const t = 2 * Math.PI * f, r = 1 + 0.2 * Math.cos(2 * t + 0.6) + 0.12 * Math.cos(3 * t); return [-r * Math.cos(t), r * Math.sin(t)]; })),
   };
   function wire({ way, I, B, L, a }, pieces = 240) { // the push on every short piece, and their sum
     const c = a * Math.PI / 180, along = [Math.sin(c), 0, Math.cos(c)], place = f => { const [x, y] = FORMS[way](f); return along.map((v, j) => (x - 0.5) * L * v + (j === 1 ? y * L : 0)); }, list = []; let sum = [0, 0, 0], length = 0;
@@ -100,7 +106,8 @@ const PathEngine = (() => {
   function turning(s, t1, n) {
     const J = inertia(s), f = ([a, o]) => [o, (-loop({ ...s, I: current(s, a) }, a).T - COIL.brake * o) / J], dt = t1 / n, w = [[s.a * Math.PI / 180, 0]], parts = Math.max(2, Math.ceil(dt * COIL.brake / J / 1.2), Math.ceil(dt * Math.sqrt(Math.abs(loop(s, Math.PI / 2).T) / J) / 0.2)), h = dt / parts, mix = (v, d, k) => [v[0] + k * d[0], v[1] + k * d[1]];
     for (let i = 0; i < n; i++) { let v = w[i]; for (let j = 0; j < parts; j++) { const a = f(v), b = f(mix(v, a, h / 2)), c = f(mix(v, b, h / 2)), d = f(mix(v, c, h)); v = [v[0] + h / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]), v[1] + h / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1])]; } w.push(v); }
-    return { w, dt, n, t1, T: w.map(v => loop({ ...s, I: current(s, v[0]) }, v[0]).T) };
+    const volts = v => { const I = current(s, v[0]); return -loop({ ...s, I }, v[0], v[1]).back * Math.sign(I); };      // what the battery has to add
+    return { w, dt, n, t1, volts, V: w.map(volts) };
   }
 
   return { KINDS, e, cross, add, size, dot, fly, at, speed, LIMIT, tooFast, push, circle, even, back, BOX, filter, wallTime, inBox, rightSpeed, DEE, cyclotron, turnRate, COPPER, FORMS, wire, COIL, sides, loop, inertia, current, turning };

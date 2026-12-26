@@ -49,10 +49,11 @@
         <figure class="view" id="picture">
           <canvas id="scene" tabindex="0" role="img" aria-label="The field, with the tool in it. Drag the tool, or move it with the arrow keys. Plus and minus change its size, or turn the robot."></canvas>
           <div id="dock"></div>
+          <p class="note" id="scene-note" aria-live="polite"></p>
           <div class="quick see">
             <button type="button" id="find" data-if="plate">Find the steepest way</button>
             <button type="button" id="climb" data-if="plate">Climb to the top</button>
-            <button type="button" id="drift" data-if="water">Let it drift</button>
+            <button type="button" id="shrink" data-if="water">Shrink it</button>
             <button type="button" id="paint-all" data-if="flow">Paint everything</button>
           </div>
           <div class="keys">
@@ -62,9 +63,7 @@
             <button type="button" class="k-charge" data-key="charge" data-if="ball" aria-pressed="false">the charge</button>
             <span class="k-out" data-if="box">out, plus</span><span class="k-in" data-if="box">in, minus</span>
             <span class="k-out" data-if="loop">with you ↺, plus</span><span class="k-in" data-if="loop">against you, minus</span>
-            <span class="k-unit" id="key-unit" data-if="flow"></span>
           </div>
-          <p class="note" id="scene-note" aria-live="polite"></p>
         </figure>
         <div class="set">
           <section class="of-tool">
@@ -94,10 +93,10 @@
             <p class="is" id="pond-is" aria-live="polite"></p>
             <div class="quick"><button type="button" id="harder" aria-pressed="false">Harder</button> <button type="button" id="next-pond">Another pond</button> <button type="button" id="reveal">Show all four</button></div>
           </div></section>
-          <figure class="view of-graph" id="of-graph">
-            <figcaption><h2><span data-if="plate">1 cm further, in every direction</span><span data-if="box">Per volume, against the side</span><span data-if="loop">Per area, against the side</span></h2></figcaption>
+          <details class="view of-graph" id="of-graph" open>
+            <summary><span data-if="plate">1 cm further, in every direction</span><span data-if="box">Per volume, against the side</span><span data-if="loop">Per area, against the side</span></summary>
             <canvas id="graph" role="img" aria-label="What the tool reads, against its size or its direction"></canvas>
-          </figure>
+          </details>
           <details class="of-place">
             <summary><span data-if="plate">Type the place</span><span data-if="flow">Place, paint and pieces</span></summary>
             <div class="knobs two">
@@ -121,7 +120,7 @@
       <details class="how" id="how">
         <summary>How to find a source or a swirl</summary>
         <ol>
-          <li>Source? Put a tiny box there, and add up what goes out through its walls. Swirl? Go once around a tiny loop: the field with you counts plus, against you minus.</li>
+          <li>Source? Put a tiny box there, and add up what goes out through its walls. Swirl? Go once around a tiny loop: the field with you counts plus, against you minus. When the fingers of your right hand follow the turn, your thumb shows the curl’s arrow.</li>
           <li>Divide by the volume or the area. Then make the tool smaller, until the number settles.</li>
           <li>With a formula for the field, take slopes instead. Each part along its own direction makes the divergence. Each part along the other directions makes the curl.</li>
           <li>Don’t trust the look of the arrows:</li>
@@ -155,7 +154,7 @@
         <div class="task-a" id="task-a" aria-live="polite" hidden></div>
       </section>
       <div class="clock">
-        <button type="button" class="main" id="go">Shrink it</button>
+        <button type="button" class="main" id="go">Let it drift</button>
         <button type="button" class="step" id="left" aria-label="A little smaller">‹</button>
         <label class="scrub"><span class="sr" id="walk-name">Side</span><input type="range" id="walk" min="1" max="20" step="0.5"></label>
         <button type="button" class="step" id="right" aria-label="A little larger">›</button>
@@ -172,7 +171,7 @@
         <h3>The best single step</h3>
         <p class="q">A robot stands in fog. Facing along x, its front thermometer reads 0.30 K more than the one 1 cm behind. Facing along y, it’s 0.40 K more. Predict: what’s the most it can read, in the best direction?</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">0.50 K, at 53° from x. The two slopes add up like the sides of a right triangle: √(0.30² + 0.40²) = 0.50. <span class="more">That’s the gradient: an arrow of 50 K/m that points in the steepest direction. Now press “Climb to the top”. The robot asks for the best direction at every step, until every direction goes down. That’s a top, but not always the highest one: put the robot at the far left, and let it climb from there.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">0.50 K, at 53° from x. The two slopes add up like the sides of a right triangle: √(0.30² + 0.40²) = 0.50. <span class="more">That’s the gradient: an arrow of 50 K/m that points in the steepest direction. Now press “Climb to the top”. The robot asks for the best direction at every step, until every step leads down. That’s a top, but not always the highest one: put the robot at the far left, and let it climb from there.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-10">10</a>: The arrow that points uphill</p>
       </li>
       <li data-task='{"field":"plate","way":53,"then":"map","keys":"map"}' data-guess="Straight back, at 233°|Straight across, at 143° or 323°|In none: on a slope, every step changes something" data-right="1" data-why="Straight back, it’s the steepest way down: −0.50 K.||Turn a little to the left of the steepest way, and you still climb. Turn far enough, and you go down. In between, there’s a direction where you do neither.">
@@ -214,14 +213,14 @@
         <h3>Arrows that don’t spread</h3>
         <p class="q">All these arrows are parallel. They only get longer to the right, by 2 V/m for each centimetre. Predict: is there a source in this field? Then drag the box.</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">There’s a source everywhere, 200 V/m², and it’s equally strong at every place. More comes out on the right than goes in on the left, wherever the box stands. <span class="more">Together with the point charge, that shows it: a field can spread without a source, and have a source without spreading. Only the sum of the three slopes tells.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">There’s a source everywhere, 200 V/m², and it’s equally strong at every place. The right wall always lets out more than the left one takes in, wherever the box stands. <span class="more">Together with the point charge, that shows it: a field can spread without a source, and have a source without spreading. Only the sum of the three slopes tells.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-11">11</a>: Spreading isn’t enough</p>
       </li>
       <li data-task='{"field":"river","tool":"loop","x":0,"y":-0.75,"a":0.4,"slopes":true}' data-guess="It doesn’t turn: the river is straight|Clockwise|Anticlockwise" data-right="1" data-why="The water does run straight. But the paddles on the two sides of the wheel don’t get the same push.||The faster water is on the upper side of the wheel, and it runs to the right." data-group="The wheel: curl, lecture 12">
         <h3>A wheel in a straight river</h3>
         <p class="q">The river runs straight to the right. It’s fast in the middle, and slow at the banks. A small paddle wheel is held in place near the lower bank. Predict: what does it do?</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">It turns clockwise. The water above the wheel is faster than the water below it, and the faster side wins. <span class="more">Drag it to the other bank: there it turns the other way. In the middle, where the water is fastest, it doesn’t turn at all. So it isn’t the speed that counts, but how the speed changes across the river.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">It turns clockwise. The water above the wheel is faster than the water below it, and the faster side wins. <span class="more">Let the fingers of your right hand follow the wheel: your thumb shows the curl’s arrow, here straight down, away from you. Drag the wheel to the other bank: there it turns the other way, and the arrow points at you. In the middle, where the water is fastest, it doesn’t turn at all. So it isn’t the speed that counts, but how the speed changes across the river.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-12">12</a>: Straight, and still it turns</p>
       </li>
       <li data-task='{"field":"whirl","tool":"loop","x":0.15,"y":0,"a":0.08,"then":"drift"}' data-guess="It turns once for each lap|It keeps pointing the same way|It turns several times for each lap" data-right="1" data-why="That’s how it would be if all the water turned together, like a plate. Here the outer water is slower.||The inner paddles do get faster water. But the way on the inner side is shorter, and the two even out.">
@@ -231,11 +230,11 @@
         <details><summary>Check your answer</summary><p class="a">It keeps pointing the same way. The wheel goes round the middle, but it doesn’t turn about its own axle, so there’s no curl here. <span class="more">Now choose “Turntable”, and let the wheel drift there. In that bowl, the wheel turns once for each lap, and the curl is 4 per second everywhere. Both flows circle, but only one of them swirls at every point.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-12">12</a>: Circling isn’t enough</p>
       </li>
-      <li data-task='{"field":"wire","tool":"loop","x":0,"y":0,"a":0.04,"n":4,"cover":"sum"}' data-guess="0, they cancel|12.6 μT·m, the same as the large one|201 μT·m, 16 times as much" data-right="1" data-why="Between two loops they do cancel. But nothing cancels along the outer rim.||Then every small loop would have to read as much as the large one. But most of them don’t even touch the wire.">
+      <li data-task='{"field":"wire","tool":"loop","x":0.005,"y":0,"a":0.04,"n":4,"cover":"sum"}' data-guess="0, they cancel|12.6 μT·m, the same as the large one|201 μT·m, 16 times as much" data-right="1" data-why="Between two loops they do cancel. But nothing cancels along the outer rim.||Then every small loop would have to read as much as the large one. But most of them don’t even touch the wire.">
         <h3>Sixteen small loops</h3>
         <p class="q">A thick wire carries 10 A towards you. A loop with sides of 4 cm around it reads 12.6 μT·m. Now 16 small loops fill the large one. Predict: what do the sixteen add up to?</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">The same: 12.6 μT·m. Where two small loops touch, one goes up along the shared side and the other goes down. So all inner sides cancel, and only the outer rim is left. <span class="more">That’s Stokes’s theorem. And look which loops read anything at all: only the four that hold a piece of the wire, 3.14 μT·m each. The field reaches everywhere, but its swirl sits in the wire.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">The same: 12.6 μT·m. Where two small loops touch, one goes up along the shared side and the other goes down. So all inner sides cancel, and only the outer rim is left. <span class="more">That’s Stokes’s theorem. And look which loops read anything at all: only the six that hold a piece of the wire. The two that hold the most of it read 3.83 μT·m, and the four beside them 1.23 μT·m. The field reaches everywhere, but its swirl sits in the wire.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-12">12</a>: Add up the loops</p>
       </li>
       <li data-task='{"field":"own","tool":"loop","x":0,"y":0,"a":0.5,"k":[0,0,0,0,0,0],"goal":[0,4]}' data-guess="∂v<sub>x</sub>/∂x and ∂v<sub>y</sub>/∂y|∂v<sub>y</sub>/∂x and ∂v<sub>x</sub>/∂y|Any two of the four" data-right="1" data-why="These two make the water spread out. They add up to the divergence, and that should stay zero.||Two of the four only make the water spread out. A wheel doesn’t notice them." data-group="Your turn">
@@ -258,7 +257,7 @@
   <section class="method band" aria-labelledby="how-title">
     <h2 id="how-title">What the lab does, and what it leaves out</h2>
     <div>
-      <p><strong>The lab adds up, and doesn’t take slopes.</strong> The box is a real cube. Its six walls are cut into small patches, and the lab adds up how much of the field goes through each of them. The loop works in the same way, with short pieces of its four sides. Paint keeps, for each place, what the tool read when its middle was nearest to it. The wheel turns as fast as the water along its rim does on average. The robot only knows its two thermometers, which are 1 cm apart, and finds the steepest way by trying all directions. The equations on the white sheet are worked out separately, from slopes and from the known sources.</p>
+      <p><strong>The lab adds up, and doesn’t take slopes.</strong> The box is a real cube. Its six walls are cut into small patches, and the lab adds up how much of the field goes through each of them. The loop works in the same way, with short pieces of its four sides. Paint keeps, for each place, what the tool read when its middle was nearest to it. The wheel turns as fast as the water along its rim does on average. The robot only knows its two thermometers, which are 1 cm apart, and finds the steepest way by trying all directions. Close to a top, its steps get shorter. The equations on the white sheet are worked out separately, from slopes and from the known sources.</p>
       <p><strong>Read the picture with care.</strong> It’s a flat cut through the middle of the tool. The arrow at the upper left shows the scale. Arrows that would be too long, close to a charge or to the middle of the whirlpool, are left out. The dots only drift in water. They come in at the edges as the water does. Only a spring makes new ones, and only a drain takes them. Nothing moves along the arrows of an electric or a magnetic field, and no paddle wheel would turn there. For them, the lab just shows the sum around the loop.</p>
       <p><strong>Left out:</strong> the third direction of the curl. All swirls here turn about an axis that points at you. The whirlpool is ideal, so all of its curl sits in one point in the middle. A real one has a small core that turns like a plate. All water here flows in the same way at every depth, and the tools are so light that they never disturb it. Cheat sheets: <a href="../Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf">10, the gradient</a>, <a href="../Video_11_Divergence_Is_There_a_Source_Here_cheat_sheet.pdf">11, divergence</a>, <a href="../Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_cheat_sheet.pdf">12, curl</a>.</p>
     </div>

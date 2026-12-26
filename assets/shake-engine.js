@@ -34,7 +34,7 @@ const ShakeEngine = (() => {
         for (let j = Math.max(1, Math.round(span / dt)); j--;) {
           const z = Z.at(-1), u = U.at(-1), a = A.at(-1); own.aim += (own.to - own.aim) * dt / 1.2; const wish = Math.max(-0.9 * FAST, Math.min(0.9 * FAST, (own.aim - z) / 1.5)), push = (wish - u) / 0.7; let a1 = a + (push - a) * dt / 0.36, u1 = u + (a + a1) / 2 * dt, z1 = z + dt * (u + dt * (2 * a + a1) / 6);
           if (Math.abs(own.to - z) < 1e-5 && Math.abs(u) < 1e-6 && Math.abs(a) < 1e-6) { a1 = u1 = 0; own.aim = own.to = z1; }
-          if (own.calm > 12 && Math.abs(a1) > 2e-3) { own.news.push(own.now); if (own.news.length > 3) own.news.shift(); } own.calm = Math.abs(a1) + Math.abs(u1) > 1e-3 ? 0 : own.calm + dt;
+          const moves = Math.abs(a1) + Math.abs(u1) > 1e-3; if (moves && own.calm > 12) { own.news.push(own.now); if (own.news.length > 3) own.news.shift(); } own.calm = moves ? 0 : own.calm + dt;
           Z.push(z1); U.push(u1); A.push(a1); own.now = (first + Z.length - 1) * dt; if (Z.length > 6000) { for (const l of [Z, U, A]) l.splice(0, 1500); first += 1500; }
         }
       },

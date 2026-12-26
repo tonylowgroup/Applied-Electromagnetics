@@ -45,6 +45,7 @@
       <div class="board" id="between">
         <figure class="view" id="picture">
           <div class="space"><canvas id="field" tabindex="0" role="img" aria-label="The drawing, seen from the end, with its field lines, its charges and the lines of equal voltage. Drag a piece of it, or the ring that reads the field. With the arrow keys, the ring moves, and the space bar draws or picks up a piece."></canvas></div>
+          <p id="asked" aria-live="polite" hidden></p>
         </figure>
         <figure class="view of-height">
           <canvas id="graph" role="img" aria-label="The voltage along the dotted line through the ring, exactly below the picture"></canvas>
@@ -71,8 +72,8 @@
               <div id="k-t"><label for="t" id="t-name">Thickness of the slab</label><span class="val"><i class="tex" data-tex="t"></i><input id="t" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="t-r" min="0.2" max="2" step="0.1" aria-label="Thickness of the slab"></div>
               <div id="k-L"><label for="L" id="L-name">Height of the plates</label><span class="val"><i class="tex" data-tex="L"></i><input id="L" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="L-r" min="4" max="18" step="0.2" aria-label="Height of the plates"></div>
               <div id="k-a"><label for="a" id="a-name">Radius of the wire</label><span class="val"><i class="tex" data-tex="a"></i><input id="a" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="a-r" min="0.2" max="1.2" step="0.01" aria-label="Radius of the wire"></div>
-              <div id="k-b"><label for="b" id="b-name">Radius of the shield</label><span class="val"><i class="tex" data-tex="b"></i><input id="b" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="b-r" min="0.5" max="1.86" step="0.02" aria-label="Radius of the shield"></div>
-              <div id="k-D"><label for="D" id="D-name">From centre to centre</label><span class="val"><i class="tex" data-tex="D"></i><input id="D" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="D-r" min="0.6" max="5" step="0.04" aria-label="From centre to centre"></div>
+              <div id="k-b"><label for="b" id="b-name">Radius of the shield</label><span class="val"><i class="tex" data-tex="b"></i><input id="b" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="b-r" min="0.5" max="1.86" step="0.01" aria-label="Radius of the shield"></div>
+              <div id="k-D"><label for="D" id="D-name">From centre to centre</label><span class="val"><i class="tex" data-tex="2h"></i><input id="D" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="D-r" min="0.6" max="5" step="0.04" aria-label="From centre to centre"></div>
               <div id="k-h"><label for="h" id="h-name">Height of the wire</label><span class="val"><i class="tex" data-tex="h"></i><input id="h" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="h-r" min="0.4" max="2.2" step="0.02" aria-label="Height of the wire"></div>
               <div id="k-r"><label for="r" id="r-name">Radius of the wires</label><span class="val"><i class="tex" data-tex="a"></i><input id="r" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="r-r" min="0.8" max="3" step="0.2" aria-label="Radius of the wires"></div>
               <div id="k-R"><label for="R" id="R-name">Radius of the rod</label><span class="val"><i class="tex" data-tex="a"></i><input id="R" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="R-r" min="2" max="7.5" step="0.25" aria-label="Radius of the rod"></div>
@@ -96,13 +97,14 @@
                 <tr id="row-C" class="c"><th>C′ <small>capacitance</small></th><td class="old" id="o-C"></td><td id="q-C"></td><td class="u">pF/m</td></tr>
                 <tr id="row-V"><th>V <small>between the two</small></th><td class="old" id="o-V"></td><td id="q-V"></td><td class="u">V</td></tr>
                 <tr id="row-Q"><th>Q′ <small>on the plus side</small></th><td class="old" id="o-Q"></td><td id="q-Q"></td><td class="u">nC/m</td></tr>
-                <tr id="row-W"><th>W′ <small>energy in the field</small></th><td class="old" id="o-W"></td><td id="q-W"></td><td class="u">nJ/m</td></tr>
+                <tr id="row-W"><th>W<sub>e</sub>′ <small>energy in the field</small></th><td class="old" id="o-W"></td><td id="q-W"></td><td class="u">nJ/m</td></tr>
                 <tr id="row-A" class="paid" hidden><th><small>from the battery</small></th><td class="old" id="o-A"></td><td id="q-A"></td><td class="u">nJ/m</td></tr>
                 <tr id="row-H" class="paid" hidden><th><small>from your hand</small></th><td class="old" id="o-H"></td><td id="q-H"></td><td class="u">nJ/m</td></tr>
               </tbody>
             </table>
             <details id="at-ring"><summary>At the ring <span id="ring-is"></span></summary>
             <table class="reads">
+              <thead id="ring-head" hidden><tr><th></th><td class="old" id="ring-old">before</td><td id="ring-now">now</td><td></td></tr></thead>
               <tbody>
                 <tr id="row-E" class="e"><th>E <small id="probe-in">at the ring</small></th><td class="old" id="o-E"></td><td id="q-E"></td><td class="u">V/m</td></tr>
                 <tr id="row-T" class="sides" hidden><th><small>along the surface</small></th><td class="old" id="o-T"></td><td id="q-T"></td><td class="u">V/m</td></tr>
@@ -112,6 +114,7 @@
             </table>
             </details>
             <button type="button" class="link" id="recall">Compare with these from now on</button>
+            <button type="button" class="link" id="all" hidden>Show all settings and readings</button>
           </section>
           <section class="aim" id="aim">
             <div class="top"><p id="aim-is"></p><button type="button" id="aim-new">Give me a target</button></div>
@@ -127,7 +130,7 @@
         <ol id="equations"></ol>
         <details id="rest"><summary>More checks</summary><ol id="others"></ol></details>
         <details class="fine"><summary>What do the ★ and the ticks mean?</summary>
-        <p class="small">★ stands for the ones to remember. A tick means that the lab and the equation agree: within 0.2% for the charge and the energy, and within 1.5% where a finished formula is compared with a drawing made of small squares (2.5% in the even field). (16.1) is equation 1 of lecture 16, as on its cheat sheet. Everything with a dash, like C′, is for one metre of depth. A minus at “from your hand” means that the field pulls by itself, and your hand has to hold back.</p></details>
+        <p class="small">★ stands for the ones to remember. A tick means that the lab and the equation agree: within 0.2% for the charge and the energy, and within 1.5% where a finished formula is compared with a drawing made of small squares (2.5% in the even field). (16.1) is equation 1 of lecture 16, as on its cheat sheet. For (16.1), the lab counts the charge on the minus side. It has to be as large as on the plus side. Everything with a dash, like C′ or W<sub>e</sub>′, is for one metre of depth. A minus at “from your hand” means that the field pulls by itself, and your hand has to hold back.</p></details>
       </section>
       <details class="how" id="how">
         <summary>How to find a capacitance</summary>
@@ -143,7 +146,7 @@
             <tr><th>charge Q</th><td>same</td><td>half</td></tr>
             <tr><th>voltage V</th><td>double</td><td>same</td></tr>
             <tr><th>field E</th><td>same</td><td>half</td></tr>
-            <tr><th>energy W</th><td>double</td><td>half</td></tr>
+            <tr><th>energy W<sub>e</sub></th><td>double</td><td>half</td></tr>
           </tbody>
         </table>
       </details>
@@ -170,91 +173,91 @@
     <div><h2 id="tries-title">All thirteen tasks</h2>
     <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
     <ol id="tries">
-      <li data-task='{"shape":"plates","t":2,"px":100,"off":true}' data-to="between" data-guess="It stays at 30 V|It falls to 20 V|It falls to 10 V" data-right="2" data-why="The charge on the plates does stay, and so does the field in the air. But inside the metal, there’s no field left.|That’s what the 2 cm of metal used to take. But in there, nothing is left to climb.|" data-group="Put something into the field">
+      <li data-task='{"shape":"plates","t":2,"px":100,"off":true,"turn":"put","ask":"V","go":"put:metal"}' data-to="between" data-guess="It stays at 30 V|It falls to 20 V|It falls to 10 V" data-right="2" data-why="The charge on the plates does stay, and so does the field in the air. But inside the metal, there’s no field left.|That’s what the 2 cm of metal used to take. But in there, nothing is left to climb.|" data-group="Put something into the field">
         <h3>A slab of metal</h3>
         <p class="q">Two large plates are 3 cm apart, with 30 V between them. The battery is unplugged, so their charge has to stay. Predict: a slab of metal, 2 cm thick, slides in between them and touches nothing. What happens to the voltage? Then press “Metal”, and see.</p>
         <button type="button">Open this task</button>
         <details><summary>Check your answer</summary><p class="a">It falls to 10 V. Inside the metal the field is zero, so only 1 cm of air is left to climb, at 1000 V/m. <span class="more">The landscape below the picture shows it. Read it from the minus plate on the right: up by 5 V, level through the slab, and up by 5 V again. In the slab, electrons have moved to one face, until their own field cancelled the field of the plates in there.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-15">15</a>: a slab of metal, a slab of glass: two answers</p>
       </li>
-      <li data-task='{"shape":"plates","t":2,"px":100,"off":true}' data-to="between" data-guess="6 V|10 V|14 V" data-right="2" data-why="You divided all of the 30 V by 5. But the field only gets weaker in the glass, and not in the air beside it.|That’s the metal. In glass, the atoms can only stretch, so some of the field is left.|">
+      <li data-task='{"shape":"plates","t":2,"px":100,"off":true,"turn":"put","ask":"V","go":"put:glass"}' data-to="between" data-guess="6 V|10 V|14 V" data-right="2" data-why="You divided all of the 30 V by 5. But the field only gets weaker in the glass, and not in the air beside it.|That’s the metal. In glass, the atoms can only stretch, so some of the field is left.|">
         <h3>A slab of glass</h3>
         <p class="q">The same plates again, unplugged at 30 V. Now the slab is glass, with <i>ε</i><sub>r</sub> = 5, and again it’s 2 cm thick. Predict: where does the voltage end this time? Then press “Glass”.</p>
         <button type="button">Open this task</button>
         <details><summary>Check your answer</summary><p class="a">14 V. The field in the glass is five times weaker, but it isn’t zero: 200 V/m over 2 cm is 4 V, and the air still takes 10 V. <span class="more">The teal charges with a ring are bound charge, left over at the two faces of the glass. Four out of five lines end there. The white charge on the plates hasn’t changed.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-15">15</a>: why the glass can’t win</p>
       </li>
-      <li data-task='{"shape":"even","door":10,"ring":true}' data-to="between" data-guess="1000 V/m, as outside|About half of that|Less than a tenth of that" data-right="2" data-why="The door is open, so some of the field does get in. But most of its lines end on the metal around the door.|The door does take up a third of the wall. But the lines that come in soon turn towards the metal and end there.|">
+      <li data-task='{"shape":"even","door":10,"ring":true,"turn":"obj,door","ask":"E","go":"obj:box"}' data-to="between" data-guess="1000 V/m, as outside|About half of that|Less than a tenth of that" data-right="2" data-why="The door is open, so some of the field does get in. But most of its lines end on the metal around the door.|The door does take up a third of the wall. But the lines that come in soon turn towards the metal and end there.|">
         <h3>A box with an open door</h3>
         <p class="q">Two large plates make an even field of 1000 V/m. A hollow metal box is put into it, not connected to anything. Its door is 10 mm wide, on the side of the plus plate, and it’s open. Predict: how strong is the field in the middle of the box? Then press “Metal box”.</p>
         <button type="button">Open this task</button>
         <details><summary>Check your answer</summary><p class="a">Only about 4% of it, 40 V/m. The field bulges in through the door, but its lines soon end on the walls. <span class="more">Close the door with the slider: now it’s zero, as in the lecture. This is a Faraday cage. And all of its charge sits on the outside. A cage with small holes is nearly as good as a closed one.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-15">15</a>: hollow it out: the Faraday cage</p>
       </li>
-      <li data-task='{"shape":"even","obj":"slab","cover":"all","px":120,"py":79,"ring":true}' data-to="between" data-guess="Both|Only the part along the surface|Only the part through the surface" data-right="2" data-why="That’s right for glass that stands straight across the field. But here, a part of the field runs along the surface, and that part has to match.|It’s the other way round: along the surface, E matches.|">
+      <li data-task='{"shape":"even","obj":"slab","cover":"all","px":120,"py":79,"ring":true,"turn":"tilt","ask":"E"}' data-to="between" data-guess="Both|Only the part along the surface|Only the part through the surface" data-right="2" data-why="That’s right for glass that stands straight across the field. But here, a part of the field runs along the surface, and that part has to match.|It’s the other way round: along the surface, E matches.|">
         <h3>Glass at a slant</h3>
-        <p class="q">A slab of glass, with <i>ε</i><sub>r</sub> = 5, stands at a slant in the even field. The ring is in the air, just before the glass. The field there has two parts: 570 V/m along the surface, and 950 V/m straight through it. Predict: which of them is five times smaller inside the glass?</p>
+        <p class="q">A slab of glass, with <i>ε</i><sub>r</sub> = 5, stands at a slant in the even field. The ring is in the air, just before the glass. The field there has two parts: 630 V/m along the surface, and 968 V/m straight through it. Predict: which of them is five times smaller inside the glass?</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">Only the part through the surface. There, D matches, so E has to be five times smaller. Along the surface, E itself matches. <span class="more">Drag the ring into the glass: about 550 V/m along, and 190 V/m through. So the field lines bend at the surface. Now turn the slab with the slider. At 0°, it stands straight across the field, and E in the glass is five times weaker than in the air beside it. At 90°, it lies along the field, and E is as strong as outside.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">Only the part through the surface. There, D matches, so E has to be five times smaller. Along the surface, E itself matches. <span class="more">Drag the ring into the glass: about 630 V/m along, and 194 V/m through. Beside them, the table shows the air just before the glass. So the field lines bend at the surface. Now turn the slab with the slider. At 0°, it stands straight across the field, and E in the glass is five times weaker than in the air beside it. At 90°, it lies along the field, and E is as strong as outside.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-15">15</a>: the boundary conditions</p>
       </li>
-      <li data-task='{"shape":"even","px":171,"ring":true}' data-to="between" data-guess="Zero, as in the metal|1000 V/m, as before|About 2000 V/m" data-right="2" data-why="Inside the rod it’s zero. But there’s charge on its surface, and at a layer of charge, E jumps.|That’s the field far away. The rod draws the lines towards it, so they get closer together.|">
+      <li data-task='{"shape":"even","px":171,"ring":true,"turn":"obj","ask":"E","go":"obj:rod"}' data-to="between" data-guess="Zero, as in the metal|1000 V/m, as before|About 2000 V/m" data-right="2" data-why="Inside the rod it’s zero. But there’s charge on its surface, and at a layer of charge, E jumps.|That’s the field far away. The rod draws the lines towards it, so they get closer together.|">
         <h3>In front of a metal rod</h3>
         <p class="q">An even field of 1000 V/m again. A round metal rod is put into it, seen from the end. The ring stands where its right side will be. Predict: how strong is the field there, just outside the metal? Then press “Metal rod”.</p>
         <button type="button">Open this task</button>
         <details><summary>Check your answer</summary><p class="a">About 2000 V/m, twice as strong. The lines bend towards the rod and meet it at a right angle, so they crowd together there. <span class="more">The ring is a quarter of a millimetre away from the metal, and reads about 1900 V/m. Above and below the rod, the field is nearly gone. A metal ball, as in the lecture, even gets three times the field.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-15">15</a>: where the charge is thickest</p>
       </li>
-      <li data-task='{"shape":"plates","off":true}' data-guess="15 V|30 V|60 V" data-right="0" data-why="|That’s what a battery would do. But it’s unplugged, so nothing holds the voltage.|That’s what you get when you pull them twice as far apart. Now the way across gets shorter." data-group="Charge for each volt">
+      <li data-task='{"shape":"plates","off":true,"turn":"d,plug","ask":"V"}' data-guess="15 V|30 V|60 V" data-right="0" data-why="|That’s what a battery would do. But it’s unplugged, so nothing holds the voltage.|That’s what you get when you pull them twice as far apart. Now the way across gets shorter." data-group="Charge for each volt">
         <h3>Push them together</h3>
         <p class="q">Two large plates, 3 cm apart and unplugged at 30 V. In the lecture, they were pulled apart. Predict: you push them together, to 1.5 cm. What’s the voltage then? Drag one of the plates, or use the slider.</p>
         <button type="button">Open this task</button>
         <details><summary>Check your answer</summary><p class="a">15 V. The charge can’t leave, so the field stays at 1000 V/m, and now the way across is half as long. <span class="more">Count the field lines: there are as many as before. And the landscape has kept its slope. Only the way is shorter. Then press “Battery on”: the battery still has 30 V, so it sends more charge to the plates.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-16">16</a>: pull them apart</p>
       </li>
-      <li data-task='{"shape":"plates"}' data-guess="It falls to a half|It stays the same|It doubles" data-right="2" data-why="With the battery on, the voltage can’t fall. And over half the distance, the same voltage needs a stronger field.|That’s right without the battery. But now, more charge can come from it.|">
+      <li data-task='{"shape":"plates","turn":"d","ask":"Q,C"}' data-guess="It falls to a half|It stays the same|It doubles" data-right="2" data-why="With the battery on, the voltage can’t fall. And over half the distance, the same voltage needs a stronger field.|That’s right without the battery. But now, more charge can come from it.|">
         <h3>The battery stays on</h3>
         <p class="q">The same plates, but now the battery stays connected. It keeps 30 V. Predict: you push them together to 1.5 cm again. What happens to the charge on the plates?</p>
         <button type="button">Open this task</button>
         <details><summary>Check your answer</summary><p class="a">It doubles, from 0.443 to 0.885 nC/m. The battery keeps 30 V, and over half the distance that’s twice the field, which takes twice the charge. <span class="more">The new charge has come out of the battery. With or without it, C′ goes from 14.8 to 29.5 pF/m. The capacitance only depends on the shape and the material, not on the charge or the voltage.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-16">16</a>: charge per volt</p>
       </li>
-      <li data-task='{"shape":"plates","off":true,"keys":"marks,glow,volts"}' data-guess="Half as much|As much as before|Twice as much" data-right="2" data-why="The voltage goes up, not down, because the charge can’t leave.|The field is as strong as before. But how much space does it fill now?|">
+      <li data-task='{"shape":"plates","off":true,"keys":"marks,glow,volts","turn":"d","ask":"W,A,H"}' data-guess="Half as much|As much as before|Twice as much" data-right="2" data-why="The voltage goes up, not down, because the charge can’t leave.|The field is as strong as before. But how much space does it fill now?|">
         <h3>Where is the energy?</h3>
         <p class="q">Unplugged again, at 3 cm and 30 V. This piece of the plates holds 6.64 nJ for each metre of depth. The amber glow shows where. Predict: how much energy is there after you’ve pulled the plates to 6 cm?</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">Twice as much: 13.3 nJ/m. The field is as strong as before, and it fills twice the space. <span class="more">The energy sits in the field, ½<i>εE</i>² in each cubic metre. The extra 6.64 nJ/m came from your hand, as the rows below W′ say. The two plates attract each other, so you had to pull.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">Twice as much: 13.3 nJ/m. The field is as strong as before, and it fills twice the space. <span class="more">The energy sits in the field, ½<i>εE</i>² in each cubic metre. The extra 6.64 nJ/m came from your hand, as the rows below W<sub>e</sub>′ say. The two plates attract each other, so you had to pull.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-16">16</a>: where the energy is</p>
       </li>
-      <li data-task='{"shape":"plates","keys":"marks,glow,volts"}' data-guess="It goes up, by what your hand puts in|It stays the same|It falls to a half" data-right="2" data-why="That was right without the battery. But now, charge can leave the plates, and it takes energy along.|The voltage stays the same. But the field gets weaker, and it was the field that held the energy.|">
+      <li data-task='{"shape":"plates","keys":"marks,glow,volts","turn":"d","ask":"W,A,H,Q"}' data-guess="It goes up, by what your hand puts in|It stays the same|It falls to a half" data-right="2" data-why="That was right without the battery. But now, charge can leave the plates, and it takes energy along.|The voltage stays the same. But the field gets weaker, and it was the field that held the energy.|">
         <h3>Pull with the battery on</h3>
         <p class="q">The same again, but now the battery stays on, at 30 V. The plates still attract each other, so your hand has to pull. Predict: you pull them from 3 to 6 cm. What happens to the energy in the field, now 6.64 nJ/m?</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">It falls to a half, to 3.32 nJ/m, although your hand has put 3.32 nJ/m in. The battery got both, 6.64 nJ/m, because half of the charge flowed back into it. <span class="more">See the rows below W′. The charge that flowed back is 0.221 nC/m, against 30 V, and 30 V × 0.221 nC/m = 6.64 nJ/m. That’s always so at a fixed voltage: the battery gets or gives twice as much as the field loses or gains. Without a battery, all of your work stays in the field.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">It falls to a half, to 3.32 nJ/m, although your hand has put 3.32 nJ/m in. The battery got both, 6.64 nJ/m, because half of the charge flowed back into it. <span class="more">See the rows below W<sub>e</sub>′. The charge that flowed back is 0.221 nC/m, against 30 V, and 30 V × 0.221 nC/m = 6.64 nJ/m. That’s always so at a fixed voltage: the battery gets or gives twice as much as the field loses or gains. Without a battery, all of your work stays in the field.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-16">16</a>: where the energy is</p>
       </li>
-      <li data-task='{"shape":"real","cover":"all"}' data-guess="Less than that|Just as much|More than that" data-right="2" data-why="The field does get weaker near the edges. But it also bulges out, and that takes extra charge.|The formula only counts the even field between the plates. What about their edges and backs?|">
+      <li data-task='{"shape":"real","cover":"all","turn":"d,plug","ask":"C,V"}' data-guess="Less than that|Just as much|More than that" data-right="2" data-why="The field does get weaker near the edges. But it also bulges out, and that takes extra charge.|The formula only counts the even field between the plates. What about their edges and backs?|">
         <h3>Real plates have edges</h3>
         <p class="q">These two plates are only 12 cm high, and 3 cm apart. The formula for flat plates, <i>ε</i>₀<i>L</i>/<i>d</i>, gives 35.4 pF/m. Predict: what does the lab find when it counts the charge?</p>
         <button type="button">Open this task</button>
         <details><summary>Check your answer</summary><p class="a">More: 50.2 pF/m, that’s 42% more. The field bulges out at the edges and even reaches the backs, and all of these lines need charge to start from. <span class="more">Make the gap smaller. At 1 cm, it’s only 18% more. Then go back to 3 cm, unplug, and pull the plates to 6 cm: now you get 50 V, and not 60 V.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-16">16</a>: charge per volt</p>
       </li>
-      <li data-task='{"shape":"cable","px":215}' data-guess="It stays the same|It doubles|It more than doubles" data-right="2" data-why="That’s right if the shield gets twice as thick, too. But here, only the wire changes.|The surface of the wire doubles. But the gap gets smaller at the same time.|" data-group="Rolled up, and mirrored">
+      <li data-task='{"shape":"cable","px":215,"turn":"a,fill","ask":"C"}' data-guess="It stays the same|It doubles|It more than doubles" data-right="2" data-why="That’s right if the shield gets twice as thick, too. But here, only the wire changes.|The surface of the wire doubles. But the gap gets smaller at the same time.|" data-group="Rolled up, and mirrored">
         <h3>Only the wire gets thicker</h3>
-        <p class="q">This cable has 99.8 pF for each metre, like most cables in a lab. The radius of its wire is 0.5 mm. Predict: only the wire gets twice as thick, and the shield stays as it is. What happens to C′? Then set the radius of the wire to 1 mm.</p>
+        <p class="q">This is the cable of the lecture. It has 99.9 pF for each metre, like most cables in a lab. The radius of its wire is 0.5 mm. Predict: only the wire gets twice as thick, and the shield stays as it is. What happens to C′? Then set the radius of the wire to 1 mm.</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">It more than doubles, to 222 pF/m. The wire has twice the surface, and the gap to the shield is smaller, too. <span class="more">In the lecture, the whole cable got twice as thick. Try the opposite, and press “Half as thick”: C′ stays the same, but for the squares of the lab’s grid, which make it 224. Only the ratio <i>b</i>/<i>a</i> counts, and the material. Then fill the cable with air, and C′ is 2.25 times less.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">It more than doubles, to 224 pF/m. The wire has twice the surface, and the gap to the shield is smaller, too. <span class="more">In the lecture, the whole cable got twice as thick. Try the opposite, and press “Half as thick”: C′ stays the same, 224 pF/m. Only the ratio <i>b</i>/<i>a</i> counts, and the material. Then fill the cable with air, and C′ is 2.25 times less.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-16">16</a>: rolled up</p>
       </li>
-      <li data-task='{"shape":"wires","D":2.4,"half":"mirror"}' data-guess="Half as much|The same|Twice as much" data-right="2" data-why="A smaller gap makes it larger, not smaller: less voltage for the same charge.|The field near the wire does stay the same. But the way to the plate is only half as long.|">
+      <li data-task='{"shape":"wires","D":2,"stand":true,"py":128.5,"half":"mirror","ring":true,"turn":"D,h","ask":"C,Q,E","go":"shape:mirror"}' data-guess="Half as much|The same|Twice as much" data-right="2" data-why="A smaller gap makes it larger, not smaller: less voltage for the same charge.|The field near the wire does stay the same. But the way to the plate is only half as long.|">
         <h3>A plate instead of the second wire</h3>
-        <p class="q">Two wires, 2.4 cm apart, have 8.8 pF/m. Take one of them away, and put a wide metal plate halfway, 1.2 cm from the wire that’s left. Predict: what’s C′ between the wire and the plate? Then press “Wire and plate”.</p>
+        <p class="q">Two wires, one above the other and 2 cm apart, have 9.25 pF/m. Take the lower one away, and put a wide metal plate halfway, where the ring is. It’s 1 cm from the wire that’s left. Predict: what’s C′ between the wire and the plate? Then press “Wire and plate”.</p>
         <button type="button">Open this task</button>
-        <details><summary>Check your answer</summary><p class="a">Twice as much: 17.6 pF/m. The plate stands where the voltage was halfway, so the field near the wire stays the same: the same charge, for half the voltage. <span class="more">Halfway, it was at 5 V, so the battery has 5 V now. Look at Q′: it’s the same as with two wires. That’s the mirror trick. Press “mirror image” below the picture: the plate acts like a second wire behind it, with the opposite charge. It isn’t really there. In the metal, there’s no field at all.</span></p></details>
+        <details><summary>Check your answer</summary><p class="a">Twice as much: 18.5 pF/m. The plate stands where the voltage was halfway, so the field near the wire stays the same: the same charge, for half the voltage. <span class="more">Halfway, it was at 5 V, so the battery has 5 V now. Look at Q′, and at E at the ring, just above the plate: both are the same as with two wires. Above the plate, nothing has changed. That’s the mirror trick. Press “mirror image” below the picture: the plate acts like a second wire behind it, with the opposite charge. It isn’t really there. In the metal, there’s no field at all.</span></p></details>
         <p class="from">Lecture <a href="../#lecture-16">16</a>: what the mirror tells you</p>
       </li>
-      <li data-task='{"shape":"own","ink":"plates","goal":100}' data-to="field" data-guess="Plates twice as long|Half the gap|Glass in the gap" data-right="2" data-why="That gives 87.7 pF/m. It’s less than twice as much, because the edges don’t grow.|That gives 89.0 pF/m. It’s less than twice as much, because the edges count for less when the gap is small.|" data-group="Design your own">
+      <li data-task='{"shape":"own","ink":"plates","goal":100,"turn":"","ask":"C"}' data-to="field" data-guess="Plates twice as long|Half the gap|Glass in the gap" data-right="2" data-why="That gives 87.7 pF/m. It’s less than twice as much, because the edges don’t grow.|That gives 89.0 pF/m. It’s less than twice as much, because the edges count for less when the gap is small.|" data-group="Design your own">
         <h3>Reach 100 pF/m</h3>
         <p class="q">This drawing has 50.9 pF/m, and you need 100. Predict: which single change gives the most? Then draw it yourself, with the tools beside the picture. The bar shows how far you’ve come.</p>
         <button type="button">Open this task</button>
@@ -268,8 +271,9 @@
     <h2 id="how-title">What the lab does, and what it leaves out</h2>
     <div>
       <p><strong>The lab lets the field settle.</strong> Your drawing is a grid of 300 by 200 squares, and each square has one voltage. Where there’s no free charge, as much D flows into a square as out of it. That gives one equation for each square, and the lab solves all of them together. Then it counts the charge on the metal, and adds up ½<i>εE</i>² over all squares. It knows no finished formula. The equations on the white sheet are worked out separately.</p>
-      <p><strong>How exact is it?</strong> Large plates come out exact, and real plates within 0.3%. A circle made of squares isn’t quite round, so cables and wires can be off by up to 1.5%. Right at a round or slanted surface, the steps of the squares show: one square away from a round wire, the ring can read 14% too little or 28% too much, and two squares away, it’s within 8%. While you drag, the numbers are nearly right, and they settle as soon as you stop. For a drawing with many loose pieces, that takes a moment. Beyond the picture, the grid goes on with larger and larger squares, for almost two metres on every side if one square is 1 mm wide. The large plates and the even field go on beyond the picture, too. Every field line stands for the same charge. In glass, only one line of E in five goes on, and the others end on bound charge. Lines of D all go on.</p>
-      <p><strong>Left out:</strong> everything goes straight on into the screen, so there are no front and back ends. That’s why all numbers are for one metre of depth. All pieces with a plus are wired together, and so are all pieces with a minus, and the wires don’t show. All charges are at rest, and everything moves slowly. When plus and minus touch, or when the battery is plugged in again, there’s a spark, and some of the energy turns into heat. The lab doesn’t follow that, so then it hides the two rows about the battery and your hand. The glass never breaks down and doesn’t leak, and in both materials, <i>ε</i> doesn’t change with the field: <i>ε</i><sub>r</sub> is 5 for glass, and 2.25 for plastic. Cheat sheets: <a href="../Video_15_Fields_Inside_Matter_cheat_sheet.pdf">15, fields inside matter</a>, <a href="../Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf">16, capacitance and energy</a>.</p>
+      <div><p><strong>How exact is it?</strong> Large plates come out exact, and real plates within 0.3%. A circle made of squares isn’t quite round, so cables and wires can be off by about 1%. While you drag, the numbers are nearly right, and they settle as soon as you stop. Every field line stands for the same charge. In glass, only one line of E in five goes on, and the others end on bound charge. Lines of D all go on.</p>
+      <details><summary>More about the squares</summary><p>Right at a round or slanted surface, the steps of the squares show: one square away from a round wire, the ring can read 14% too little or 25% too much, and two squares away, it’s within 10%. The corners of the squares stick out a bit, and make a round piece act as if it was larger, by 1/20 of a square. The lab makes up for that. A drawing with many loose pieces takes a moment to settle. Beyond the picture, the grid goes on with larger and larger squares, for almost two metres on every side if one square is 1 mm wide. The large plates and the even field go on beyond the picture, too, and so does the slab of glass, along its slant.</p></details></div>
+      <p><strong>Left out:</strong> everything goes straight on into the screen, so there are no front and back ends. That’s why all numbers are for one metre of depth. All pieces with a plus are wired together, and so are all pieces with a minus, and the wires don’t show. All charges are at rest, and everything moves slowly. When plus and minus touch, or when the battery is plugged in again, there’s a spark, and some of the energy turns into heat. The lab doesn’t follow that, so then it hides the two rows about the battery and your hand. The two plates of the even field go on without an end, so the lab reads the field there, but no C′. The glass never breaks down and doesn’t leak, and in both materials, <i>ε</i> doesn’t change with the field: <i>ε</i><sub>r</sub> is 5 for glass, and 2.25 for plastic. Cheat sheets: <a href="../Video_15_Fields_Inside_Matter_cheat_sheet.pdf">15, fields inside matter</a>, <a href="../Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf">16, capacitance and energy</a>.</p>
     </div>
   </section>
 </main>
