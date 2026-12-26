@@ -72,6 +72,10 @@ $$
 
 **Lecture 13, coming soon to YouTube.** Step back from a single charge to twice the distance, and its electric field drops to a quarter. Step back from a long charged line, and it drops only to a half. Behind a curtain is something whose field doesn't get weaker at all. Find out why.
 
+![Lecture 14: Voltage is a height](images/video_14_thumbnail.png)
+
+**Lecture 14, coming soon to YouTube.** Push a small charge towards a bigger one, straight in or the long way round. Both ways take the same work, so every place has one number of its own, in volts. Draw it as a height, and the electric field is the slope.
+
 ![Lecture 15: No field inside](images/video_15_thumbnail.png)
 
 **Lecture 15, coming soon to YouTube.** Put a slab of metal between two charged plates, and the electric field inside it drops to zero. Put a slab of glass there, and the field is five times weaker, but it isn't gone. See what the charges do in each of them.
@@ -219,6 +223,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 [![Cheat sheet for Video 13, Coulomb and Gauss: two views of one law](images/video_13_cheat_sheet.png)](Video_13_Coulomb_and_Gauss_cheat_sheet.pdf)
 
 **[Open the Video 13 cheat sheet (PDF)](Video_13_Coulomb_and_Gauss_cheat_sheet.pdf)**
+
+### Video 14. Potential: the landscape behind the field
+
+[![Cheat sheet for Video 14, Potential: the landscape behind the field](images/video_14_cheat_sheet.png)](Video_14_Potential_the_Landscape_Behind_the_Field_cheat_sheet.pdf)
+
+**[Open the Video 14 cheat sheet (PDF)](Video_14_Potential_the_Landscape_Behind_the_Field_cheat_sheet.pdf)**
 
 ### Video 15. Fields inside matter
 
@@ -392,7 +402,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
 | 13 | **Coulomb and Gauss: two views of one law** <br> [Cheat sheet (PDF)](Video_13_Coulomb_and_Gauss_cheat_sheet.pdf) | Charge is where field lines begin and end. | Gauss's law |
-| 14 | **Potential: the landscape behind the field** | A static electric field is the slope of a landscape. | Field from potential |
+| 14 | **Potential: the landscape behind the field** <br> [Cheat sheet (PDF)](Video_14_Potential_the_Landscape_Behind_the_Field_cheat_sheet.pdf) | A static electric field is the slope of a landscape. | Field from potential |
 | 15 | **Fields inside matter** <br> [Cheat sheet (PDF)](Video_15_Fields_Inside_Matter_cheat_sheet.pdf) | A conductor removes the field inside it. A dielectric only weakens it. | Boundary conditions |
 | 16 | **Capacitance, energy and the mirror trick** <br> [Cheat sheet (PDF)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf) | Capacitance depends only on geometry and material, and the energy sits in the field. | Capacitance |
 
