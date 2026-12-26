@@ -319,6 +319,8 @@ const LabKit = (() => {
     let task = 0, ready = -1;                                             // the task that the lab is set up for
     const answer = open => {
       $('task-a').hidden = !open; $('task-check').setAttribute('aria-expanded', open); put($('task-check'), open ? 'Hide the answer' : 'Check your answer'); $('task-guess').classList.toggle('checked', open);
+      const li = tasks[task], mine = [...$('task-guess').children].findIndex(b => b.getAttribute('aria-pressed') === 'true'), why = mine < 0 || mine === +li.dataset.right ? '' : (li.dataset.why || '').split('|')[mine]; $('task-a').querySelector('.why')?.remove();
+      if (open && why) $('task-a').insertAdjacentHTML('afterbegin', `<p class="why">You said “${$('task-guess').children[mine].innerHTML}”. ${why}</p>`);      // why that was tempting
     };
     const fold = shut => { $('task').classList.toggle('shut', shut); $('task-fold').setAttribute('aria-expanded', !shut); put($('task-fold'), shut ? 'Show' : 'Hide'); };
     const showTask = j => {
@@ -330,7 +332,7 @@ const LabKit = (() => {
     };
     const begin = byGuess => { ready = task; setUp(tasks[task].dataset, byGuess); };
     $('task-set').addEventListener('click', () => begin(false));
-    $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); if (ready !== task) begin(true); });
+    $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); if (ready !== task) begin(true); if (!$('task-a').hidden) answer(true); });
     $('task-check').addEventListener('click', () => answer($('task-a').hidden));
     $('task-prev').addEventListener('click', () => showTask(task - 1));
     $('task-next').addEventListener('click', () => showTask(task + 1));

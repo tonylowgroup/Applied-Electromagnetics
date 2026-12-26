@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 7: Magnetic fields in 3D</title>
+<meta name="claude:search" content="Interactive 3D magnetostatics lab, part of the Applied Electromagnetics lecture course. Students choose a current (one short piece, a long wire, a thick wire, a circle, a square, a coil, two wires, a cable or a ring coil), turn it, and see its magnetic field lines, compasses and strength. A probe reads H and B, a loop adds up the field once around and counts the current through it, a sphere shows that no line ever begins, and every reading is compared with the equations of Biot, Savart and Ampère. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Choose a current, turn it in 3D, and see its magnetic field. Move a probe, walk once around a loop, and compare with Biot–Savart and Ampère.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 7: Magnetic fields in 3D">
+<meta property="og:description" content="Choose a current, turn it, and see its magnetic field from every side.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/magnetic-field.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_07_magnetic_field.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields magnets" id="lab">
+    <header>
+      <h1>Lab 7: Magnetic fields in 3D</h1>
+      <p>Choose a current, turn it, and see the field that runs around it. With Biot–Savart and Ampère from <a href="../#lecture-18">lecture 18</a>, and the push on a wire from <a href="../#lecture-17">lecture 17</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="Shape of the current">
+        <button type="button" data-shape="piece" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 22v-13" stroke-width="3.4"/><path d="M15.4 12.75 20 7l4.6 5.75"/></svg><span>One piece</span></button>
+        <button type="button" data-shape="wire" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 29v-8M20 17V2" stroke-width="3"/><path d="M16 6 20 1l4 5"/><path d="M17 12.6C10 13 5 14.7 5 17c0 2.7 6.7 4.6 15 4.600S35 19.7 35 17c0-2.3-5-4-12-4.4"/></svg><span>Long wire</span></button>
+        <button type="button" data-shape="rod" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="6" rx="8" ry="3.2"/><path d="M12 6v18a8 3.2 0 0 0 16 0V6"/><path d="M20 21v-8"/><path d="M17.2 15.5 20 12l2.8 3.5"/></svg><span>Thick wire</span></button>
+        <button type="button" data-shape="ring" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="15" rx="15" ry="7" stroke-width="3"/><path d="M19 18.5 24 22l-5 3.5"/></svg><span>Circle</span></button>
+        <button type="button" data-shape="square" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 23 12 7h25l-9 16z" stroke-width="2.6"/><path d="M14 19.5 18.5 23 14 26.5"/></svg><span>Square</span></button>
+        <button type="button" data-shape="coil" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M9 5.500c0 2 5 3.5 11 3.500s11-1.5 11-3.500S26 2 20 2M9 12.500c0 2 5 3.5 11 3.500s11-1.5 11-3.500M9 19.500c0 2 5 3.5 11 3.500s11-1.5 11-3.500M9 26c0 1.7 5 3 11 3s11-1.3 11-3M31 5.5 9 12.500M31 12.5 9 19.500M31 19.5 9 26" stroke-width="1.8"/></svg><span>Coil</span></button>
+        <button type="button" data-shape="two" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M12 29V3M28 29V3" stroke-width="3"/><path d="M8 7 12 2l4 5"/><path d="M24 7 28 2l4 5"/></svg><span>Two wires</span></button>
+        <button type="button" data-shape="cable" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="5.5" rx="12" ry="3.6"/><path d="M8 5.5v19a12 3.6 0 0 0 24 0v-19"/><path d="M20 5.5v22" stroke-width="3.4"/></svg><span>Cable</span></button>
+        <button type="button" data-shape="donut" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="15" rx="17.5" ry="12.5"/><ellipse cx="20" cy="15" rx="8" ry="4.5"/><path d="M20 2.500v8M20 19.500v8M2.5 15H12M28 15h9.500M7.6 6.200l6.7 5.600M32.4 6.200l-6.7 5.600M7.6 23.800l6.7-5.600M32.4 23.800l-6.7-5.6"/></svg><span>Ring coil</span></button>
+      </div>
+
+      <div class="board">
+        <figure class="view" id="picture">
+          <div class="space"><canvas id="space" tabindex="0" role="img" aria-label="The current and its magnetic field in 3D, with the probe. Drag to turn it, or use the arrow keys."></canvas>
+            <div id="through" hidden>
+              <p id="through-what"></p>
+              <table id="walk-rows">
+                <tbody>
+                  <tr class="sum"><th>once around</th><td id="c-sum"></td></tr>
+                  <tr><th>current through it</th><td id="c-I"></td></tr>
+                </tbody>
+              </table>
+              <table id="flux-rows" hidden>
+                <tbody>
+                  <tr class="more"><th>out</th><td id="f-out"></td></tr>
+                  <tr class="less"><th>in</th><td id="f-in"></td></tr>
+                  <tr><th>together</th><td id="f-net"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="far" role="group" aria-label="How far you see"><button type="button" id="nearer" aria-label="Closer">+</button><button type="button" id="further" aria-label="Further away">−</button><span class="sr" id="range" aria-live="polite"></span></div></div>
+          <div class="quick look" role="group" aria-label="Look from"><span>Look from</span> <button type="button" data-view="angle">an angle</button> <button type="button" data-view="side">the side</button> <button type="button" data-view="top">above</button> <button type="button" id="turn" aria-pressed="false">Turn it</button></div>
+          <div class="keys">
+            <button type="button" class="k-other" data-key="lines" aria-pressed="true">field lines</button>
+            <button type="button" class="k-other" data-key="arrows" aria-pressed="false">compasses</button>
+            <button type="button" class="k-other" data-key="size" aria-pressed="false">strength</button>
+            <button type="button" class="k-fwd" data-key="pieces" aria-pressed="false">pieces</button>
+            <button type="button" data-key="slice" aria-pressed="false">one slice</button>
+          </div>
+          <p class="note" id="space-note" aria-live="polite"></p>
+        </figure>
+        <figure class="view of-height">
+          <figcaption><h2>Once around: the sum so far</h2><span class="note" id="round-note"></span></figcaption>
+          <canvas id="graph-c" role="img" aria-label="The sum of H along the loop, from the start to where you are, against the way that you have walked. After one round, it’s the current through the loop"></canvas>
+        </figure>
+        <div class="set">
+          <section class="of-charge">
+            <h2 class="sr">Current</h2>
+            <div class="knobs" id="knobs"></div>
+          </section>
+          <section class="of-probe">
+            <h2>Probe</h2>
+            <div class="knobs">
+              <div><label for="R">From the middle</label><span class="val"><i class="tex" data-tex="R"></i><input id="R" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="R-r" min="0" max="40" step="0.5" aria-label="From the middle"></div>
+              <div><label for="t">Angle from z</label><span class="val"><i class="tex" data-tex="\theta"></i><input id="t" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="t-r" min="0" max="40" step="5" aria-label="Angle from z"></div>
+            </div>
+            <table class="reads" id="probe-reads">
+              <tbody>
+                <tr class="e"><th><i class="tex" data-tex="H"></i> <small>field</small></th><td id="q-H"></td></tr>
+                <tr><th>points</th><td id="q-way"></td></tr>
+                <tr class="b"><th><i class="tex" data-tex="B=\mu_0H"></i></th><td id="q-B"></td></tr>
+                <tr><th>twice as far away</th><td id="q-far"></td></tr>
+              </tbody>
+            </table>
+            <p class="veil" id="veil" hidden>What does it read? First your prediction, in the task. <button type="button" id="unveil">Show me anyway</button></p>
+          </section>
+          <figure class="view of-walk">
+            <figcaption><h2>The field on your walk</h2><span class="keys"><button type="button" class="k-plain" data-key="log" aria-pressed="false">log scales</button></span></figcaption>
+            <canvas id="graph-h" role="img" aria-label="The size of the magnetic field H against the distance from the middle, with the probe, and two dashed curves to compare with"></canvas>
+          </figure>
+          <section class="of-surface">
+            <h2>Go around</h2>
+            <div class="quick" role="group" aria-label="A loop to go around, or a closed surface"><button type="button" data-loop="none">None</button> <button type="button" data-loop="circle">Circle</button> <button type="button" data-loop="wobbly">Wobbly</button> <button type="button" data-loop="upright">Upright</button> <button type="button" data-loop="sphere">Sphere</button> <button type="button" id="fit" aria-pressed="false">Through the probe</button> <button type="button" id="round" hidden>Walk around</button></div>
+            <div class="knobs" id="loop-knobs" hidden>
+              <div><label for="size">Size</label><span class="val"><i class="tex" data-tex=""></i><input id="size" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="size-r" min="0" max="40" step="0.5" aria-label="Size"></div>
+              <div><label for="x">Sideways</label><span class="val"><i class="tex" data-tex="x"></i><input id="x" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="x-r" min="0" max="40" step="0.5" aria-label="Sideways"></div>
+              <div><label for="z">Up</label><span class="val"><i class="tex" data-tex="z"></i><input id="z" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="z-r" min="0" max="40" step="0.5" aria-label="Up"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <p class="small">★ the ones to remember. A tick means that the lab and the equation agree within 0.2%. (18.2) is equation 2 of lecture 18, as on its cheat sheet. In empty space, <span class="tex" data-tex="\mathbf{B}=\mu_0\mathbf{H}"></span>, with <span class="tex" data-tex="\mu_0=4\pi\times10^{-7}\;\text{H/m}"></span>.</p>
+      </section>
+      <div class="how">
+        <h2>How to find a field with Ampère’s law</h2>
+        <ol>
+          <li>Turn the current. If it looks the same, the field must look the same too. Your right hand tells you which way it runs.</li>
+          <li>Choose a loop where <i class="tex" data-tex="H"></i> runs along it with the same size. On the rest of the loop, <i class="tex" data-tex="H"></i> runs across, or is zero.</li>
+          <li>Count the current through the loop, <i class="tex" data-tex="I"></i>. A wire that passes <i class="tex" data-tex="N"></i> times counts <i class="tex" data-tex="N"></i> times.</li>
+          <li>Divide by the length that the field runs along.</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th>current</th><th>loop</th><th>length</th><th>the field</th></tr></thead>
+          <tbody>
+            <tr><th>long wire</th><td>a circle around it</td><td><i class="tex" data-tex="2\pi r"></i></td><td>falls as <i class="tex" data-tex="1/r"></i></td></tr>
+            <tr><th>thick wire</th><td>a circle inside it</td><td><i class="tex" data-tex="2\pi r"></i></td><td>grows as <i class="tex" data-tex="r"></i> inside</td></tr>
+            <tr><th>long coil</th><td>a square, half inside</td><td><i class="tex" data-tex="\ell"></i>, only the inner side</td><td>is even inside</td></tr>
+            <tr><th>ring coil</th><td>a circle inside the tube</td><td><i class="tex" data-tex="2\pi r"></i></td><td><i class="tex" data-tex="1/r"></i> inside, zero outside</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Walk out</button>
+        <button type="button" class="step" id="left" aria-label="Probe further in">‹</button>
+        <label class="scrub"><span class="sr">Distance of the probe from the middle</span><input type="range" id="walk" min="0" max="40" step="0.5"></label>
+        <button type="button" class="step" id="right" aria-label="Probe further out">›</button>
+        <output id="walk-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"shape":"piece"}' data-guess="The same|Half as much|Nothing" data-right="2" data-why="The distance is the same. But the direction counts too.|That’s right at a slant of 30°. Straight ahead, there’s even less.|">
+        <h3>Straight ahead of a piece</h3>
+        <p class="q">One centimetre of wire carries 10 A, straight up. Beside it, 10 cm away, the field is 0.796 A/m. Predict: what do you read at the same distance, but straight ahead of the piece? Then turn the probe to θ = 0°.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Nothing. The field of a piece goes with the sine of the angle: it’s strongest at the side, half as strong at 30° (0.398 A/m), and zero straight ahead and straight behind. That’s the cross product in the law of Biot and Savart.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: no field straight ahead</p>
+      </li>
+      <li data-task='{"shape":"wire","look":"side","cover":"lines"}' data-guess="Away from the wire|Along the wire|Into the picture" data-right="2" data-why="That’s the electric field of a line of charge. The magnetic field never points away from its current.|That’s where the current goes. The field runs around it.|">
+        <h3>Which way does it point?</h3>
+        <p class="q">You see a long wire from the side, and its current goes up. The probe is to the right of it. Predict: where does the magnetic field point there? Then look from above.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Into the picture. The field runs in rings around the wire. Point your right thumb along the current, and your fingers show the way. Turn θ and R: the field never points towards the wire, or away from it.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: which way does it point?</p>
+      </li>
+      <li data-task='{"shape":"wire"}' data-guess="The same|A half|A quarter" data-right="1" data-why="Every ring has the same total, 10 A. But a larger ring is longer, so each metre of it gets less.||That’s right for one small piece. But from further away, you see more of the wire from the side, and more pieces help.">
+        <h3>Twice as far from a long wire</h3>
+        <p class="q">This wire has no end, and it carries 10 A. At 10 cm, its field is 15.9 A/m. Predict: what’s left of it at 20 cm? Then drag the probe out, or use the slider.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A half: 7.96 A/m. It falls as 1/r, like the electric field of a long line of charge. In B, that’s 20 μT at 10 cm, and 10 μT at 20 cm. The Earth’s field, about 50 μT, is stronger.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: adding up a long, straight wire</p>
+      </li>
+      <li data-task='{"shape":"rod","R":5}' data-guess="Twice as much|A half|A quarter" data-right="1" data-why="That’s right outside, when you come closer. In here, the current further out than you no longer counts.||Only a quarter of the current is further in than you. But your way around it is also half as long.">
+        <h3>Inside a thick wire</h3>
+        <p class="q">Now the 10 A are spread evenly over a thick wire. At its surface, 5 cm from the middle, the field is 31.8 A/m. Predict: what do you read half-way to the middle, at 2.5 cm?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A half: 15.9 A/m. A ring at 2.5 cm has only a quarter of the current inside, and it’s half as long: ¼ ÷ ½ = ½. So the field grows evenly from the middle to the surface, and falls as 1/r outside. There, a thick wire is like a thin one.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: a field in one line</p>
+      </li>
+      <li data-task='{"shape":"square","w":25,"R":0,"t":0}' data-guess="Weaker|The same|Stronger" data-right="2" data-why="The corners are further away than the circle was. But the middle of each side is closer, and that counts for more.|The wire has the same length, but it isn’t everywhere at the same distance.|">
+        <h3>Circle or square?</h3>
+        <p class="q">Take 1 m of wire, with 10 A. Bent into a circle, it gives 31.4 A/m in the middle. This is the same metre, bent into a square. Predict: is the field in its middle weaker, the same, or stronger?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Stronger: 36.0 A/m. A field that falls with the square of the distance gains more from the near parts than it loses at the corners. Now choose the circle, and make its radius 15.9 cm. Its pieces are all equally far away, so you only have to add up their lengths.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: circle or square: which field is stronger?</p>
+      </li>
+      <li data-task='{"shape":"wire","S":"circle","size":10,"R":25,"cover":"no"}' data-guess="Less than 10 A|10 A|More than 10 A" data-right="1" data-why="Further out, the field is weaker. But the way around is longer, by just as much.||The way around gets longer. But further out, the field is weaker, by just as much.">
+        <h3>Bend the loop</h3>
+        <p class="q">A loop goes around the wire, and once around it counts 10 A. Predict: what does it count when you make it larger, and bend it out of shape? Then choose “Wobbly”, change its size, and press “Walk around”.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Still 10 A. Twice as far out, the field is half as strong, but the same turn around the wire is twice as long. Steps in, out, up or down run across the field and add nothing. So every loop around the wire counts its current: that’s Ampère’s law.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: any loop gives the same answer</p>
+      </li>
+      <li data-task='{"shape":"wire","S":"circle","size":8,"R":20,"cover":"no"}' data-guess="0 A, because there’s no field on it|0 A, but there is field on it|Less than 10 A, but not zero" data-right="1" data-why="It does count 0 A. But look at the probe: the field goes on far outside the wire.||The current goes through the loop, or it doesn’t. There’s nothing in between.">
+        <h3>The wire outside the loop</h3>
+        <p class="q">This loop counts 10 A. Predict: what does it count when you pull it to one side, until the wire is outside? Then drag its middle, or set “Sideways” to 20 cm, and press “Walk around”.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">0 A, but there is field on it: 7.96 A/m in its middle. On the near side, you walk with the field, and on the far side against it. The near side is short but strong, the far side is long but weak, and together they’re zero. Zero around the loop doesn’t mean zero field.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: any loop gives the same answer</p>
+      </li>
+      <li data-task='{"shape":"two","R":0,"cover":"lines"}' data-guess="0 A/m|15.9 A/m|31.8 A/m" data-right="0" data-why="|That’s one wire alone. The other one is just as close.|That’s right when the two currents go in opposite directions. Here, they go the same way.">
+        <h3>Between two wires</h3>
+        <p class="q">Two long wires, 20 cm apart, with 10 A each, in the same direction. Half-way between them, each one alone gives 15.9 A/m. Predict: what do they give together? Then turn one current round, with −10 A.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Zero. You’re to the right of one wire, and to the left of the other, so one field goes into the picture and the other comes out. With opposite currents, both go the same way: 31.8 A/m. The wires feel each other too: same direction, and they pull together, with 0.1 mN on each metre.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: two wires, 1 cm apart: pull or push?</p>
+      </li>
+      <li data-task='{"shape":"coil","S":"upright","size":10,"x":10,"R":0,"t":0}' data-guess="1 A|20 A|40 A" data-right="1" data-why="It’s one wire, with 1 A. But it passes through the square again and again, and every time counts.||That’s for all 40 turns of the coil. Only the turns between the lower and the upper side of the square go through it.">
+        <h3>What does this loop count?</h3>
+        <p class="q">A coil has 100 turns on each metre, and its wire carries 1 A. A square loop, 20 cm high, goes up inside the coil and comes down outside. Predict: what does it count, once around?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">20 A. The wire passes through the square 20 times. Press “Walk around”: nearly all of the sum comes from the inner side, because there’s almost no field outside. So H times 20 cm is about 20 A, and H is about 100 A/m. That’s n times I.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: one wire, five times through</p>
+      </li>
+      <li data-task='{"shape":"coil","a":3,"l":80,"B":80,"R":0,"t":90}' data-guess="It doubles|It stays the same|It drops to a half" data-right="1" data-why="A wider coil has more wire. But the wire is also further away.||That’s right for one circle. But in a wider coil, more of the neighbours are close enough to help.">
+        <h3>A coil, twice as wide</h3>
+        <p class="q">A long coil, with 100 turns on each metre, 1 A, and a radius of 3 cm. In its middle, the field is 99.7 A/m. Predict: what happens when you make it twice as wide, with a radius of 6 cm?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It stays the same, very nearly: 98.9 A/m. The width isn’t in H = nI. It would be exactly 100 A/m in both, if the coil had no ends. Then walk out: at 4 cm the field is just as strong as in the middle, and outside there’s almost none.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: twice as wide: what changes?</p>
+      </li>
+      <li data-task='{"shape":"ring","R":50,"t":0,"B":160}' data-guess="A half|A quarter|An eighth" data-right="2" data-why="That’s right for a long wire, which has no end.|That’s right for one small piece. But across the circle there’s another piece, with its current the other way, and the two nearly cancel.|">
+        <h3>Far away from a circle</h3>
+        <p class="q">A circle with a radius of 10 cm carries 10 A. On its axis, 50 cm away, the field is 0.377 A/m. Predict: what’s left at 100 cm?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">About an eighth: 0.049 A/m. Far away, a loop of current looks like the pair of plus and minus charge in Lab 6, and its field falls as 1/R³ too. All that counts is the current times the area, the magnetic moment: every small loop is a small magnet.</p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: the magnetic moment</p>
+      </li>
+      <li data-task='{"shape":"coil","S":"sphere","size":13,"z":20,"R":30,"t":0}' data-guess="More goes out|As much goes in as out|More goes in" data-right="1" data-why="You see lines leave at this end. But follow them back: they came up through the inside of the coil.||At this end, the lines leave the coil. But they all came in somewhere.">
+        <h3>Where do the lines begin?</h3>
+        <p class="q">A coil is a magnet: at its upper end, the lines come out, as at a north pole. This sphere is around that end. Predict: what does the flux of B through the sphere add up to? Then move the sphere, or choose another current.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">To zero: as much goes in as out. The lines that leave at the top came in through the inside of the coil. There’s no place where they begin, so no sphere, anywhere, ever counts anything but zero. In Lab 6, the sphere counted the charge inside. There’s no magnetic charge.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: why no field line has an end</p>
+      </li>
+      <li data-task='{"shape":"cable","S":"circle","size":10,"cover":"lines"}' data-guess="Twice as much, because of two currents|As much as the wire alone|Nothing" data-right="2" data-why="There are two currents, but they go opposite ways.|Without the shield, it would be 5.31 A/m. But the current in the shield comes back the other way.|">
+        <h3>Why a cable keeps its field inside</h3>
+        <p class="q">A cable: 10 A go up in the inner wire, and come back down in the shield. Between them, the probe reads 15.9 A/m. Predict: what does it read outside, at 30 cm? Then move it there, and make the loop larger than the shield, too.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Nothing. A loop around the whole cable counts +10 A and −10 A: zero. And because everything is round, the field has to be the same all the way round, so it’s zero too. In Lab 6, the electric field stayed inside as well. A coaxial cable keeps both.</p></details>
+        <p class="from">Lecture <a href="../#lecture-18">18</a>: your turn: the magnetic field of a coaxial cable</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The probe adds up pieces.</strong> For every place of the probe, the lab cuts the wires into up to a few thousand short pieces, and adds up their fields with the law of Biot and Savart. A loop is walked in small steps, and the current through it is counted separately. The lines, the graphs and the loops need the field at very many places, so there the lab uses finished formulas. They agree with the pieces to better than one part in a thousand.</p>
+      <p><strong>Read the picture with care.</strong> There’s field between the lines as well. Lines that leave the picture go on, and come back: none of them ends. Very long arrows are cut short, and very short ones are drawn a little longer. A coil is a stack of separate circles. One piece, or a wire with two ends, isn’t a whole circuit. Its field is only a part of a sum, so a loop around it doesn’t count its full current.</p>
+      <p><strong>Left out:</strong> iron and other materials (everything is in empty space), currents that change, the thickness of thin wires, and the vector potential.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/magnet-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/magnet-view.js"></script>
+<script src="../assets/magnet-lab.js"></script>
+</body>
+</html>

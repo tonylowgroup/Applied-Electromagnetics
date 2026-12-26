@@ -154,6 +154,14 @@ Set the values yourself, watch what happens, and compare it with the equations. 
 
 **[Open Lab 5: The mystery load](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/mystery-load.html)**
 
+[![Lab 6: a plus and a minus charge in 3D, with the lines of the electric field from one to the other, and a sphere around them that is teal where the field goes out and pink where it comes in](images/lab_06_electric_field.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/electric-field.html)
+
+**[Open Lab 6: Electric fields in 3D](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/electric-field.html)**
+
+[![Lab 7: a coil in 3D, with the lines of the magnetic field that run through it and come back outside](images/lab_07_magnetic_field.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/magnetic-field.html)
+
+**[Open Lab 7: Magnetic fields in 3D](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/magnetic-field.html)**
+
 ## Homework
 
 Pen-and-paper problems on the ideas of each video, with worked solutions in a separate file. Try the problems first.

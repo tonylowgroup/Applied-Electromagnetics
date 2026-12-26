@@ -384,3 +384,81 @@ details p{margin-top:.3em}
   .smith :is(#page,#long){height:330px}
   .pair{grid-template-columns:minmax(0,1fr)}
 }
+/* Lab 6: the shapes, and the picture in 3D with the settings, the readings and the field's graph beside it */
+.fields .bench{grid-template-rows:auto auto 1fr;gap:14px clamp(22px,2.4vw,40px)}
+.fields .side{grid-row:1/4}
+.fields .shapes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.shapes button{flex-direction:column;justify-content:center;gap:4px;min-height:70px;padding:6px 2px;font-size:14.5px;line-height:1.15;border-width:1.5px;text-align:center}
+.shapes svg{width:40px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shapes .full{fill:#3a3c42}
+.fields .board{grid-template:"chart set" auto "height set" 1fr / minmax(0,1fr) minmax(286px,38%);gap:18px clamp(18px,2vw,30px)}
+.fields .board .of-height{grid-area:height;align-self:start}
+.of-height figcaption{flex-wrap:wrap}
+.fields #space{height:500px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.look{align-items:center;color:var(--soft);font-size:14.5px}
+.look span{margin-right:3px}
+.fields #picture .keys{gap:0 13px}
+.fields #picture .keys>::before{width:15px}
+.space{position:relative}
+.far{position:absolute;top:4px;right:0;display:grid;gap:6px}
+.far button{width:42px;min-height:42px;padding:0;justify-content:center;font-size:20px;line-height:1;border-width:1.5px}
+#through{position:absolute;top:2px;left:0;max-width:calc(100% - 52px);padding:4px 10px 5px 0;font-size:14.5px;line-height:1.3;pointer-events:none;border-radius:8px;background:rgba(25,26,29,.74)}
+#through p{margin:0 0 2px;color:var(--soft)}
+#through-what{white-space:pre-line}
+#through :is(th,td){padding:0 12px 0 0;text-align:left;font-weight:600}
+#through td{font-weight:800;font-variant-numeric:tabular-nums}
+#through .more td{color:var(--teal)}#through .less td{color:var(--echo)}
+.keys .k-field::before{border-color:var(--amber)}
+.fields .board .set{grid-template-columns:minmax(0,1fr);gap:11px;align-content:start}
+.fields .set .view{grid-area:auto;gap:4px}
+.fields .set section{display:grid;gap:6px}
+.fields .set h2{font-size:17px}
+.fields .set .knobs{grid-template-columns:minmax(0,1fr);gap:8px}
+.fields .set .knobs>div{grid-template-columns:auto minmax(0,1fr) 72px 42px;grid-template-rows:21px auto;gap:0 7px;align-items:center}
+.fields .set .val .tex{grid-area:1/1}
+.fields .set .knobs label{grid-area:1/2;font-size:14.5px}
+.fields .set .knobs [type=range]{grid-area:2/1/auto/3;height:26px}
+.fields .set .val input{grid-area:1/3/3/4;height:38px;font-size:16px}
+.fields .set .val em{grid-area:1/4/3/5;font-size:15px}
+.fields .set .val input[inputmode=text]{padding:4px 3px;font-size:14.5px}
+.fields .set :is(section,figure)+:is(section,figure){padding-top:10px;border-top:1px solid var(--rule)}
+.fields .set .quick{gap:6px}
+.fields .set .quick button{padding:5px 9px;min-height:36px;font-size:14px}
+.fields .set .quick button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.fields [hidden]{display:none!important}
+.reads{width:100%;border-collapse:collapse;font-size:15px;line-height:1.25}
+.reads :is(th,td){padding:3px 0;text-align:left;font-weight:500;color:var(--soft)}
+.reads th small{font-size:14px}
+.reads td{text-align:right;font-weight:750;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.reads .e td{color:var(--amber);font-size:17.5px;font-weight:800}
+.fields .set .veil{margin:4px 0;font-size:15px;line-height:1.35;color:var(--soft)}
+.veil button{display:flex;margin-top:6px;min-height:36px;padding:4px 12px;font-size:14px}
+.fields #graph-e{height:196px;cursor:ew-resize}
+.fields #graph-v{height:210px;cursor:ew-resize}
+.task-a .why{margin-bottom:4px;color:var(--amber)}
+.fits{width:100%;margin-top:16px;border-collapse:collapse;font-size:15px}
+.fits :is(th,td){padding:6px 8px 6px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:500}
+.fits thead th{font-size:14px;color:var(--soft)}
+.paper-sheet .small .tex{display:inline;white-space:nowrap}
+@media(max-width:1240px){.fields .side{grid-row:3}}
+@media(max-width:900px){.fields .shapes{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:680px){
+  .fields .shapes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .shapes button{min-height:64px}
+  .fields .board{grid-template:"chart" auto "set" auto "height" auto / minmax(0,1fr)}
+  .fields #space{height:380px}
+  .look{gap:5px;font-size:14px}.look span{margin:0}.look button{padding:4px 7px;font-size:14px}
+  .fields .set .knobs [type=range]{height:34px}
+  .fields .of-charge{order:1}.fields .of-surface{order:2}
+  .fields .clock output{min-width:0;order:2;margin-left:auto}
+  .fields .clock .scrub{flex-basis:100%;order:3}
+  .fields :is(#graph-e,#graph-v){height:230px}
+}
+/* Lab 7: as Lab 6, with H in teal, B in blue, and the way around in violet */
+.magnets .reads .e td{color:var(--teal)}
+.magnets .reads .b td{color:#86b6ff}
+.magnets #graph-h{height:196px;cursor:ew-resize}
+.magnets #graph-c{height:210px;cursor:ew-resize}
+.magnets #through .sum td{color:#b79df6}
+.fields .knobs>div:has(.tex:empty) label{margin-left:-7px}
+@media(max-width:680px){.magnets :is(#graph-h,#graph-c){height:230px}}
