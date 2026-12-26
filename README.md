@@ -96,6 +96,10 @@ $$
 
 **Lecture 20, coming soon to YouTube.** Put a strong magnet into a coil and hold it still: the meter shows nothing at all. Pull it out, and the needle kicks. A magnetic field doesn't drive a current. A change does, and that is Faraday's law.
 
+![Lecture 21: 4 equations. 4 pictures.](images/video_21_thumbnail.png)
+
+**Lecture 21, coming soon to YouTube.** A current charges two metal plates. No wire and no charge crosses the gap between them, and still there's a ring of magnetic field around it. Find the term that Ampère's law was missing, and put Maxwell's four equations on one card.
+
 ![Lecture 22: Who sets the speed?](images/video_22_thumbnail.png)
 
 **Lecture 22, coming soon to YouTube.** Shake a charge twice as hard, and the wave that runs out is twice as strong, but it isn't any faster. So who sets its speed? See the speed of light fall out of Maxwell's equations, with two loops and one division.
@@ -244,6 +248,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 20 cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf)**
 
+### Video 21. The missing term, and Maxwell's four equations
+
+[![Cheat sheet for Video 21, The missing term, and Maxwell's four equations](images/video_21_cheat_sheet.png)](Video_21_The_Missing_Term_and_the_Four_Maxwell_Equations_cheat_sheet.pdf)
+
+**[Open the Video 21 cheat sheet (PDF)](Video_21_The_Missing_Term_and_the_Four_Maxwell_Equations_cheat_sheet.pdf)**
+
 ### Video 22. Light falls out of the equations
 
 [![Cheat sheet for Video 22, Light falls out of the equations](images/video_22_cheat_sheet.png)](Video_22_Light_Falls_Out_of_the_Equations_cheat_sheet.pdf)
@@ -379,7 +389,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
 | 20 | **Faraday: a changing magnetic field drives current** <br> [Cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf) | What matters is the change of flux through the loop, not the flux itself. | Faraday's law |
-| 21 | **The missing term, and Maxwell's four equations** | A changing E makes H, so fields can sustain each other with no charge nearby. | Maxwell's equations |
+| 21 | **The missing term, and Maxwell's four equations** <br> [Cheat sheet (PDF)](Video_21_The_Missing_Term_and_the_Four_Maxwell_Equations_cheat_sheet.pdf) | A changing E makes H, so fields can sustain each other with no charge nearby. | Maxwell's equations |
 
 ### G. Plane waves
 
