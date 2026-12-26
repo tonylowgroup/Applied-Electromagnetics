@@ -100,6 +100,10 @@ $$
 
 **Lecture 23, coming soon to YouTube.** Put two polarizing filters across each other, and no light gets through. Slide a third one in between, and light comes back. How can a filter that only takes light away give some back? The answer is the direction of the electric field.
 
+![Lecture 24: Only one gets down](images/video_24_thumbnail.png)
+
+**Lecture 24, coming soon to YouTube.** FM radio dies within centimetres of sea water. A wave with only 76 swings a second gets down to a submarine at 100 m. Why does the sea stop the fast wave and let the slow one through? The answer, the skin depth, also empties the middle of a copper wire.
+
 ![Lecture 25: Make the echo vanish](images/video_25_thumbnail.png)
 
 **Lecture 25, coming soon to YouTube.** In the evening, with the lamp on, you see your own face in the window. Glass is clear, so why does any light turn around, and why four percent? Answer it with one formula you already know from cables, then make the echo vanish.
@@ -238,6 +242,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 23 cheat sheet (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf)**
 
+### Video 24. Waves that fade: loss and skin depth
+
+[![Cheat sheet for Video 24, Waves that fade: loss and skin depth](images/video_24_cheat_sheet.png)](Video_24_Waves_That_Fade_cheat_sheet.pdf)
+
+**[Open the Video 24 cheat sheet (PDF)](Video_24_Waves_That_Fade_cheat_sheet.pdf)**
+
 ### Video 25. Light meets glass head-on
 
 [![Cheat sheet for Video 25, Light meets glass head-on](images/video_25_cheat_sheet.png)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf)
@@ -357,7 +367,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | --- | --- | --- | --- |
 | 22 | **Light falls out of the equations** | Remove all charge and current, and Maxwell's equations still have a solution that moves. | Uniform plane wave |
 | 23 | **Polarization: the shape the arrow draws** <br> [Cheat sheet (PDF)](Video_23_Polarization_the_Shape_the_Arrow_Draws_cheat_sheet.pdf) | As a wave goes by, the tip of E draws a line, a circle or an ellipse. | Circular polarization |
-| 24 | **Waves that fade: loss and skin depth** | Whether a material counts as a conductor depends on the frequency. | Skin depth of a good conductor |
+| 24 | **Waves that fade: loss and skin depth** <br> [Cheat sheet (PDF)](Video_24_Waves_That_Fade_cheat_sheet.pdf) | Whether a material counts as a conductor depends on the frequency. | Skin depth of a good conductor |
 
 ### H. Boundaries and guides
 
