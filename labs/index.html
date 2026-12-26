@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Labs: Applied Electromagnetics</title>
-<meta name="claude:search" content="List of the interactive labs that go with the Applied Electromagnetics lecture course. Lab 1 is on a transmission line: transient, steady state, and the equations with live numbers. Lab 2 is on matching a load with a second line. Lab 3 is on matching it with a stub, a short side branch. Lab 4 is on the Smith chart, with a target game. Lab 5 is on finding a hidden load with a probe, as with a slotted line. Lab 6 shows the electric field of charged shapes in 3D, with Coulomb's and Gauss's laws. Lab 7 shows the magnetic field of wires, loops and coils in 3D, with the laws of Biot and Savart and of Ampère. Lab 8 shows how a changing flux makes a voltage, with a magnet and a coil, a copper pipe, a transformer, a sliding bar and a generator. Lab 9 shows a plane wave in 3D, with its speed, impedance and power, and linear, circular and elliptical polarization. Lab 10 shows light at a surface: reflection, Snell's law, polarization, Brewster's angle and total reflection. Lab 11 builds an antenna array and steers its beam in 3D, with the array factor and the equations next to it.">
+<meta name="claude:search" content="List of the interactive labs that go with the Applied Electromagnetics lecture course. Lab 1 is on a transmission line: transient, steady state, and the equations with live numbers. Lab 2 is on matching a load with a second line. Lab 3 is on matching it with a stub, a short side branch. Lab 4 is on the Smith chart, with a target game. Lab 5 is on finding a hidden load with a probe, as with a slotted line. Lab 6 shows the electric field of charged shapes in 3D, with Coulomb's and Gauss's laws. Lab 7 shows the magnetic field of wires, loops and coils in 3D, with the laws of Biot and Savart and of Ampère. Lab 8 shows how a changing flux makes a voltage, with a magnet and a coil, a copper pipe, a transformer, a sliding bar and a generator. Lab 9 shows a plane wave in 3D, with its speed, impedance and power, and linear, circular and elliptical polarization. Lab 10 shows light at a surface: reflection, Snell's law, polarization, Brewster's angle and total reflection. Lab 11 builds an antenna array and steers its beam in 3D, with the array factor and the equations next to it. Lab 12 shows how a shaken charge and a short wire send out a wave, with the kink, the doughnut and the radiation resistance next to the equations. Lab 13 finds the sources and swirls of ten fields with a small box and a paddle wheel, and shows the gradient, divergence and curl next to the equations. Lab 14 sends waves and pulses through a metal waveguide, with the cutoff, the phase and group velocity and the ringing box next to the equations. Lab 15 lets you draw a capacitor from metal, glass and plastic, and shows its field, its charge, its capacitance and its energy. Lab 16 sends charges through a magnetic field, with circles, helices, a cyclotron, a speed filter, the force on a wire, and a motor.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Interactive labs for the lecture course Applied Electromagnetics. Set the values, watch what happens, and compare it with the equations.">
 <meta name="theme-color" content="#191a1d">
@@ -28,6 +28,17 @@
     <h1>Labs</h1>
     <p class="lead">Set the values yourself, watch what happens, and compare it with the equations.</p>
     <p>The labs run in your browser, on a computer, a tablet or a phone. There is nothing to install.</p>
+
+    <dl class="lab-topics">
+      <div><dt>Transmission lines</dt><dd><a href="transmission-line.html">Lab 1: Transmission line</a><a href="matching.html">Lab 2: Matching with a second line</a><a href="stub.html">Lab 3: Matching with a stub</a><a href="smith-chart.html">Lab 4: The Smith chart</a><a href="mystery-load.html">Lab 5: The mystery load</a></dd></div>
+      <div><dt>Vector calculus</dt><dd><a href="source-and-swirl.html">Lab 13: Find the source, find the swirl</a></dd></div>
+      <div><dt>Electrostatics</dt><dd><a href="electric-field.html">Lab 6: Electric fields in 3D</a><a href="draw-a-capacitor.html">Lab 15: Draw your own capacitor</a></dd></div>
+      <div><dt>Magnetostatics</dt><dd><a href="charge-in-a-field.html">Lab 16: A charge in a magnetic field</a><a href="magnetic-field.html">Lab 7: Magnetic fields in 3D</a></dd></div>
+      <div><dt>Maxwell’s equations</dt><dd><a href="induction.html">Lab 8: Induction</a></dd></div>
+      <div><dt>Plane waves</dt><dd><a href="plane-wave.html">Lab 9: A wave in 3D</a></dd></div>
+      <div><dt>Boundaries and guides</dt><dd><a href="light-at-a-surface.html">Lab 10: Light meets a surface</a><a href="waves-in-a-pipe.html">Lab 14: Waves in a pipe</a></dd></div>
+      <div><dt>Antennas</dt><dd><a href="shake-a-charge.html">Lab 12: Shake a charge</a><a href="antenna-array.html">Lab 11: Build an antenna array</a></dd></div>
+    </dl>
 
     <article class="lab-row">
       <a href="transmission-line.html"><img src="../images/lab_01_transmission_line.png" width="1280" height="720" alt="Lab 1: a source, a cable and a load, with the standing wave along the cable"></a>
@@ -147,6 +158,61 @@
         <p>Thirteen short tasks ask for your prediction first. The lab then adds up the waves of all the antennas far away, and shows the beam’s direction, its width, its sidelobes and its directivity, next to the equations with your numbers.</p>
         <p>Goes with <a href="../#lecture-30">lecture 30</a>, and with <a href="../#lecture-29">lecture 29</a>.</p>
         <p class="go"><a class="btn" href="antenna-array.html">Open lab 11</a></p>
+      </div>
+    </article>
+
+    <article class="lab-row">
+      <a href="shake-a-charge.html"><img src="../images/lab_12_shake_a_charge.png" width="1280" height="720" alt="Lab 12: a white charge that is shaken up and down, with twenty amber field lines whose kinks run outwards as a wave, and a probe that shows the electric field"></a>
+      <div>
+        <h2>Lab 12: Shake a charge</h2>
+        <p>Drag a charge, let it fly steadily, kick it once or shake it. Its field lines carry the news outwards with the speed of light, and a probe shows what arrives, and when. Then a short wire lets go of its loops, and you see where the power goes, in 3D.</p>
+        <p>Thirteen short tasks ask for your prediction first. The lab then measures the kink, the near and the far field, the power through a sphere and the radiation resistance, next to the equations with your numbers.</p>
+        <p>Goes with <a href="../#lecture-28">lecture 28</a>.</p>
+        <p class="go"><a class="btn" href="shake-a-charge.html">Open lab 12</a></p>
+      </div>
+    </article>
+
+    <article class="lab-row">
+      <a href="source-and-swirl.html"><img src="../images/lab_13_source_and_swirl.png" width="1280" height="720" alt="Lab 13: a pond seen from above, with drifting dots and arrows. A spring, a drain and two stirrers are marked with circles, and a small paddle wheel turns inside one of them"></a>
+      <div>
+        <h2>Lab 13: Find the source, find the swirl</h2>
+        <p>Choose one of ten fields: a warm plate, electric charges, a river, a whirlpool, a turntable, a thick wire, a flow of your own, or a pond with hidden springs and stirrers. Then drag a robot with two thermometers, a small box or a loop with a paddle wheel through it. The lab adds up what goes through the walls or along the rim.</p>
+        <p>Twelve short tasks ask for your prediction first. You see why a box beside a charge finds nothing, why a wheel turns in a straight river but not in a whirlpool, and how the numbers settle on the gradient, the divergence and the curl, next to the equations with your numbers.</p>
+        <p>Goes with <a href="../#lecture-10">lecture 10</a>, <a href="../#lecture-11">lecture 11</a> and <a href="../#lecture-12">lecture 12</a>.</p>
+        <p class="go"><a class="btn" href="source-and-swirl.html">Open lab 13</a></p>
+      </div>
+    </article>
+
+    <article class="lab-row">
+      <a href="waves-in-a-pipe.html"><img src="../images/lab_14_waves_in_a_pipe.png" width="1280" height="720" alt="Lab 14: a metal pipe seen from above, with a wave that zigzags between its two walls. Amber patches show where the electric field points at you, and a strip above shows the same wave without the walls"></a>
+      <div>
+        <h2>Lab 14: Waves in a pipe</h2>
+        <p>Cross two waves in open space, slide in sheets of metal, and you have built a waveguide. Then tune the frequency, change the size of the pipe or fill it, and watch the wave zigzag through or fade, from above or in 3D. A pulse races a flash of light, a closed box rings, and a car radio goes silent in a tunnel.</p>
+        <p>Thirteen short tasks ask for your prediction first. The lab then measures the angle of the zigzag, the distance from crest to crest, how fast the field fades, and when the pulse arrives, next to the equations with your numbers.</p>
+        <p>Goes with <a href="../#lecture-27">lecture 27</a>.</p>
+        <p class="go"><a class="btn" href="waves-in-a-pipe.html">Open lab 14</a></p>
+      </div>
+    </article>
+
+    <article class="lab-row">
+      <a href="draw-a-capacitor.html"><img src="../images/lab_15_draw_a_capacitor.png" width="1280" height="720" alt="Lab 15: a piece of metal at 10 volts beside a curved piece at 0 volts, with a round piece of glass in between. Amber field lines run from the plus signs to the minus signs, and some of them end on the glass"></a>
+      <div>
+        <h2>Lab 15: Draw your own capacitor</h2>
+        <p>Draw any two pieces of metal with your finger or the mouse, put glass or plastic in between, and drag them around. The field settles at once, and the lab counts the charge, the capacitance and the energy. Or start from the shapes of the lectures: plates, a cable, two wires, a wire above a metal plate, and a hollow box in an even field.</p>
+        <p>Thirteen short tasks ask for your prediction first. Slide metal and glass between two plates, turn a slab of glass in the field, push plates together and pull them apart with and without a battery, see who pays for the energy, find a mirror image, and reach 100 pF/m with a drawing of your own. The equations with your numbers stand beside it.</p>
+        <p>Goes with <a href="../#lecture-15">lecture 15</a> and <a href="../#lecture-16">lecture 16</a>.</p>
+        <p class="go"><a class="btn" href="draw-a-capacitor.html">Open lab 15</a></p>
+      </div>
+    </article>
+
+    <article class="lab-row">
+      <a href="charge-in-a-field.html"><img src="../images/lab_16_charge_in_a_field.png" width="1280" height="720" alt="Lab 16: on the left, a proton winds up along the magnetic field in a helix, in 3D, with a right hand that shows the push. On the right, a proton spirals outwards in a cyclotron"></a>
+      <div>
+        <h2>Lab 16: A charge in a magnetic field</h2>
+        <p>Send a proton, an electron or an alpha particle through a magnetic field, and watch a push that only turns it. A right hand in the corner shows which way. Let two charges race, tune a cyclotron, and make an electron fly straight on between two plates. Then put the charges into a wire, and turn a loop into a motor.</p>
+        <p>Thirteen short tasks ask for your prediction first. The lab then shows the path, the push and the speed, and compares every reading with the equations, with your numbers.</p>
+        <p>Goes with <a href="../#lecture-17">lecture 17</a>.</p>
+        <p class="go"><a class="btn" href="charge-in-a-field.html">Open lab 16</a></p>
       </div>
     </article>
   </section>

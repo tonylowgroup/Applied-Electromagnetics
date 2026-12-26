@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 14: Waves in a pipe</title>
+<meta name="claude:search" content="Interactive lab on waveguides, cutoff, phase and group velocity and cavities, part of the Applied Electromagnetics lecture course. Students cross two plane waves in open space, slide in a sheet of metal, tune the frequency of a wave in a rectangular metal pipe, see it fade below the cutoff, compare the speed of the crests with the speed of a pulse, and tune a closed box until it rings. The lab solves the wave equation along the pipe on a grid, and compares cutoff, angle, wavelength, fading and both speeds with the equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tune a wave in a metal pipe and see it run or fade. Two crossing waves show why, and a pulse shows why the crests outrun light and the signal doesn’t.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 14: Waves in a pipe">
+<meta property="og:description" content="Tune a wave in a metal pipe, and see it run or fade. Then race a pulse against light.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/waves-in-a-pipe.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_14_waves_in_a_pipe.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields pipe" id="lab" data-exp="pipe">
+    <header>
+      <h1>Lab 14: Waves in a pipe</h1>
+      <p>Tune the frequency, and see which waves get through a metal pipe. Then find out why, with two waves that cross, and race a pulse against light. With the waveguide and the cavity from <a href="../#lecture-27">lecture 27</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="Experiment">
+        <button type="button" data-exp="cross" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M5 26 35 4M5 4l30 22"/><path d="M28 4h7v6M28 26h7v-6"/></svg><span>Two waves that cross</span></button>
+        <button type="button" data-exp="pipe" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 5h34M3 25h34" stroke-width="3"/><path d="m4 23 9-16 9 16 9-16 5 9"/></svg><span>The pipe</span></button>
+        <button type="button" data-exp="pulse" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M2 15h7c1.500 0 1.500-4 3-4s1.500 9 3 9 1.500-15 3.500-15S20.500 25 22 25s2-14 3.500-14 1.500 7 3 7 1.500-3 3-3H38"/></svg><span>A pulse against light</span></button>
+        <button type="button" data-exp="box" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 5h28v20H6z" stroke-width="3"/><path d="M8 15c4-9 8-9 12 0s8 9 12 0"/></svg><span>A closed box</span></button>
+        <button type="button" data-exp="tunnel" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 26V15C4 1 36 1 36 15v11" stroke-width="2.4"/><path d="M13 24v-5l2-5h10l2 5v5zM13 19h14"/><path d="M15 24v2.500M25 24v2.500"/></svg><span>A road tunnel</span></button>
+      </div>
+
+      <div class="board">
+        <figure class="view" id="picture">
+          <div class="space"><canvas id="space" tabindex="0" role="img" aria-label="The wave in the pipe. Drag the white handle, or use the arrow keys."></canvas></div>
+          <div class="under">
+            <div class="quick look" role="group" aria-label="Look from" data-in="pipe tunnel"><span>Look from</span> <button type="button" data-view="above">above</button> <button type="button" data-view="angle">an angle</button> <button type="button" data-view="end">the end</button></div>
+            <div class="quick look" role="group" aria-label="What the picture shows" data-in="pulse"><span>Show</span> <button type="button" data-close="0">the whole metre</button> <button type="button" data-close="1">run along</button></div>
+            <div class="keys">
+              <button type="button" class="k-rays" id="key-rays" aria-pressed="false"><span data-in="pipe tunnel">zigzag</span><span data-in="cross">the two waves</span></button>
+              <button type="button" class="k-other" id="key-H" aria-pressed="false"><i class="tex" data-tex="H"></i></button>
+              <button type="button" class="k-crest" id="key-crest" aria-pressed="false">mark a crest</button>
+            </div>
+          </div>
+          <p class="note" id="space-note" aria-live="polite"></p>
+        </figure>
+        <figure class="view of-height of-curve">
+          <figcaption><h2 id="graph-name">Graph</h2><span class="quick" role="group" aria-label="What the graph shows"><button type="button" data-tab="along">along the pipe</button> <button type="button" data-tab="modes">modes</button> <button type="button" data-tab="speeds">speeds</button> <button type="button" data-tab="tuning">against frequency</button> <button type="button" data-tab="lengths">against length</button></span><button type="button" class="hear" id="more-tabs" hidden>More graphs</button><button type="button" class="hear" id="hear-all" hidden>Show the whole curve</button></figcaption>
+          <canvas id="curve" role="img" aria-label="Graph for this experiment"></canvas>
+        </figure>
+        <div class="set">
+          <section class="of-main">
+            <h2><span data-in="cross">The two waves</span><span data-in="pipe tunnel">The wave</span><span data-in="pulse">The pulse</span><span data-in="box">The box</span></h2>
+            <div class="quick" id="of-sheet" data-in="cross" role="group" aria-label="Sheet of metal"><span>Metal sheet</span> <button type="button" data-sheet="none">none</button> <button type="button" data-sheet="line">on a zero line</button></div>
+            <div class="knobs" data-in="cross"><div class="k-xs" id="k-xs"><label for="xs">Place of the sheet</label><span class="val"><i class="tex" data-tex="x"></i><input id="xs" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="xs-r" min="-10" max="36" step="0.1" aria-label="Place of the sheet of metal, in mm"></div>
+</div>
+            <div class="knobs">
+              <div class="k-th" id="k-th" data-in="cross"><label for="th">Angle to the z axis</label><span class="val"><i class="tex" data-tex="\theta'"></i><input id="th" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="th-r" min="10" max="85" step="1" aria-label="Angle of both waves to the z axis, in degrees"></div>
+              <div class="k-f" id="k-f" data-in="cross pipe"><label for="f">Frequency</label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>GHz</em></span><input type="range" id="f-r" min="2" max="20" step="0.1" aria-label="Frequency in GHz"></div>
+              <div class="k-fp" id="k-fp" data-in="pulse"><label for="fp">Frequency</label><span class="val"><i class="tex" data-tex="f"></i><input id="fp" inputmode="decimal" autocomplete="off"><em>GHz</em></span><input type="range" id="fp-r" min="7" max="16" step="0.1" aria-label="Frequency of the pulse, in GHz"></div>
+              <div class="k-w" id="k-w" data-in="pulse"><label for="w">Length of the pulse</label><span class="val"><i class="tex" data-tex=""></i><input id="w" inputmode="decimal" autocomplete="off"><em>ns</em></span><input type="range" id="w-r" min="1" max="3" step="0.5" aria-label="Length of the pulse at half its power, in nanoseconds"></div>
+              <div class="k-fb" id="k-fb" data-in="box"><label for="fb">Frequency</label><span class="val"><i class="tex" data-tex="f"></i><input id="fb" inputmode="decimal" autocomplete="off"><em>GHz</em></span><input type="range" id="fb-r" min="5" max="20" step="0.05" aria-label="Frequency of the antenna in the box, in GHz"></div>
+              <div class="k-d" id="k-d" data-in="box"><label for="d">Length of the box</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="d-r" min="10" max="60" step="0.1" aria-label="Length of the box, in mm"></div>
+              <div class="k-fm" id="k-fm" data-in="tunnel"><label for="fm">Frequency</label><span class="val"><i class="tex" data-tex="f"></i><input id="fm" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="fm-r" min="1" max="120" step="1" aria-label="Frequency in MHz"></div>
+            </div>
+            <div class="quick" data-in="pipe" role="group" aria-label="Frequency in GHz"><button type="button" data-f="5">5</button> <button type="button" class="later" data-f="7">7</button> <button type="button" data-f="10">10</button> <button type="button" class="later" data-f="12">12</button> <button type="button" class="later" data-f="14">14</button> <span>GHz</span></div>
+            <p class="ask" id="ask" hidden>At 10 GHz, a wave is 30 mm long, and at 5 GHz, 60 mm. Which one gets through this pipe? Make a guess, and then press both.</p>
+            <div class="quick" data-in="pulse" role="group" aria-label="Frequency in GHz"><button type="button" data-fp="7">7</button> <button type="button" data-fp="8">8</button> <button type="button" data-fp="10">10</button> <button type="button" data-fp="14">14</button> <span>GHz</span></div>
+            <div class="quick" data-in="tunnel" role="group" aria-label="Radio station"><button type="button" data-fm="1">AM, 1 MHz</button> <button type="button" data-fm="100">FM, 100 MHz</button></div>
+          </section>
+          <section class="of-reads">
+            <h2>What the lab reads</h2>
+            <table class="reads" id="reads"><tbody></tbody></table>
+            <p class="veil" id="veil" hidden>First your prediction, in the task. <button type="button" id="unveil">Show me anyway</button></p>
+            <div class="knobs yours" data-in="tunnel"><div class="k-zt" id="k-zt"><label for="zt">The car</label><span class="val"><i class="tex" data-tex="z"></i><input id="zt" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="zt-r" min="0" max="50" step="0.5" aria-label="Place of the car in the tunnel, in m"></div>
+</div>
+            <button type="button" class="open-eq" id="more-reads" hidden>Crests and speeds, too</button>
+            <button type="button" class="open-eq" id="open-eq" aria-expanded="false" aria-controls="paper">Show all readings, and the equations</button>
+          </section>
+          <figure class="view of-tri" id="of-tri">
+            <figcaption><h2>The triangle</h2></figcaption>
+            <canvas id="tri" role="img" aria-label="A right triangle: k along the ray, its part across the pipe, and its part along the pipe"></canvas>
+          </figure>
+          <details class="of-size" id="of-size" data-in="pipe box">
+            <summary>The pipe: size and filling</summary>
+            <div class="knobs">
+              <div class="k-a" id="k-a"><label for="a">Width</label><span class="val"><i class="tex" data-tex="a"></i><input id="a" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="a-r" min="10" max="70" step="0.5" aria-label="Width of the pipe, in mm"></div>
+              <div class="k-b" id="k-b"><label for="b">Height</label><span class="val"><i class="tex" data-tex="b"></i><input id="b" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="b-r" min="5" max="35" step="0.5" aria-label="Height of the pipe, in mm"></div>
+              <div class="k-er" id="k-er"><label for="er">Filling</label><span class="val"><i class="tex" data-tex="\varepsilon_r"></i><input id="er" inputmode="decimal" autocomplete="off"><em></em></span><input type="range" id="er-r" min="1" max="10" step="0.25" aria-label="Relative permittivity of the filling"></div>
+            </div>
+            <div class="quick"><button type="button" data-er="1">Air</button> <button type="button" data-er="2.25">Plastic</button> <button type="button" id="book">The lecture’s size</button></div>
+          </details>
+          <details class="of-modes" id="of-modes" data-in="pipe box">
+            <summary>Other modes (patterns that fit)</summary>
+            <div class="quick" role="group" aria-label="Mode"><button type="button" data-mode="TE10">TE₁₀</button> <button type="button" data-mode="TE20">TE₂₀</button> <button type="button" data-mode="TE01">TE₀₁</button> <button type="button" data-mode="TE11">TE₁₁</button> <button type="button" data-mode="TM11" id="tm">TM₁₁</button></div>
+            <p class="small">First number: half waves across the width. Second: half waves across the height. TE means transverse electric: E lies only across the pipe. TM means transverse magnetic: H lies only across. The mode with the lowest cutoff is called the dominant mode. The lab sends in one mode at a time.</p>
+          </details>
+          <details class="of-probe" id="of-probe" data-in="pipe">
+            <summary>Your probe</summary>
+            <div class="knobs yours"><div class="k-z" id="k-z"><label for="z">Place</label><span class="val"><i class="tex" data-tex="z"></i><input id="z" inputmode="decimal" autocomplete="off"><em>mm</em></span><input type="range" id="z-r" min="0" max="100" step="1" aria-label="Place of your probe along the pipe, in mm"></div>
+</div>
+          </details>
+        </div>
+      </div>
+
+      <div class="side" id="paper">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="more-eq"><summary id="more-name">All equations</summary><ol id="other-equations"></ol></details>
+        <p class="small">★ the ones to remember. A tick means that the lab and the equation agree within 0.2%, and for a pulse within 1%. (27.2) is equation 2 of lecture 27, as on its cheat sheet. <span class="tex" data-tex="c=3\times10^8\;\text{m/s}"></span>, and the metal has no loss.</p>
+      </section>
+      <details class="how" id="how">
+        <summary>How to tell what a pipe does</summary>
+        <ol>
+          <li>Find the cutoff: the frequency at which half a wavelength is as wide as the pipe. For the lecture’s pipe, that’s 6.56 GHz.</li>
+          <li>Are you below it? Then nothing runs. The field fades, and the pipe sends the wave back.</li>
+          <li>Are you above it? Then the wave zigzags. Far above, it’s flat, and close to the cutoff, it’s steep.</li>
+          <li>Are you above the next cutoff too? Then more than one mode gets through.</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th>the lecture’s pipe</th><th>5 GHz</th><th>7 GHz</th><th>10 GHz</th></tr></thead>
+          <tbody>
+            <tr><th>angle of the zigzag</th><td>none</td><td>70°</td><td>41°</td></tr>
+            <tr><th>speed of the crests</th><td>none</td><td>2.87 c</td><td>1.33 c</td></tr>
+            <tr><th>speed of a signal</th><td>none</td><td>0.35 c</td><td>0.755 c</td></tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Play</button>
+        <button type="button" class="step" id="left" aria-label="A little earlier">‹</button>
+        <label class="scrub"><span class="sr">Time</span><input type="range" id="clock" min="0" max="360" step="1"></label>
+        <button type="button" class="step" id="right" aria-label="A little later">›</button>
+        <output id="clock-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"exp":"pipe","f":8,"cover":"prgtq","rows":"open,here","see":"strip,quiet","eq":"C","use":"[data-f]"}' data-guess="Both of them|Only 10 GHz|Only 5 GHz|None of them" data-right="1" data-why="That’s so for two wires, or in open space. But here, E has to be zero on both side walls, and a wave that’s too long can’t manage that.||Long waves do get around corners more easily. But in a pipe, a wave has to fit between the walls.|A whole wave is wider than the pipe, that’s true. But half a wave is enough: 15 mm." data-group="What gets through?">
+        <h3>Only the shorter one</h3>
+        <p class="q"><span class="ask">Two waves come to the same empty pipe, 22.86 mm wide. At 10 GHz, a wave is 30 mm long, and at 5 GHz, it’s 60 mm long. Predict: which one gets through?</span> <span class="then">Then press “5” and “10”.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Only 10 GHz. Half a wave has to fit between the side walls: 15 mm does, and 30 mm doesn’t. <span class="more">At 10 GHz, E is as strong at your probe as at the entrance. At 5 GHz, the field only pushes a little way in: after 60 mm, less than 1/200 of it is left. But 15 mm is less than the width of the pipe, too. So how can it reach from wall to wall? Tasks 3 and 4 show it.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: two microwaves, one empty pipe</p>
+      </li>
+      <li data-task='{"exp":"pipe","f":5,"z":100,"cover":"rq","rows":"depth,here,power","see":"","eq":"F,C","use":"[data-f]"}' data-guess="It heats the walls|It runs on, only weaker|It comes back out at the entrance" data-right="2" data-why="The walls of this pipe take nothing at all. And to feed the heat, power would have to flow into the pipe. The lab reads none.|A wave that runs would have crests that move. Here, E swells and sinks everywhere at the same moment.|">
+        <h3>Where does the power go?</h3>
+        <p class="q"><span class="ask">At 5 GHz, the wave dies out in the pipe. At your probe, 100 mm in, only 1/7300 of the field is left. The pipe is empty, and its metal takes nothing. Predict: where does the power go?</span> <span class="then">Then compare “5” with “10”.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It comes back out. “Power along the pipe” says none: E and H are a quarter of a cycle apart, so over a whole cycle, nothing flows down the pipe. <span class="more">In each cycle, the field takes a little energy from the entrance and gives it back. After each 11.2 mm, only 37% of E is left. Such a field is called evanescent. It fades, but it doesn’t heat anything. At 10 GHz, E and H are in step, and all of the power gets through.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: below cutoff: why the field fades</p>
+      </li>
+      <li data-task='{"exp":"cross","keys":"rays","eq":"Z","use":"[data-sheet=line]"}' data-guess="They vanish|They get weaker|Nothing changes" data-right="2" data-why="The metal takes nothing away here. It sends each wave back, and the wave that comes back is the other one of the two.|The metal only pushes back where E runs along it. On this line, that E is already zero.|" data-group="Two waves that cross">
+        <h3>A sheet of metal</h3>
+        <p class="q"><span class="ask">Two equal waves cross in open space. Along the coral lines, a crest of one always meets a trough of the other, so E is zero there at every moment. Now you slide in a thin sheet of metal, exactly along one of these lines. Predict: what happens to the waves beside it?</span> <span class="then">Then press “on a zero line”.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Nothing changes. Along metal, E has to be zero, and here it already was. <span class="more">The wave that hits the sheet from below bounces off, and what comes back is exactly the other wave. At the metal, its crest comes back as a trough. Now drag the sheet away from its line. The pattern has to move, until one of its zero lines lies on the metal again.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: slide in a sheet of metal</p>
+      </li>
+      <li data-task='{"exp":"cross","th":60,"walls":1,"keys":"rays","eq":"Z","use":"#th"}' data-guess="Flatter, more along the walls|Steeper, more across|No angle can do it" data-right="0" data-why="|Steeper waves bring the zero lines closer together. At 90°, they’re only half a wavelength apart: 15 mm.|Half a wave is only 15 mm, that’s true. But a tilted wave is stretched, straight across the pipe.">
+        <h3>Make it fit between two walls</h3>
+        <p class="q"><span class="ask">The two grey walls are 22.86 mm apart, and half a wavelength is only 15 mm. At θ′ = 60°, the zero lines are 17.3 mm apart, so only one wall lies on one. Predict: how do the waves have to run, so that both walls lie on a zero line?</span> <span class="then">Then turn θ′ until it fits.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Flatter, at 41°. Straight across the walls, a tilted wave is stretched: 15 mm ÷ sin 41° = 22.9 mm. <span class="more">Now nothing changes if both walls are made of metal, and you can throw away everything outside. What’s left is a wave that zigzags between two walls. The next task shows it in the pipe.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: how can a 15 mm half wave fill 23 mm?</p>
+      </li>
+      <li data-task='{"exp":"pipe","keys":"rays","rows":"open,angle","see":"tri,strip","eq":"A,C","use":"[data-f]"}' data-guess="It gets flatter|It stays the same|It gets steeper" data-right="0" data-why="|The walls stay where they are, but the wave gets shorter. So the old angle doesn’t fit any more.|A steeper wave is stretched less across the pipe. But the wave is shorter now, so it needs more stretching." data-group="The pipe">
+        <h3>Turn the frequency up</h3>
+        <p class="q"><span class="ask">At 10 GHz, the wave zigzags through the pipe at 41°. Now you turn the frequency up to 12 GHz, so the wave gets shorter. Predict: what does the zigzag do?</span> <span class="then">Then press “12”.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It gets flatter: 33°. The shorter wave needs more stretching to fit between the same two walls. <span class="more">You see it in the triangle: k gets longer, but the side across stays at π/a = 137 rad/m. Now go the other way, to 7 GHz. The wave gets longer, k gets shorter, and the triangle has to stand up: 70°. At 6.56 GHz, it stands straight, and the wave only bounces from wall to wall. That’s the cutoff frequency of this pipe.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: half a wave has to fit</p>
+      </li>
+      <li data-task='{"exp":"pipe","f":5,"open":"size","rows":"open,depth,angle,count","see":"","eq":"C,A","use":"#a"}' data-guess="30 mm|46 mm, twice as wide as now|60 mm" data-right="0" data-why="|That works, and the wave would run just like 10 GHz does now. But at 10 GHz, this pipe is wider than it has to be: half a wave is only 15 mm.|That’s wide enough, but it’s more than you need. Half a wave has to fit, not a whole one.">
+        <h3>Build a pipe for Wi-Fi</h3>
+        <p class="q"><span class="ask">Wi-Fi at 5 GHz has a wavelength of 60 mm, and it doesn’t get through this pipe, which is 22.86 mm wide. So build a wider one. Predict: how wide does it have to be, at least?</span> <span class="then">Then move the width <i>a</i> until the wave runs.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">30 mm: half a wavelength. At exactly 30 mm, the wave is still right at its cutoff, so build it a little wider. <span class="more">With 40 mm, the cutoff is 3.75 GHz, and the wave runs at 48.6°. But don’t go over 60 mm: then a second mode gets through as well. There’s another way: press “The lecture’s size” and “Plastic”. In the plastic, the wave is 1.5 times shorter, so the cutoff goes down from 6.56 to 4.37 GHz, and 5 GHz gets through.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: the cutoff frequency</p>
+      </li>
+      <li data-task='{"exp":"pipe","keys":"H","cover":"hq","rows":"angle","see":"inset","eq":"A","use":"#key-rays"}' data-guess="No: H is always at right angles to the way a wave runs|Yes, near the side walls|Yes, in the middle of the pipe" data-right="1" data-why="That’s true for each of the two plane waves. But their paths are slanted, so their H is slanted too.||In the middle, the parts of the two waves along the pipe cancel, and only the part across is left.">
+        <h3>Can H point along the pipe?</h3>
+        <p class="q"><span class="ask">The wave runs along the pipe, and E points straight up, at right angles to it. In open space, H would lie at right angles to the path as well. Predict: does H have a part along the pipe?</span> <span class="then">Then look at the teal arrows, and press “zigzag”.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Yes, near the side walls. The wave is made of two slanted waves. H lies along their crests, so it’s slanted too. <span class="more">Beside the walls, the parts along the pipe add up, and the parts across cancel. In the middle, it’s the other way round. So the lines of H close in flat loops. E lies only across the pipe, and that’s why this mode is called transverse electric, or TE. In a TM mode, it’s H that lies only across.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: the magnetic field, and why it is called TE</p>
+      </li>
+      <li data-task='{"exp":"pipe","f":8,"a":40,"b":20,"cover":"rgq","tab":"modes","open":"modes","rows":"count,angle","see":"inset","eq":"C,A","use":"[data-mode]"}' data-guess="One|Two|Three" data-right="2" data-why="Half a wave is 18.75 mm. That leaves room for more than one pattern.|Two halves fit side by side, that’s right. But one half also fits between floor and ceiling: 18.75 mm into 20 mm.|">
+        <h3>More than one way to fit</h3>
+        <p class="q"><span class="ask">A pattern that fits into the pipe is called a mode. A wave can also fit with two halves side by side, or with a half between floor and ceiling. This pipe is larger: 40 mm wide and 20 mm high. At 8 GHz, a wave is 37.5 mm long. Predict: how many modes get through?</span> <span class="then">Then press “TE₂₀” and “TE₀₁”.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Three: TE₁₀, TE₂₀ and TE₀₁. Two halves need 37.5 mm of the width, and one half needs 18.75 mm of the height. <span class="more">More modes aren’t good news: TE₁₀ zigzags at 28°, and TE₂₀ at 70°. So one arrives before the other, and a signal gets smeared. That’s why one stays where only the lowest mode gets through, the dominant mode. Here, that’s between 3.75 and 7.5 GHz. In the lecture’s pipe, it’s between 6.56 and 13.12 GHz. To see it, open “The pipe: size and filling”, and press “The lecture’s size” and “14”: two modes get through.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: how many modes at 14 GHz?</p>
+      </li>
+      <li data-task='{"exp":"pipe","cover":"prgtq","rows":"open,crest,up","see":"strip","eq":"B,V"}' data-guess="Shorter than 30 mm|30 mm|Longer than 30 mm" data-right="2" data-why="That would need a slower wave, as in glass or plastic. This pipe is empty.|That’s the distance along the wave’s own path. But this path is slanted, and you measure along the pipe.|" data-group="Crests and signals">
+        <h3>From crest to crest</h3>
+        <p class="q"><span class="ask">At 10 GHz, it’s 30 mm from crest to crest in open space. Now the same wave runs through the empty pipe. Predict: how far is it from crest to crest, measured along the pipe?</span> <span class="then">Then compare the pipe with the strip above it.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Longer: 39.8 mm. The crests lie slanted, and along the wall, a slanted pattern is stretched. <span class="more">Still, 10 000 million crests come by each second. So they run at 3.98 × 10⁸ m/s, 1.33 times as fast as light! But nothing real runs that fast. It’s only the place where a crest touches the wall, like a long wave that meets the beach at a small angle.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: crests that outrun light</p>
+      </li>
+      <li data-task='{"exp":"pulse","cover":"crq","rows":"light,arrive,wide","eq":"T,L"}' data-guess="Earlier|Together with it|Later" data-right="2" data-why="The crests do outrun light. But a crest carries no news. News is a change, like the start of a pulse.|That would be so in a cable with nothing but air inside. In the pipe, the wave has to zigzag.|">
+        <h3>A pulse against light</h3>
+        <p class="q"><span class="ask">The crests in the pipe run at 1.33 times the speed of light. Now send a pulse of 1 ns through 1 m of pipe, and a flash of light beside it. Both start at the same moment. Predict: when does the pulse arrive?</span> <span class="then">Then watch the race.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Later: after 4.4 ns, and the light after 3.3 ns. The pulse goes along the slanted path, and that’s 1.33 m long. <span class="more">The wave runs at the speed of light, but only 75.5% of that takes it down the pipe. So no news outruns light. Try it at 7 GHz too, where the zigzag is much steeper. The crests run even faster, but the pulse is slower: the equation gives 9.6 ns, as in the lecture. This pulse is so short that it spreads from 1 to 3.4 ns on its way, because each frequency in it has its own speed. That’s called dispersion. And it’s strongest a little earlier, after 8.8 ns.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: the signal is slower</p>
+      </li>
+      <li data-task='{"exp":"pulse","fp":8,"near":1,"slow":0.3,"keys":"crest","cover":"crq","rows":"arrive,crest","eq":"V,T"}' data-guess="It stays in the middle|It falls back to the tail|It runs to the front, and dies" data-right="2" data-why="Then crest and pulse would have the same speed. Here, the crests run at 1.75 times the speed of light, and the pulse at 0.57 times.|Then the crest would be the slower one. It’s the other way round.|">
+        <h3>Follow one crest</h3>
+        <p class="q"><span class="ask">The picture runs along with a pulse, at 8 GHz. The orange dot sits on one of its crests, at the tail. Predict: what does this crest do, while the pulse runs down the pipe?</span> <span class="then">Then follow the dot.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It runs through the pulse, and dies at the front. The crest is faster than the pulse that carries it. <span class="more">So it never gets ahead of the news. A pulse is a sum of many steady waves. At its front, they’re out of step and cancel, so a crest that gets there shrinks to nothing. At the tail, new crests are born all the time.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: why the crests die at the front</p>
+      </li>
+      <li data-task='{"exp":"box","fb":10,"d":12,"tab":"lengths","rows":"loud,d","see":"","eq":"D,N","use":"#reads"}' data-guess="15 mm|19.9 mm|22.9 mm" data-right="1" data-why="That’s half a wavelength in open space. But along the pipe, the crests are further apart: 39.8 mm.||That’s the width of the pipe. Along the pipe, the wave has a length of its own." data-group="A closed box, and a tunnel">
+        <h3>Make the box ring</h3>
+        <p class="q"><span class="ask">Now both ends of the pipe are closed, and an antenna hums inside at 10 GHz. The box is 12 mm long, and hardly anything builds up. Along the pipe, this wave has 39.8 mm from crest to crest. Predict: at which length does the box ring?</span> <span class="then">Then drag the end wall to the right.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">19.9 mm: half of 39.8 mm. The wave needs a zero on both end walls, and its zeros are half a wave apart. <span class="more">Now E is 23 times as strong as the same antenna makes it in a pipe without end walls. How many times depends on the losses, and the lab has chosen those. Go on dragging: it rings again at 39.8 and at 59.6 mm, with two and three half waves. A closed box only rings at certain frequencies, like a bell. Set it back to 19.9 mm and tune: the next note of this mode is at 16.4 GHz. Your microwave oven is a big box, and there, several notes lie close together.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: close the ends: a box that rings</p>
+      </li>
+      <li data-task='{"exp":"tunnel","fm":1,"zt":5,"cover":"prgtq","rows":"open,depth,here,power","see":"","eq":"F,C,A","use":"#space"}' data-guess="After about 15 m|After about 300 m, one wavelength|Never: the metal keeps it in" data-right="0" data-why="|Far below the cutoff, the length of the wave hardly matters any more. It’s the width of the tunnel that counts.|Metal walls only guide a wave that fits between them. Half of this one is 150 m long.">
+        <h3>A car radio in a tunnel</h3>
+        <p class="q"><span class="ask">You drive into a long tunnel, 10 m wide and 5 m high. Take its walls as metal. Your radio plays AM, at 1 MHz, and this wave is 300 m long. Predict: how far in is only 1% of its field left?</span> <span class="then">Then drive the car in, until it reads 1%.</span></p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">After about 15 m, only one and a half times the width of the tunnel. The wave can’t run in here, so it fades: to 37% after each 3.2 m. <span class="more">Far below the cutoff, only the width counts: 10 m ÷ π = 3.2 m. The cutoff itself is 3 × 10⁸ m/s ÷ (2 × 10 m) = 15 MHz. Now press “FM, 100 MHz”. Half of its wave is only 1.5 m, so it zigzags through. AM goes silent, and FM plays on. Real walls are rock and concrete, so FM fades too in a long tunnel. But AM goes first.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-27">27</a>: your turn: a car radio in a tunnel</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>Where the readings come from.</strong> Along the pipe, the lab solves the wave equation on a grid, for your frequency, with a far end that sends nothing back. From this, it reads the crests, their distance and the fading. For the cutoff, it walks from wall to wall in 400 small steps, and tries how strongly E may bend, until it’s zero on both walls. For the speed of a signal, it adds two waves with nearly the same frequency, and measures how fast their slow beat runs. For the angle, it tilts two plane waves until their sum is zero on both walls. And for the power, it adds up E and H at 48 places across the pipe, over a whole cycle. The white sheet compares this with the equations of the lecture. Only the shapes across the pipe and the two curves in “speeds” come from the equations.</p>
+      <p><strong>The pulse</strong> is stepped through 1 m of the same pipe in time, in steps of about 5 ps. It arrives when its field at the far end is strongest. A pulse of 1 ns holds many frequencies, and each has its own speed, so it can only agree with the equation for one frequency within about 1%. Close to the cutoff, it spreads so much that a single speed no longer makes sense, and then the lab gives no tick.</p>
+      <p><strong>Read the picture with care.</strong> Time is slowed down 40 000 million times for the pipe, and 1000 million times for the pulse, or about 3000 million times while you follow one crest. In the tunnel, the clock runs faster for AM, or nothing would seem to move, and the picture shows its first 53 m. In the closed box, full amber is 25 times the field that the same antenna makes in a pipe without end walls, or more. Seen from above, the picture shows a cut at half the height of the pipe. The arrows from the end and in 3D stand for the strength of the field, and H is drawn as large as E in a plane wave, and smaller close to the cutoff and below it, so that it fits.</p>
+      <p><strong>Left out:</strong> losses in the metal, so a wave above the cutoff stays as strong as it is. A real copper pipe of 1 m lets 97.5% of the power through at 10 GHz. The way the wave gets into the pipe is left out too: the lab starts with one finished mode. In the closed box, a little energy gets lost in each swing, or its notes would be endlessly loud. So the “23 times” of Task 12 comes from the loss that the lab has chosen. In a real copper box, the notes are about a hundred times sharper, and the field gets much stronger. The box also has notes from other modes, and the lab tunes one TE mode at a time. Cheat sheet: <a href="../Video_27_Waves_in_a_Box_Guides_and_Cavities_cheat_sheet.pdf">27, waves in a box</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/guide-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/guide-lab.js"></script>
+</body>
+</html>

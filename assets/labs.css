@@ -798,3 +798,423 @@ details p{margin-top:.3em}
   .arrays :is(#waves,#graph){height:226px}
   .arrays .look span{display:none}
 }
+
+/* Lab 12: the charge with its lines, the settings and the probe beside it, and the graph above the equations. E in amber, H in teal, the power in green */
+@media(min-width:1241px){.shake .bench{grid-template-rows:auto auto 1fr}.shake .side{grid-row:1/4}}
+.shake .shapes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.shake .shapes button{flex-direction:row;gap:9px;min-height:50px;padding:5px 6px}
+.shake .shapes svg{flex:none}
+.shake .shapes .full{fill:currentColor}
+.shake .board{grid-template:"chart set" auto / minmax(0,1fr) minmax(270px,34%);gap:12px clamp(18px,2vw,30px)}
+.shake .side .of-height{min-width:0}
+.shake #set-note i{font-family:KaTeX_Math,"Times New Roman",serif;font-size:1.14em}
+.shake #picture{gap:4px}
+.shake #space{height:clamp(290px,calc(100vh - 566px),560px);cursor:crosshair}
+.shake #graph{height:clamp(190px,calc(34vh - 106px),280px)}
+.shake .side{gap:14px}
+.shake figcaption{flex-wrap:wrap;gap:4px 10px;min-height:32px}
+.shake .tabs{gap:6px;align-items:center}
+.shake .tabs button{min-height:32px;padding:3px 10px;font-size:14px;font-weight:650}
+.shake .tabs button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.shake #picture .keys>*{min-height:28px;font-size:14.5px}
+.shake .keys .k-news::before{border-top:2px dashed #e4e6ea}
+.shake .keys .k-a::before{border-color:var(--fwd)}
+.shake .keys .k-H::before{border-color:var(--teal)}
+.shake .keys .k-skin::before{border-top:9px solid #8fd06c}
+.shake .keys .k-lens::before{width:13px;height:13px;border:1.5px solid #f4f4f4;border-radius:3px}
+.shake .keys .k-turn::before{display:none}
+.shake .keys .k-turn[aria-pressed=false]{color:var(--ink);text-decoration:underline}
+.shake #space-note{min-height:2.7em;margin:0;line-height:1.35}
+.shake #of-set[hidden]+section{padding-top:0;border-top:0}
+.shake .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px}
+.shake .top button{min-height:34px;padding:3px 11px;font-size:14px;border-width:1.5px}
+.shake .set .knobs{gap:6px}
+.shake .set .note{margin:0;font-size:14.5px;line-height:1.35}
+.shake .set .knobs>div{grid-template-columns:auto minmax(0,1fr) 66px 52px}
+.shake .set .val input{padding:4px 3px}
+.shake .set .val em{white-space:nowrap;font-size:14.5px}
+.shake .set .val em i{font-family:KaTeX_Math,"Times New Roman",serif;font-size:1.12em}
+.shake .wish{margin:4px 0 0;padding:8px 10px;border:1.5px solid var(--orange);border-radius:8px;font-size:15px;line-height:1.4}
+.shake .wish b{color:var(--orange)}
+.shake .wish .ok{color:var(--teal)}
+.shake .wish .ok::before{content:"✓ "}
+.shake .reads td{white-space:nowrap;padding-left:8px}
+.shake .reads .s td{color:var(--current,#8fd06c);font-weight:800}
+.shake .paper-sheet details{margin-top:8px;border-top:1px solid #c9ccd3}
+.shake .paper-sheet details[hidden]{display:none}
+.shake .paper-sheet summary{padding:6px 0;color:var(--dark);font-weight:700;font-size:15.5px}
+.shake .paper-sheet .fine{border:0;margin-top:2px}
+.shake .paper-sheet .fine summary{font-weight:600;font-size:14.5px;color:#4a4e57}
+.shake .paper-sheet .fine .small{border:0;padding-top:0}
+.shake .paper-sheet ol:empty{display:none}
+.shake .paper-sheet.past li{opacity:.62}
+.shake .paper-sheet.past .chip::after{background:none}
+.shake .how{margin-top:0}
+.shake .how>summary{font-size:18px;font-weight:800;color:var(--ink)}
+.shake .clock[hidden]{display:none}
+.shake .clock small{font-size:14px;font-weight:500;color:var(--soft)}
+.shake .clock output{margin-left:auto}
+.shake .clock .step:disabled{opacity:.35;cursor:default}
+.shake .clock [type=range]:disabled{opacity:.35;cursor:default}
+.shake .clock .main:disabled{background:#3a3c42;border-color:#3a3c42;color:var(--ink);opacity:1;cursor:default}
+@media(max-width:1240px){.shake .side{grid-row:auto}.shake .bench{grid-template-rows:none}}
+@media(max-width:900px){.shake .shapes button{flex-direction:column;gap:3px;min-height:62px}}
+@media(max-width:680px){ /* the picture, its own settings, the graph, and then the probe */
+  .shake .shapes{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .shake .shapes button{padding:4px 1px;font-size:13px}
+  .shake .shapes svg{width:34px;height:26px}
+  .shake .bench{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .shake :is(.board,.side,.set){display:contents!important}
+  .shake :is(#picture,.of-height,.set>section){width:100%;margin:0}
+  .shake #picture{order:1}.shake #of-set{order:2}.shake .of-height{order:3}.shake .of-probe{order:4}.shake .paper-sheet{order:5}.shake .how{order:6}
+  .shake .set>section+section{padding-top:10px}
+  .shake #space{height:280px}
+  .shake #graph{height:190px}
+  .shake .set .knobs>div{grid-template-rows:22px 34px}
+  .shake .set .knobs [type=range]{height:34px}
+  .shake .clock output{font-size:14.5px}
+}
+
+/* ---------- Lab 13: Find the source, find the swirl ---------- */
+.flows .shapes{grid-template-columns:repeat(10,minmax(0,1fr))}
+.flows .shapes button{font-size:14px}
+.flows header p{max-width:none}
+.flows #scene{height:clamp(300px,calc(100vh - 575px),440px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.flows #graph{height:168px;cursor:ew-resize}
+.flows .keys .k-hue::before{border-color:var(--hue)}
+.flows .keys .k-dots::before{width:7px;height:7px;border:0;border-radius:50%;background:#dfe4ec}
+.flows .keys .k-charge::before{border-top-style:dotted}
+.flows .keys .k-out::before{border-color:var(--teal)}
+.flows .keys .k-in::before{border-color:var(--echo)}
+.flows #picture .keys{min-height:34px}
+.flows #picture .note{min-height:2.7em}
+.flows .reads .e td{color:var(--ink);font-size:18px}
+.flows .reads .more td{color:var(--teal)}
+.flows .reads .less td{color:var(--echo)}
+.flows .reads .none td{color:var(--zero,#ea6678)}
+.flows .reads .arrow td{color:#d8a5ee}
+.flows .reads svg{width:15px;height:15px;margin-right:1px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7}
+.flows .reads svg .full{fill:currentColor}
+.flows .of-graph summary{min-height:28px;padding:2px 0;color:var(--ink);font-size:17px;font-weight:800}
+.flows .reads th b{color:var(--ink);font-weight:700}
+.flows .set .knobs>div:not(:has(.tex)) label{grid-column:1/3}
+.flows .of-place{padding-top:4px;border-top:1px solid var(--rule)}
+.flows .of-place .knobs.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:6px}
+.flows .of-place .knobs>div{grid-template-columns:auto minmax(0,1fr) 58px auto}
+.flows .of-place .cut{align-items:center;margin-top:10px}
+.flows .of-place .cut>span{min-width:3.4em;color:var(--soft);font-size:14.5px}
+.flows #dock:empty,.flows #tools-home:empty,.flows .set>section:not(:has(*)){display:none}
+.flows #dock{display:grid;gap:10px}
+.flows #dock .quick button{min-height:38px;font-size:14px}
+.flows #dock .quick button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.flows :is(#own,#pond){display:grid;gap:8px}
+.flows :is(#own,#pond)[hidden]{display:none}
+.flows :is(#own,#pond) h2{margin:0;font-size:17px}
+.flows .six-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+.flows .six-grid small{align-self:end;font-size:13.5px;line-height:1.2;color:var(--soft);text-align:center}
+.flows .six{display:grid;grid-template-columns:1fr 1fr}
+.flows .six .tex{grid-area:1/1/2/3;padding:2px 0;font-size:15px;text-align:center}
+.flows .six input{grid-area:2/1/3/3;width:100%;min-width:0;height:34px;padding:0 2px;border:1.5px solid #777b85;border-radius:8px 8px 0 0;background:none;color:var(--ink);font:700 16px/1 inherit;font-family:inherit;text-align:center}
+.flows .six button{min-height:30px;padding:0;justify-content:center;font-size:17px;border:1.5px solid #777b85;border-top:0}
+.flows .six button:first-of-type{border-radius:0 0 0 8px;border-right:0}
+.flows .six button:last-of-type{border-radius:0 0 8px 0}
+.flows .is{margin:0;max-width:none;font-size:14.5px;line-height:1.35;color:var(--soft)}
+.flows #pond-is{min-height:2.7em}
+.flows .aim{padding:7px 10px;border:1.5px solid #777b85;border-radius:8px;color:var(--ink)}
+.flows .aim.done{border-color:var(--teal);color:var(--teal)}
+.flows #task-guess sub{align-self:center;margin-top:.75em;font-size:.72em;line-height:1}
+.flows #harder[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.flows .clock output{min-width:12.5em}
+@media(max-width:1340px){.flows .shapes button{font-size:13px}}
+@media(max-width:900px){.flows .shapes button{font-size:14px}.flows .shapes{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:680px){
+  .flows .shapes{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .flows .shapes button{font-size:13px;min-height:62px;padding:4px 1px}
+  .flows .shapes svg{width:32px;height:24px}
+  .flows #scene{height:300px}
+  .flows #graph{height:190px}
+  .flows .six button{min-height:38px}
+  .flows .six input{font-size:16px}
+  .flows #dock{padding:6px 0 8px}
+  .flows.on-plate #scene{height:215px}
+  .flows.on-own #scene{height:232px}
+  .flows #own h2{display:none}
+  .flows .clock output{min-width:0}
+}
+@media(max-width:360px){.flows .ln .katex{font-size:.8em}}
+
+/* Lab 14: waves in a pipe. The five experiments, the picture with the settings beside it, and one graph */
+.pipe .shapes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pipe .shapes button{flex-direction:row;gap:8px;min-height:50px;padding:5px 8px}
+.pipe .shapes svg{flex:none;width:36px}
+.pipe .board{gap:8px clamp(18px,2vw,30px)}
+@media(min-width:1241px){.pipe .bench{grid-template-columns:minmax(0,1.86fr) minmax(430px,1fr)}.pipe .board{grid-template-columns:minmax(0,1fr) minmax(276px,34%)}}
+.pipe #space{height:292px;cursor:default}
+.pipe #curve{height:206px;cursor:ew-resize}
+.pipe #tri{height:150px}
+.pipe #picture{gap:4px}
+.pipe .under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:34px}
+.pipe .look{gap:5px}
+.pipe .look button{min-height:34px;padding:3px 9px}
+.pipe :is(.look,.of-curve) button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.pipe #picture .keys>*{min-height:30px}
+.pipe .k-rays::before{border-color:#ffc778}
+.pipe .k-crest::before{border-color:#ff8f4d}
+.pipe figcaption{min-height:34px}
+.pipe .of-curve figcaption{justify-content:flex-start;gap:4px 14px}
+.pipe .of-curve h2{font-size:17px}
+.pipe .of-curve button{min-height:34px;padding:4px 10px;font-size:14px}
+.pipe .board .set{gap:8px}
+.pipe .set section{gap:5px}
+.pipe .set .of-tri{gap:0}
+.pipe .set .of-tri figcaption{min-height:0}
+.pipe .set .knobs{gap:5px}
+.pipe .set .knobs [type=range]{height:23px}
+.pipe .set .knobs>div{grid-template-rows:20px auto}
+.pipe .set .val input{height:36px}
+.pipe .set .quick{align-items:center}
+.pipe .set .quick>span{color:var(--soft);font-size:14.5px}
+.pipe .reads .zero td{color:#ff8090;font-size:17px;font-weight:800}
+.pipe .reads .orchid td{color:#f2a0dc;font-size:17px;font-weight:800}
+.pipe .reads :is(th,td){padding:2px 0}
+.pipe .set .yours>div{grid-template:auto/auto minmax(0,1fr) 62px 28px}
+.pipe .set .yours label{grid-area:1/1}
+.pipe .set .yours .tex{display:none}
+.pipe .set .yours [type=range]{grid-area:1/2}
+.pipe .set .yours .val input{grid-area:1/3;height:34px}
+.pipe .set .yours .val em{grid-area:1/4}
+.pipe .set details{margin:0;padding-top:6px;border-top:1px solid var(--rule)}
+.pipe .set details[open]{display:grid;gap:8px;padding-bottom:4px}
+.pipe .set details>*+*{margin-top:6px}
+.pipe .set summary{min-height:30px;font-size:15.5px;font-weight:700}
+.pipe .set .small{margin:2px 0 0;color:var(--soft);font-size:14px;line-height:1.35}
+.pipe .paper-sheet details{margin:0;border-top:1px solid #c3c6cc}
+.pipe .paper-sheet summary{padding:8px 0 6px;color:#7a3f00;font-weight:750}
+.pipe .paper-sheet .small{margin-top:4px}
+.pipe .set p.ask{margin:4px 0 2px;color:var(--ink,#f4f4f4);font-size:18px;line-height:1.3;font-weight:700}
+.pipe .open-eq{justify-self:start;min-height:36px;margin-top:6px;padding:4px 12px;font-size:15px;background:none}
+.pipe.alone .side{display:none}
+.pipe .how{margin:0}
+.pipe .how summary{font-size:17px;font-weight:800}
+.pipe[data-first=size] .of-size,.pipe[data-first=modes] .of-modes{order:-1;border-top:0;padding-top:0}
+.pipe:is([data-first=size],[data-first=modes]) .of-main{border-top:1px solid var(--rule);padding-top:8px}
+.pipe #go:disabled{opacity:.75}
+@media(min-width:1241px){.pipe.alone .bench{grid-template-columns:minmax(0,1fr)}.pipe.alone .board{grid-template-columns:minmax(0,1fr) minmax(330px,30%)}.pipe.alone #space{height:330px}}
+@media(max-width:900px){.pipe .shapes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1241px) and (max-width:1420px){.pipe .shapes button{gap:5px;padding:5px;font-size:14px}.pipe .shapes svg{width:30px}}
+@media(max-width:680px){
+  .pipe .shapes{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pipe .shapes button{grid-column:span 2;flex-direction:column;gap:3px;min-height:62px;padding:5px 2px}
+  .pipe .shapes button:nth-child(n+4){grid-column:span 3}
+  .pipe #space{height:240px}
+  .pipe .board{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .pipe .board .set{display:contents}
+  .pipe #picture{order:0}
+  .pipe .set>.of-main{order:1}
+  .pipe .set>:is(section,figure){order:2}
+  .pipe .set>.of-main{order:1}
+  .pipe .board .of-curve{order:3}
+  .pipe .set>details{order:4}
+  .pipe[data-first=size] .set>.of-size,.pipe[data-first=modes] .set>.of-modes{order:0}
+  .pipe .look>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pipe #curve{height:220px}
+  .pipe .task:not(.shut):has(.guess [aria-pressed=true]) .q .ask,.pipe .task:not(.shut):has(.guess [aria-pressed=true]) #task-q .ask{display:none}
+  .pipe .set .yours>div{grid-template:auto/auto minmax(0,1fr) 62px 28px}
+}
+@media (max-width:370px){.pipe #equations .tex,.pipe #other-equations .tex{font-size:.86em}}
+
+/* Lab 15: the drawing above the landscape of its voltage, and the settings, the tools and the readings beside them */
+.draw .shapes{grid-template-columns:repeat(7,minmax(0,1fr))}
+.draw .shapes button{min-height:62px;padding:4px 2px}
+@media(min-width:1241px){.draw .bench{grid-template-columns:minmax(0,1.86fr) minmax(430px,1fr)}}
+.draw .board{gap:8px clamp(18px,2vw,30px)}
+@media(min-width:1241px){.draw .board{grid-template-columns:minmax(0,1fr) minmax(300px,39%)}}
+.draw #field{aspect-ratio:3/2;height:auto;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.draw #field:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.draw #graph{height:120px;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.draw .note{font-size:14.5px;line-height:1.3}
+.draw #scene-note{min-height:1.3em}
+.draw .keys{gap:0 13px}
+.draw .keys>*{min-height:30px}
+.draw .keys>::before{width:15px}
+.draw .k-thin::before{border-top-width:1.5px}
+.draw .k-sign::before{content:"+ −";width:auto;height:auto;border:0;font-weight:800;line-height:1}
+.draw .k-glow::before{height:10px;border:0;background:var(--amber);opacity:.7}
+.draw header p{max-width:58ch}
+.draw .set{gap:9px}
+.draw .set .knobs{gap:3px}
+.draw .set .knobs>div{grid-template-rows:18px 21px}
+.draw .set .knobs [type=range]{height:21px}
+.draw .set .val input{height:32px;padding:3px;font-size:15.5px}
+.draw .set :is(section,details)+:is(section,details){padding-top:8px}
+.draw:not(.own) #tools{order:2}
+.draw .aim{order:3}
+@media(min-width:681px){.draw.own #tools{order:-2;padding-top:0;border-top:0}.draw.own .of-numbers{order:-1}.draw.own .of-knobs{padding-top:8px;border-top:1px solid var(--rule)}}
+.draw .set .quick{align-items:center;gap:5px}
+.draw .set .quick button{min-height:34px;padding:4px 8px}
+.draw .choice>span{width:100%;font-size:14.5px;color:var(--soft)}
+.draw .choice .brk{height:0}
+.draw .is{margin:0;font-size:14.5px;line-height:1.3;color:var(--soft)}
+.draw .set details{margin:0;padding-top:8px;border-top:1px solid var(--rule)}
+.draw .set details .quick{margin-top:6px}
+.draw .set summary{min-height:28px;padding:2px 0;font-weight:700}
+.draw #sizes{color:var(--soft);font-size:14.5px}
+.draw #undo{margin-left:auto}
+.draw .kit button{white-space:nowrap}
+.draw .kit b{margin-right:4px}
+.draw .reads thead td{color:var(--soft);font-size:14px;font-weight:500}
+.draw .reads thead th{padding:0}
+.draw .reads .old{color:var(--soft);font-weight:500;font-size:14.5px;padding-right:12px}
+.draw:not(.compared) .reads .old{visibility:hidden}
+.draw .reads .u{width:3.1em;padding-left:6px;text-align:left;color:var(--soft);font-size:14px;font-weight:500}
+.draw .reads .c td{color:#86b6ff;font-size:17.5px;font-weight:800}
+.draw .reads tr :is(.old,.u){color:var(--soft)!important;font-weight:500!important;font-size:14.5px!important}
+.draw .reads thead th{color:var(--soft);font-size:14px;font-weight:500}
+.draw .reads .paid :is(th,td){padding-top:0;padding-bottom:1px}
+.draw .reads :is(.paid,.sides) th{padding-left:14px}
+.draw .reads .paid td{font-size:15px;font-weight:650}
+.draw .reads .sides td{color:var(--amber);font-size:15px;font-weight:650}
+.draw.settling .reads td{opacity:.55}
+.draw .of-numbers #at-ring{padding-top:4px;border-top:0}
+.draw #at-ring summary span{color:var(--soft);font-weight:500;font-size:14.5px;margin-left:6px}
+.draw #at-ring[open] summary span{display:none}
+.draw #main-reads[hidden]+#at-ring summary{display:none}
+.draw .fine{padding-bottom:2px}
+.draw .fine .small{margin:0 0 6px}
+.draw #recall{justify-self:start;min-height:28px;font-size:14.5px}
+.draw .aim .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.draw .aim p{margin:0;font-size:15px;line-height:1.3}
+.draw .aim button{flex:none;min-height:34px;padding:4px 10px;font-size:14px}
+.draw .aim #aim-now{display:grid;gap:4px}
+.draw .aim .meter b{left:50%}
+.draw .aim .meter i{background:#86b6ff}
+.draw .aim.done .meter i{background:#7fe0ca}
+.draw .aim.done #aim-say{color:#7fe0ca;font-weight:750}
+.draw .how .fits{margin-top:14px}
+.draw .paper-sheet details{margin:0;border-top:1px solid #c3c6cc}
+.draw .paper-sheet summary{padding:8px 0 6px;color:#7a3f00;font-weight:750}
+.draw .how{margin:0}
+.draw .how summary{font-size:17px;font-weight:800}
+.draw #all{justify-self:start;min-height:28px;font-size:14.5px}
+.draw .reads th sub{font-size:.75em;line-height:0}
+.draw #asked,.draw .task .step{display:none}
+.draw~.method details{margin:0}
+@media(max-width:900px){.draw .shapes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){ /* one column: the picture, its knobs, the landscape, the readings, the tools */
+  .draw .shapes{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .draw .shapes button{min-height:58px;font-size:13px}
+  .draw .shapes svg{width:34px;height:26px}
+  .draw .board{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .draw .board .set{display:contents}
+  .draw #picture{order:0}
+  .draw .board .set .of-knobs,.draw .board .set .of-knobs .knobs{display:contents}
+  .draw .choice,.draw .knobs>.main,.draw.own #tools[open]{order:1}
+  .draw .board .of-height{order:2;align-self:stretch}
+  .draw .knobs>div:not(.main),.draw.own .knobs>.main,.draw #plug,.draw #plug-is{order:3}
+  .draw .of-numbers{order:4}
+  .draw .aim{order:5}
+  .draw:not(.own) #tools{order:6}
+  .draw .set .knobs [type=range]{height:32px}
+  .draw .set .knobs>div{grid-template-rows:20px 32px}
+  .draw #graph{height:118px}
+  .draw #asked:not([hidden]){display:block;margin:4px 0 0;font-size:16px;color:var(--soft)}
+  .draw #asked b{color:var(--ink);font-size:18px;font-weight:800;white-space:nowrap}
+  .draw #asked small{font-size:14.5px}
+  .draw .task:not(.shut,.open) .step{display:inline-block}
+}
+
+/* Lab 16: who flies and how on top, then the picture beside the graph. B in blue, u and its path in violet, E in amber, the push in grey, m in orchid */
+.turning header p{max-width:none}
+.turning .bench{gap:12px clamp(22px,2.4vw,40px)}
+.turning .shapes{grid-template-columns:repeat(6,minmax(0,1fr))}
+.turning .shapes button{flex-direction:row;gap:6px;min-height:44px;padding:3px 4px;font-size:14px;white-space:nowrap}
+.turning .shapes svg{flex:none;width:30px;height:24px;margin-left:-4px}
+.turning .board{grid-template:"do do" auto "chart time" auto "set now" auto / minmax(0,1.2fr) minmax(0,1fr);gap:10px clamp(18px,2vw,28px);align-items:start}
+.turning .do{grid-area:do;display:flex;flex-wrap:wrap;align-items:end;gap:9px 26px}
+.turning .quick{gap:6px}
+.turning .do .quick button{min-height:36px;padding:5px 10px;font-size:14.5px}
+.turning .quick button[data-way][aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.turning #ways{flex:none;max-width:100%}
+.turning #main{flex:1 1 410px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.turning :is(#main,#knobs)>div:not(.quick){grid-template-columns:auto minmax(0,1fr) 66px auto;grid-template-rows:auto auto;gap:1px 7px;align-items:center}
+.turning :is(#main,#knobs) label{grid-area:1/2/2/5;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.turning :is(#main,#knobs) .val .tex{grid-area:1/1}
+.turning :is(#main,#knobs)>div:has(.tex:empty) label{margin-left:-7px;padding-block:3px}
+.turning :is(#main,#knobs) [type=range]{grid-area:2/1/3/3;height:28px}
+.turning :is(#main,#knobs) .val input{grid-area:2/3/3/4;height:34px;padding-inline:3px;font-size:16px}
+.turning :is(#main,#knobs) .val em{grid-area:2/4/3/5;min-width:0;font-size:14.5px}
+.turning :is(#main,#knobs) .val em:empty{display:none}
+.turning #space{height:330px}
+.turning .board .of-time{grid-area:time;gap:6px}
+.turning #graph{height:290px;touch-action:pan-y}
+.turning .of-time figcaption{gap:4px 8px;min-height:34px}
+.turning .of-time figcaption h2{margin-right:auto}
+.turning .of-time figcaption button{min-height:34px;padding:4px 10px;font-size:14px;border-width:1.5px}
+.turning #of-graph button[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.turning #link{min-height:2.7em;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.turning #link .z{color:#ea6678}
+.turning .veil{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0;min-height:2.7em;font-size:15px;line-height:1.35;color:var(--soft)}
+.turning .veil button{margin:0}
+.turning #space-note{min-height:2.7em;line-height:1.35}
+.turning .board details{margin:0;min-width:0}
+.turning .board .set{display:block;grid-area:set}
+.turning .board .now{grid-area:now}
+.turning #knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin-top:6px}
+.turning #knobs>.quick{grid-column:1/-1}
+.turning .reads .u td{color:#b79df6}
+.turning .reads .f td{font-size:17px;font-weight:800}
+.turning .reads .b td{color:#86b6ff}
+.turning .reads .m td{color:#d8a5ee}
+.turning .keys .k-blue::before{border-color:#86b6ff}
+.turning .keys .k-pale::before{border-color:#c3c8d2}
+.turning .keys .k-violet::before{border-color:#b79df6}
+.turning .keys .k-orchid::before{border-color:#d8a5ee}
+.turning .keys :is(.k-violet,.k-orchid,.k-e){color:var(--soft)}
+.turning .keys .k-e::before{border-color:var(--amber)}
+.turning .keys .k-hand::before{border-color:#6a6e79;border-top-width:7px;border-radius:4px}
+.turning #picture{gap:5px}
+.turning .under{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:4px 16px;font-size:15px}
+.turning #look[open]{flex:1 1 100%}
+.turning #look summary{min-height:30px;align-content:center;color:var(--soft)}
+.turning #look .quick{margin:4px 0}
+.turning .task .yours{min-height:28px;margin-left:4px;padding:1px 10px;font-size:14px}
+.turning .swap{min-height:30px;padding:2px 10px;font-size:14px;border-width:1.5px}
+.turning .swap[aria-pressed=true]{background:#1f2f30;border-color:var(--teal);color:var(--teal)}
+.turning .clock small{font-size:14px;font-weight:500;color:var(--soft)}
+.turning .clock output{min-width:17em}
+.turning .clock.still{display:none}
+.turning .paper-sheet details{margin-top:8px;border-top:1px solid #c9cbd1}
+.turning .paper-sheet summary{color:var(--dark);font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.turning .how summary{font-size:18px;font-weight:800;color:var(--ink)}
+@media(max-width:900px){.turning .shapes{grid-template-columns:repeat(6,minmax(0,1fr))}.turning .shapes button{flex-direction:column;gap:3px;min-height:60px;font-size:13.5px}.turning .shapes svg{margin:0}.turning #knobs{grid-template-columns:minmax(0,1fr)}.turning .clock output{min-width:0}}
+@media(min-width:1241px) and (max-width:1330px){.turning .shapes button{gap:3px;font-size:13.5px}.turning .shapes svg{width:25px}}
+@media(max-width:680px){ /* the picture, the main settings and the graph fit above an open task */
+  .turning .shapes{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .turning .shapes button{flex-direction:row;gap:4px;min-height:42px;padding:3px 2px;font-size:13.5px}
+  .turning .shapes svg{width:23px;height:18px;margin:0}
+  .turning .board{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .turning :is(#picture,.of-time,.do){display:contents}
+  .turning #ways{order:0}
+  .turning .space{order:1}
+  .turning #space-note{order:2;min-height:0}
+  .turning #main{order:3;flex:none;grid-template-columns:minmax(0,1fr);gap:2px}
+  .turning #main>div:not(.quick){grid-template-columns:auto minmax(64px,auto) minmax(0,1fr) 64px auto;grid-template-rows:auto;gap:0 7px}
+  .turning #main label{grid-area:1/2;max-width:118px;font-size:14px}
+  .turning #main [type=range]{grid-area:1/3;height:34px}
+  .turning #main .val .tex{grid-area:1/1}
+  .turning #main .val input{grid-area:1/4;height:34px}
+  .turning #main .val em{grid-area:1/5}
+  .turning .of-time figcaption{order:4;min-height:0}
+  .turning #graph{order:5}
+  .turning :is(#link,.veil){order:6;min-height:0}
+  .turning .under{order:7}
+  .turning .set{order:9}
+  .turning .now{order:10}
+  .turning #space{height:258px}
+  .turning.volts #space{height:184px} /* the loop and its voltage, both above an open answer */
+  .turning.volts .of-time figcaption{order:1}
+  .turning.volts #graph{order:1;height:164px}
+  .turning #graph{height:200px}
+  .turning .clock small{display:none}
+}
+@media(max-width:380px){.turning .shapes button{gap:2px;font-size:13px}.turning .shapes svg{display:none}}

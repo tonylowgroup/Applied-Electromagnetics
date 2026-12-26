@@ -51,8 +51,16 @@ nav span a{margin-left:clamp(14px,2.4vw,30px)}
 .lab-card{display:grid;align-content:start;gap:6px;color:var(--ink);text-decoration:none}
 .lab-card img{border-radius:10px;border:1px solid var(--rule);margin-bottom:4px}
 .lab-card b{font-size:19px;line-height:1.25}
+.lab-card small{color:var(--amber);font-size:15px}
 .lab-card span{color:var(--soft);font-size:16px;line-height:1.4}
 .lab-card:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--amber)}
+
+/* The labs by topic, in the order of the course */
+.lab-topics{margin:34px 0 10px;border-top:1px solid var(--rule)}
+.lab-topics div{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);gap:4px 26px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.lab-topics dt{font-weight:800}
+.lab-topics dd{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
+@media(max-width:640px){.lab-topics div{grid-template-columns:minmax(0,1fr)}.lab-topics dd{flex-direction:column}}
 
 .sheets{background:#f4f4f4;color:var(--dark)}
 .sheets :focus-visible,.maxwell :focus-visible{outline-color:#1558b8}
