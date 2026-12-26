@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 3: Matching with a stub</title>
+<meta name="claude:search" content="Interactive lab on single-stub impedance matching, part of the Applied Electromagnetics lecture course. Students slide a shorted side branch (a stub) along a transmission line and cut it to length until all the power reaches the load. They see the currents at the junction, the waves, a Smith chart read as admittance, a map of all designs, and the equations with live numbers. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Join a short side branch, a stub, to a cable, and choose its place and its length so that the load gets all the power. Turn, then slide on the Smith chart, and compare the lab with the equations.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 3: Matching with a stub">
+<meta property="og:description" content="Choose the place and the length of a side branch, so that the load gets all the power.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/stub.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_03_stub.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match stub" id="lab">
+    <header>
+      <h1>Lab 3: Matching with a stub</h1>
+      <p>A stub is a side branch of the same cable, joined on like the arm of a Y, with its far end shorted. Choose its place and its length, so that the load gets all the power. It’s the second way to match in <a href="../#lecture-8">lecture 8</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="set">
+        <fieldset class="group">
+          <legend>Given</legend>
+          <div class="quick" role="group" aria-label="Ready-made loads">
+            <button type="button" data-set='{"Z0":50,"RL":150,"XL":0}'>150 Ω</button>
+            <button type="button" data-set='{"Z0":50,"RL":25,"XL":25}'>25 + j25 Ω</button>
+            <button type="button" data-set='{"Z0":50,"RL":30,"XL":40}'>30 + j40 Ω</button>
+            <button type="button" data-set='{"Z0":50,"RL":25,"XL":-50}'>25 − j50 Ω</button>
+          </div>
+          <div class="knobs">
+            <div><label for="Z0">Cable<span class="more"> and source</span></label><span class="val"><i class="tex" data-tex="Z_0"></i><input id="Z0" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="Z0-r" min="0" max="100" aria-label="Impedance of the cable, and of the source"></div>
+            <div><label for="RL">Load<span class="more"> resistance</span></label><span class="val"><i class="tex" data-tex="R_L"></i><input id="RL" inputmode="decimal" autocomplete="off"><em>Ω</em></span><input type="range" id="RL-r" min="0" max="100" aria-label="Load resistance"></div>
+            <div><label for="XL">Reactance<span class="more"> of the load</span></label><span class="val"><i class="tex" data-tex="X_L"></i><input id="XL" inputmode="text" autocomplete="off"><em>Ω</em></span><input type="range" id="XL-r" min="-171" max="171" aria-label="Load reactance: below zero a capacitor, above zero a coil"></div>
+          </div>
+        </fieldset>
+        <fieldset class="group yours">
+          <legend>Your design: the stub</legend>
+          <p class="note" id="design-is" aria-live="polite"></p>
+          <div class="knobs">
+            <div><label for="d">From the load</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="d-r" min="0" max="100" step="0.5" aria-label="Distance between the stub and the load"></div>
+            <div><label for="l">Length<span class="more"> of the stub</span></label><span class="val"><i class="tex" data-tex="l"></i><input id="l" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="l-r" min="1" max="99" step="0.5" aria-label="Length of the stub"></div>
+          </div>
+        </fieldset>
+        <p class="note" id="load-is" aria-live="polite"></p>
+      </div>
+
+      <div class="goal" id="goal">
+        <div>
+          <p class="goal-now"><strong id="share"></strong> <span id="goal-mw"></span></p>
+          <div class="meter" role="img" aria-label="Power that reaches the load, out of all that the source can give"><i id="to-load"></i><i id="to-back"></i><b id="aim"></b></div>
+          <p id="goal-see"></p>
+          <p class="goal-say" id="goal-say" aria-live="polite"></p>
+        </div>
+        <figure class="view">
+          <figcaption><h2>Currents at the junction, for each volt</h2></figcaption>
+          <canvas id="two" role="img" aria-label="Two arrows for the currents at the junction, divided by the voltage: into the line towards the load, and into the stub. Together they have to end at 1."></canvas>
+          <p class="note" id="two-note"></p>
+        </figure>
+      </div>
+
+      <figure class="view" id="circuit-fig">
+        <canvas id="circuit" role="img" aria-label="The source, the feed line, the junction with the shorted stub, and the load"></canvas>
+      </figure>
+
+      <figure class="view">
+        <figcaption><h2>Voltage along the line, now</h2>
+          <span class="keys">
+            <b class="k-total">total voltage</b>
+            <button type="button" class="k-fwd" data-key="fwd" aria-pressed="true">forward wave</button>
+            <button type="button" class="k-echo" data-key="echo" aria-pressed="true">echo</button>
+            <button type="button" class="k-steady" data-key="steady" aria-pressed="true">steady state</button>
+          </span></figcaption>
+        <canvas id="volts" role="img" aria-label="The voltage from the source to the load at this moment, with the forward wave, the echo and their sum"></canvas>
+      </figure>
+
+      <figure class="view" id="scope-fig">
+        <figcaption><h2>What comes back at the junction</h2>
+          <span class="keys">
+            <b class="k-total">all of it</b>
+            <button type="button" class="k-echo" data-key="first" aria-pressed="true">at once</button>
+            <button type="button" class="k-echo dash" data-key="second" aria-pressed="true">from stub and load, later</button>
+            <b class="k-steady">steady state</b>
+          </span></figcaption>
+        <canvas id="scope" role="img" aria-label="The echo on the feed line against time: what the junction sends back at once, what comes back later from the stub and the load, and their sum"></canvas>
+      </figure>
+
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <p class="small" id="eq-foot"></p>
+      </section>
+    </div>
+
+    <section class="trio" id="trio">
+      <figure class="view">
+        <figcaption><h2>Turn, then slide</h2><span class="note">Smith chart, read as y</span></figcaption>
+        <canvas id="smith" role="img" aria-label="Smith chart read as admittance, with the way from the load to the junction, and on by the stub"></canvas>
+        <p class="note" id="smith-note"></p>
+      </figure>
+      <figure class="view">
+        <figcaption><h2>What the stub brings</h2><span class="note">imaginary part of y<sub>s</sub></span></figcaption>
+        <canvas id="part" role="img" aria-label="The imaginary part of the stub’s admittance against its length: below zero it acts as a coil, above zero as a capacitor"></canvas>
+        <p class="note" id="part-text"></p>
+      </figure>
+      <figure class="view">
+        <figcaption><h2>Your designs so far</h2><button type="button" class="link" id="whole" aria-pressed="false">Show every design</button></figcaption>
+        <canvas id="map" role="img" aria-label="Map of designs: distance from the load across, length of the stub upwards. Each design you try leaves a mark. The brighter it is, the more power reaches the load."></canvas>
+        <p class="note" id="map-note">Drag here to change both at once. The brighter the mark, the more power reaches the load.</p>
+      </figure>
+    </section>
+
+    <section class="echoes drift" aria-labelledby="drift-title">
+      <div>
+        <h2 id="drift-title">When the frequency drifts</h2>
+        <p id="drift-text"></p>
+        <div class="knobs one">
+            <div><label for="f">Frequency<span class="more"> of the source</span></label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="f-r" min="80" max="120" step="0.5" aria-label="Frequency of the source"></div>
+          <button type="button" id="f-home">Back to 100 MHz</button>
+        </div>
+      </div>
+      <figure class="view">
+        <figcaption><h2 class="sr">Power against frequency</h2><span class="keys"><b class="k-load">reaches the load, with your stub</b><b class="k-plain">without a stub</b><button type="button" class="k-other" data-key="other" aria-pressed="false">the other match</button><button type="button" class="k-fwd" data-key="far" aria-pressed="false">10 m further back</button></span></figcaption>
+        <canvas id="band" role="img" aria-label="Share of the power that reaches the load, against frequency"></canvas>
+      </figure>
+    </section>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock" role="group" aria-label="Clock">
+        <button type="button" id="play" class="main">Pause</button>
+        <button type="button" id="again" aria-label="Switch on again"><span class="long">Switch on again</span><span class="short">Again</span></button>
+        <button type="button" id="skip" aria-label="Skip to steady state"><span class="long">Skip to steady state</span><span class="short">Steady state</span></button>
+        <label class="scrub"><span class="sr">Time</span><input type="range" id="time" min="0" max="1000" value="0"></label>
+        <output id="time-out" for="time"></output>
+        <label class="speed"><span>Speed</span> <select id="speed"><option value="0.1">very slow</option><option value="0.3">slow</option><option value="1" selected>normal</option><option value="4">fast</option></select></label>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All ten tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"d":0,"l":30,"hide":true}' data-guess="Yes, at the right length|No" data-right="1">
+        <h3>Change only the length</h3>
+        <p class="q">The stub sits right at the 150 Ω load. Slide only its length, <i class="tex" data-tex="l"></i>. Predict: can the length alone bring all the power to the load?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">No. For the load, <i class="tex" data-tex="y"></i> is ⅓: a current in step with the voltage, and too small. The stub takes no power, so its current is always a quarter turn ahead or behind. It moves the white arrow up and down, but never to the line at 1. The best is 75%, at 50 cm, where the stub takes no current at all.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: a branch on the side</p>
+      </li>
+      <li data-task='{"d":0,"l":50,"hide":true}' data-guess="One|Two|Four" data-right="1">
+        <h3>Find the right place</h3>
+        <p class="q">Now the stub is 50 cm long. It takes no current, so it does nothing. Slide it along the cable with <i class="tex" data-tex="d"></i>. Predict: at how many places does the orange arrow end on the line at 1?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">At two, 33.3 cm and 66.7 cm from the load. There, <i class="tex" data-tex="y_d"></i> is 1 + j1.15 and 1 − j1.15, so the real part is right already. On the Smith chart, these are the places where the load’s circle meets the circle <i class="tex" data-tex="g=1"></i>. Go on for half a wavelength, 100 cm, and they come back. The power is still 75%, because the place only puts the real part right. The rest is up to the length.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: a branch on the side</p>
+      </li>
+      <li data-task='{"d":33.3,"l":50}' data-guess="As a coil|As a capacitor" data-right="0">
+        <h3>Cancel what is left</h3>
+        <p class="q">The stub sits at 33.3 cm, where <i class="tex" data-tex="y_d"></i> is 1 + j1.15. Predict: does it have to act as a coil or as a capacitor? Then slide <i class="tex" data-tex="l"></i> until the load gets everything.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">As a coil. The +j1.15 is a current ahead of the voltage, and a coil’s current is behind. So the stub has to bring −j1.15, and it does at 22.7 cm. That’s shorter than a quarter wavelength, where a shorted stub is a coil. With the match there are 5 V at the junction, so 1 means 100 mA. The two currents of 115 mA cancel, and the feed line brings only 100 mA, in step. (The lab shows −j1.16, because 22.7 cm is rounded.)</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: cutting the stub</p>
+      </li>
+      <li data-task='{"d":66.7,"l":50}' data-guess="Shorter|Longer" data-right="1">
+        <h3>The other place</h3>
+        <p class="q">At 66.7 cm there is a second match, and <i class="tex" data-tex="y_d"></i> is 1 − j1.15. Predict: will the stub be shorter or longer than 50 cm? Then find its length.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Longer: 77.3 cm. Here the stub has to bring +j1.15, like a capacitor. A shorted stub is one between a quarter and half a wavelength. At 100 MHz, both designs are perfect.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: cutting the stub</p>
+      </li>
+      <li data-task='{"d":33.3,"l":22.7}' data-to="circuit-fig" data-guess="1|3" data-right="1">
+        <h3>Where did the echo go?</h3>
+        <p class="q">With the match, the feed line has no echo, and there <i class="tex" data-tex="S"></i> is 1. Predict: what is <i class="tex" data-tex="S"></i> between the stub and the load?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Still 3. The load hasn’t changed, so its echo still leaves it: 2.89 V, from a wave of 5.77 V. At the junction the stub adds an echo of its own, and on the feed line the two cancel. The echo is trapped on the last 33.3 cm.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: cutting the stub</p>
+      </li>
+      <li data-task='{"d":33.3,"l":22.7,"slow":true}' data-to="scope-fig" data-guess="Nothing|A third of it, upside down|Half of it" data-right="1">
+        <h3>The first two nanoseconds</h3>
+        <p class="q">The source is switched on again, and the clock runs very slowly. Predict: how much of the wave does the junction send back, before the stub and the load can answer?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A third, upside down: 1.67 V. The wave meets two 50 Ω cables side by side, which look like 25 Ω, and (25 − 50)/(25 + 50) is −⅓. The stub’s first answer comes after 2.3 ns, and the load’s after 3.3 ns. Only with many of them does the echo go away. A match is a steady state.</p></details>
+        <p class="from">Lecture <a href="../#lecture-9">9</a>: bouncing pulses</p>
+      </li>
+      <li data-task='{"RL":25,"XL":25,"d":20,"l":50,"hide":true}'>
+        <h3>Design it on paper first</h3>
+        <p class="q">The antenna of lecture 7 has 25 + j25 Ω. Work out <i class="tex" data-tex="y_L=Z_0/Z_L"></i>. Where can the stub go, and how long is it? Type in your two numbers.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a"><i class="tex" data-tex="y_L"></i> = 50/(25 + j25) = 1 − j1. The real part is right at the load already, so <i class="tex" data-tex="d"></i> = 0. The stub has to bring +j1, and 75 cm does that: the job of a capacitor of 31.8 pF. The other match is 64.8 cm from the load, with a stub of 25 cm.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: what is a stub?</p>
+      </li>
+      <li data-task='{"RL":30,"XL":40,"d":20,"l":50,"hide":true}' data-to="trio" data-guess="The same stub|Another stub" data-right="0">
+        <h3>Turn, then slide</h3>
+        <p class="q">The load is 30 + j40 Ω now. Do it with the pictures: drag the point on the map sideways, until the orange path on the Smith chart ends on the circle <i class="tex" data-tex="g=1"></i>. Then drag the dot in the middle, until the stub’s path ends at the centre. Predict: will it be the same stub as for 150 Ω, 22.7 cm, or another one?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">The same stub, 25 cm further from the load: 58.3 cm. Both loads have an echo of one half, so they lie on the same circle on the map. 25 cm back from 30 + j40 Ω, the cable looks like 150 Ω, and from there the way home is the same.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: a branch on the side</p>
+      </li>
+      <li data-task='{"d":33.3,"l":22.7}' data-to="drift-title" data-guess="The short one, 33.3 and 22.7 cm|The long one, 66.7 and 77.3 cm" data-right="0">
+        <h3>Let the frequency drift</h3>
+        <p class="q">Both matches are perfect at 100 MHz. Predict: which one is better at 90 MHz? Then turn on “the other match” in the graph, and slide the frequency.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">The short one. At 90 MHz it sends 4.5% back, and the long one 11.5%. At 110 MHz it’s 3% against 33.5%, which is worse than no stub at all. Longer pieces of cable turn further on the map, so they drift further. The second line of <a href="matching.html">Lab 2</a> does better still, with 0.8% at both.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: right at one frequency</p>
+      </li>
+      <li data-task='{"d":33.3,"l":22.7}' data-to="drift-title" data-guess="Less than 1%|About 5%|About 15%" data-right="2">
+        <h3>Ten metres back</h3>
+        <p class="q">Half a wavelength more changes nothing. So at 100 MHz, the same stub also works 10 m further back. Predict: how much goes back at 101 MHz, only 1% away? Then turn on “10 m further back” in the graph, and set the frequency to 101 MHz.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">About 15%. Close to the load, almost nothing goes back. Ten metres and back is ten wavelengths, and 1% of that is a tenth of a wavelength. The echo arrives 36° off. So put the match as close to the load as you can.</p></details>
+        <p class="from">Lecture <a href="../#lecture-8">8</a>: right at one frequency</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The lab doesn’t use the equations it is compared with.</strong> It moves the waves along the three pieces of cable step by step. At the junction, all three have the same voltage, and their currents add up to zero. At the shorted end there is no voltage. At the load it applies Ohm’s law, with <i class="tex" data-tex="L\,dI/dt"></i> for a coil and the charge divided by <i class="tex" data-tex="C"></i> for a capacitor. The echoes, the currents and the power all come out of that.</p>
+      <p><strong>Left out:</strong> loss in the cables, the size of the junction itself, and a source that isn’t matched. The source gives 10 V behind a resistance equal to <i class="tex" data-tex="Z_0"></i>, so 5 V run down the feed line, and no wave bounces at the source. That is why no echo on the feed line also means maximum power. From the source to the load it’s 2.25 m. Waves run at 2 × 10⁸ m/s, so one wavelength is 2 m at 100 MHz. Time 0 is when the wave reaches the junction. A stub with an open end works as well: it’s a quarter wavelength longer or shorter.</p>
+      <p><strong>From the lectures:</strong> an equation numbered (8.4) is number 4 of lecture 8. Cheat sheets: <a href="../Video_05_Echoes_Reflection_and_Standing_Waves_cheat_sheet.pdf">5, echoes</a>, <a href="../Video_06_A_Cable_That_Changes_What_You_See_cheat_sheet.pdf">6, input impedance and power</a>, <a href="../Video_07_The_Smith_Chart_Is_a_Map_cheat_sheet.pdf">7, the Smith chart</a>, <a href="../Video_08_Matching_Making_the_Echo_Vanish_cheat_sheet.pdf">8, matching</a>. To draw your own way home, print a <a href="../Smith_chart_printable.pdf">blank Smith chart</a>. The first way to match, with another cable in between, is in <a href="matching.html">Lab 2</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/stub-engine.js"></script>
+<script src="../assets/stub-lab.js"></script>
+</body>
+</html>

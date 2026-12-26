@@ -11,21 +11,29 @@ const LabKit = (() => {
   const plain = (v, d = 3) => String(Number(v.toFixed(d)));      // no zeros at the end: 0.5, 12.5
   const digits = v => { const a = Math.abs(v); return a >= 99.95 && a < 1000 ? plain(v, 1) : round3(v); };   // as set by hand: 112.5 stays 112.5
   const inf = f => v => v === Infinity ? '∞' : v === -Infinity ? '−∞' : neat(f(v));
-  const unit = { V: inf(v => round3(v) + ' V'), mA: inf(v => round3(v * 1e3) + ' mA'), mW: inf(v => round3(v * 1e3) + ' mW'), mW1: inf(v => plain(v * 1e3, 1) + ' mW'), ohm: inf(v => digits(v) + ' Ω'), m: inf(v => plain(v, 2) + ' m'),
+  const unit = { V: inf(v => round3(v) + ' V'), mA: inf(v => round3(v * 1e3) + ' mA'), mW: inf(v => round3(v * 1e3) + ' mW'), mW1: inf(v => plain(v * 1e3, 1) + ' mW'), ohm: inf(v => digits(v) + ' Ω'), m: inf(v => plain(v, 2) + ' m'), cm: inf(v => plain(v * 100, 1) + ' cm'),
     none: inf(v => plain(v)), ratio: inf(v => v > 1000 ? 'over 1000' : round3(v)), ns: inf(v => round3(v * 1e9) + ' ns'), percent: inf(v => plain(v * 100, 2) + '%') };
-  const ohms = z => {
+  const sum = (z, end = '') => { // 30.0 − j40.0, with a unit at the end if there is one
     const big = Math.hypot(...z);
     if (!(big < 1e5)) return '∞';
     const [r, x] = z.map(v => Math.abs(v) < 2e-3 * big || Math.abs(v) < 1e-3 ? 0 : v);
-    if (!x) return neat(digits(r)) + ' Ω';
-    return (r ? neat(round3(r)) + (x < 0 ? ' − j' : ' + j') : x < 0 ? '−j' : 'j') + round3(Math.abs(x)) + ' Ω';
+    if (!x) return neat(digits(r)) + end;
+    return (r ? neat(round3(r)) + (x < 0 ? ' − j' : ' + j') : x < 0 ? '−j' : 'j') + round3(Math.abs(x)) + end;
   };
+  const ohms = z => sum(z, ' Ω');
 
   // Complex numbers: as size and angle, or as a sum with j. A load with its reactance is written R + jX.
   const angle = z => { const d = Number((Math.atan2(z[1], z[0]) * 180 / Math.PI).toFixed(1)); return d === -180 ? 180 : d; };
   const real = z => Math.abs(z[1]) < 1e-3 * Math.max(1, Math.abs(z[0]));
   const polar = z => real(z) ? unit.none(z[0]) : `${plain(Math.hypot(...z))} at ${neat(angle(z) + '°')}`;
   const series = (R, X, minus = '−') => X ? (R ? plain(R) + (X < 0 ? ` ${minus} j` : ' + j') : X < 0 ? minus + 'j' : 'j') + plain(Math.abs(X)) : plain(R);
+
+  // ---------- Settings: from the place of a slider to a value, and back
+  const snap = R => R < 20 ? Math.round(R * 2) / 2 : R < 200 ? Math.round(R) : Math.round(R / 5) * 5;
+  const byRatio = ([a, b], steps) => { const r = Math.log(b / a); return { from: i => Math.min(b, Math.max(a, snap(a * Math.exp(r * i / steps)))), to: v => steps * Math.log(v / a) / r }; };
+  const bothSigns = most => ({ from: i => Math.sign(i) * Math.min(most, snap(50 * Math.abs(i) / (200 - Math.abs(i)))) || 0, to: X => 200 * X / (Math.abs(X) + 50) });
+  const evenly = { from: v => v, to: v => v };
+  const number = text => parseFloat(text.trim().toLowerCase().replace(',', '.').replace('−', '-').replace(/^([+-]?)\s*j/, '$1'));    // also 86,6 and −j40
 
   // ---------- Page
   const put = (el, value) => { if (el.textContent !== value) el.textContent = value; };
@@ -95,6 +103,44 @@ const LabKit = (() => {
       for (const y of [m - 4, m + 4]) stroke(g, INK.white, 3, [[x - 10, y], [x + 10, y]]);
     }
   };
+  // ---------- The circuit of Labs 2 and 3: a cable from x0 to x1 around the height yc, `half` from its centre to its shield
+  const edges = w => w < 620 ? [58, w - 62] : [150, w - 118];
+  const arrowHead = (g, x, y, color) => { g.fillStyle = color; g.beginPath(); g.moveTo(x + 9, y); g.lineTo(x - 2, y - 5.5); g.lineTo(x - 2, y + 5.5); g.fill(); };
+  const sineSource = (g, { x0, yc, half, small, on, R }) => {
+    const top = yc - 32, foot = yc + 36, cx = small ? 19 : 32, xr = x0 - (small ? 11 : 20), za = cx + (small ? 6 : 26), zb = xr - (small ? 2 : 8);
+    stroke(g, INK.wire, 2, [[cx, yc - 15], [cx, top], [za, on ? top : top - 11]]);
+    stroke(g, INK.wire, 2, [[zb, top], [xr, top], [xr, yc], [x0, yc]]);
+    stroke(g, INK.wire, 2, [[cx, yc + 15], [cx, foot], [xr, foot], [xr, yc + half], [x0, yc + half]]);
+    stroke(g, INK.white, 2.4, zigzag(za, top, zb, top, 6));
+    g.strokeStyle = INK.white; g.lineWidth = 2; g.beginPath(); g.arc(cx, yc, 14, 0, 7); g.stroke();
+    curve(g, INK.white, 2, -8, 8, 1, q => [cx + q, yc - 5 * Math.sin(q / 8 * Math.PI)]);
+    say(g, small ? '{R_g}' : `{R_g} = ${plain(R)} Ω`, (za + zb) / 2 - (small ? 0 : 4), top - (small ? 14 : 11), { align: 'center' });
+    if (!small) say(g, '{V_g} = 10 V', cx + 21, yc + 5);
+  };
+  const loadAtEnd = (g, { x1, yc, half, small, R, X }) => { // with its values beside it
+    const xl = x1 + (small ? 18 : 30), a = x1 + (small ? 8 : 13), both = X !== 0, up = yc - (both ? 32 : 28), dn = yc + (both ? 38 : 32);
+    stroke(g, INK.wire, 2, [[x1, yc], [a, yc], [a, up], [xl, up], [xl, both ? yc - 28 : yc - 22]]);
+    stroke(g, INK.wire, 2, [[xl, both ? yc + 33 : yc + 22], [xl, dn], [a, dn], [a, yc + half], [x1, yc + half]]);
+    stroke(g, INK.white, 2.4, zigzag(xl, both ? yc - 28 : yc - 22, xl, both ? yc - 1 : yc + 22, 7));
+    if (both) { stroke(g, INK.wire, 2, [[xl, yc - 1], [xl, yc + 5]]); reactor(g, xl, yc + 5, yc + 33, X > 0); }
+    const tag = { size: small ? 13 : 15 }, ohm = small ? '' : ' Ω';
+    say(g, plain(R) + ohm, xl + 13, both ? yc - 9 : yc + 5, tag);
+    if (both) say(g, (X < 0 ? '−j' : 'j') + plain(Math.abs(X), 0) + ohm, xl + 14, yc + 25, tag);
+  };
+  // The Smith chart's circles, with radius R around (cx, cy)
+  const smithGrid = (g, cx, cy, R) => {
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+    for (const r of [0.2, 0.5, 1, 2, 5]) { g.strokeStyle = r === 1 ? '#a8986a' : '#5d573f'; g.lineWidth = r === 1 ? 1.4 : 1; g.beginPath(); g.arc(cx + R * r / (1 + r), cy, R / (1 + r), 0, 7); g.stroke(); }
+    for (const x of [0.5, 1, 2]) for (const q of [1, -1]) { g.strokeStyle = '#3d5b68'; g.lineWidth = 1; g.beginPath(); g.arc(cx + R, cy - q * R / x, R / x, 0, 7); g.stroke(); }
+    g.restore();
+    stroke(g, '#3d5b68', 1, [[cx - R, cy], [cx + R, cy]]);
+    g.strokeStyle = INK.soft; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+  };
+  // The colour of a design on the map, by the share of the power that reaches the load
+  const heat = share => { // from the background to amber, in ten steps, like the height lines on a map
+    const q = Math.min(1, Math.max(0, share)), f = q > 0.99 ? 1 : Math.floor(q * 10) / 10 * 0.92, mix = (a, b) => Math.round(a + (b - a) * f ** 1.6);
+    return [mix(34, 255), mix(36, 179), mix(41, 71)];
+  };
   // Horizontal lines and numbers for a voltage axis
   const axis = (g, x0, x1, Y, small, low, limit) => {
     const step = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].find(q => limit / q <= (low < 0 ? 2.5 : 4)) || limit;
@@ -155,7 +201,7 @@ const LabKit = (() => {
 
   // ---------- The list of equations. Each entry has a name, a number, a tag and lines. A line has its equation as TeX, a value
   // with its unit, how to read the same thing in the lab, and a function that does so.
-  const write = (line, v) => line.text || (line.unit === 'ohms' ? ohms(v) : line.unit === 'polar' ? polar(v) : unit[line.unit](v));
+  const write = (line, v) => line.text || (line.unit === 'ohms' ? ohms(v) : line.unit === 'sum' ? sum(v) : line.unit === 'polar' ? polar(v) : unit[line.unit](v));
   // An equation that is too wide for its row gets the whole width, with the numbers below it.
   function fit(lines) {
     for (const { eTex, unit, value } of lines) eTex.parentNode.classList.toggle('wide', unit === 'ohms' && value[1] !== 0);
@@ -194,7 +240,7 @@ const LabKit = (() => {
       if (got && got.wait) { said = got.wait; ok = !!(got.ok || got.skip); }
       else {
         said = write(line, got);
-        ok = line.unit === 'ohms' ? said === ohms(target) || closeZ(target, got) : line.unit === 'polar' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002) : close(target, got, line.scale) || said === write(line, target);
+        ok = line.unit === 'ohms' ? said === ohms(target) || closeZ(target, got) : line.unit === 'sum' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002 * Math.max(1, Math.hypot(...target))) : line.unit === 'polar' ? got.every((v, j) => Math.abs(v - target[j]) <= 0.002) : close(target, got, line.scale) || said === write(line, target);
       }
       if (ok && !(got && got.wait) && zero(target)) said = write(line, target);   // zero, within the same 0.2%
       if (line.steady && !settles) ok = false;
@@ -219,6 +265,33 @@ const LabKit = (() => {
     if (grab) c.addEventListener('touchstart', e => { if (e.touches.length === 1 && grab(...place(e.touches[0]))) { sure = true; e.preventDefault(); } }, { passive: false });
   };
 
-  return { $, INK, neat, round3, digits, plain, unit, ohms, angle, real, polar, series, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
-    drawArrows, extremes, listEquations, compare, fit, texOnPage };
+  // ---------- Tasks. Their texts are in the list #tries at the end of the page, and the bar at the foot of the lab shows one of
+  // them. `setUp` gets a task's data attributes, and sets the lab to it.
+  function taskBar(setUp) {
+    const tasks = [...$('tries').children], html = (id, x) => { $(id).innerHTML = x; };
+    let task = 0;
+    const answer = open => {
+      $('task-a').hidden = !open; $('task-check').setAttribute('aria-expanded', open); put($('task-check'), open ? 'Hide the answer' : 'Check your answer'); $('task-guess').classList.toggle('checked', open);
+    };
+    const fold = shut => { $('task').classList.toggle('shut', shut); $('task-fold').setAttribute('aria-expanded', !shut); put($('task-fold'), shut ? 'Show' : 'Hide'); };
+    const showTask = j => {
+      task = j; const li = tasks[j], { guess, right } = li.dataset;
+      html('task-name', `<small>Task ${j + 1} of ${tasks.length}</small> ${li.querySelector('h3').innerHTML}`); html('task-q', li.querySelector('.q').innerHTML);
+      html('task-a', `<p>${li.querySelector('.a').innerHTML}</p><p class="from">${li.querySelector('.from').innerHTML}</p>`);
+      html('task-guess', guess ? guess.split('|').map((x, k) => `<button type="button" aria-pressed="false"${k === +right ? ' data-right' : ''}>${x}</button>`).join('') : '');
+      $('task-prev').disabled = !j; $('task-next').disabled = j === tasks.length - 1; answer(false);
+    };
+    const begin = () => setUp(tasks[task].dataset);
+    $('task-set').addEventListener('click', begin);
+    $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); begin(); });
+    $('task-check').addEventListener('click', () => answer($('task-a').hidden));
+    $('task-prev').addEventListener('click', () => showTask(task - 1));
+    $('task-next').addEventListener('click', () => showTask(task + 1));
+    $('task-fold').addEventListener('click', () => fold(!$('task').classList.contains('shut')));
+    tasks.forEach((li, j) => li.querySelector('button').addEventListener('click', () => { showTask(j); fold(false); $('bench').scrollIntoView(); }));
+    showTask(0); if (matchMedia('(max-width: 680px)').matches) fold(true);
+  }
+
+  return { $, INK, neat, round3, digits, plain, unit, sum, ohms, angle, real, polar, series, byRatio, evenly, bothSigns, number, put, fill, tex, parts, f_, e_, n_, par, close, boxes, sheet, stroke, curve, say, zigzag, dot, axis, reactor, drag,
+    edges, arrowHead, sineSource, loadAtEnd, smithGrid, heat, drawArrows, extremes, listEquations, compare, fit, texOnPage, taskBar };
 })();
