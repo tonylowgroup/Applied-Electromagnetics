@@ -60,6 +60,26 @@ $$
 
 **Lecture 10, coming soon to YouTube.** You stand on a hillside in thick fog. One metre east takes you up 3 cm, one metre north takes you up 4 cm. Those two steps fix the climb in every direction. The reason is one arrow, the gradient.
 
+![Lecture 11: Which one has a source?](images/video_11_thumbnail.png)
+
+**Lecture 11, coming soon to YouTube.** Something is hidden in an electric field, and all you may use is a small closed box. Measure what comes out of it, shrink it, move it around, and the hidden source appears. That is the divergence.
+
+![Lecture 12: It circles. Does it spin?](images/video_12_thumbnail.png)
+
+**Lecture 12, coming soon to YouTube.** A river runs perfectly straight, and a small paddle wheel in it turns. In a whirlpool all the water goes round, and the wheel doesn't spin. The number that tells the two apart is the curl.
+
+![Lecture 15: No field inside](images/video_15_thumbnail.png)
+
+**Lecture 15, coming soon to YouTube.** Put a slab of metal between two charged plates, and the electric field inside it drops to zero. Put a slab of glass there, and the field is five times weaker, but it isn't gone. See what the charges do in each of them.
+
+![Lecture 16: Where is the energy?](images/video_16_thumbnail.png)
+
+**Lecture 16, coming soon to YouTube.** Pull two charged plates apart, with no battery connected, and the voltage doubles. So does the energy. Where is it? Find it in the space between the plates, roll the plates up into a cable, then solve a hard problem with a mirror.
+
+![Lecture 17: Who does the work?](images/video_17_thumbnail.png)
+
+**Lecture 17, coming soon to YouTube.** A magnetic field can turn a moving charge, but it can never make it faster. So what lifts the load when an electric motor runs? Start with one proton on a circle and end inside a motor, where you see who pays for the work.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -129,6 +149,36 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 [![Cheat sheet for Video 10, Vectors, coordinates and the gradient](images/video_10_cheat_sheet.png)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)
 
 **[Open the Video 10 cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf)**
+
+### Video 11. Divergence: is there a source here?
+
+[![Cheat sheet for Video 11, Divergence: is there a source here?](images/video_11_cheat_sheet.png)](Video_11_Divergence_Is_There_a_Source_Here_cheat_sheet.pdf)
+
+**[Open the Video 11 cheat sheet (PDF)](Video_11_Divergence_Is_There_a_Source_Here_cheat_sheet.pdf)**
+
+### Video 12. Curl: does the field push you around a loop?
+
+[![Cheat sheet for Video 12, Curl: does the field push you around a loop?](images/video_12_cheat_sheet.png)](Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_cheat_sheet.pdf)
+
+**[Open the Video 12 cheat sheet (PDF)](Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_cheat_sheet.pdf)**
+
+### Video 15. Fields inside matter
+
+[![Cheat sheet for Video 15, Fields inside matter](images/video_15_cheat_sheet.png)](Video_15_Fields_Inside_Matter_cheat_sheet.pdf)
+
+**[Open the Video 15 cheat sheet (PDF)](Video_15_Fields_Inside_Matter_cheat_sheet.pdf)**
+
+### Video 16. Capacitance, energy and the mirror trick
+
+[![Cheat sheet for Video 16, Capacitance, energy and the mirror trick](images/video_16_cheat_sheet.png)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf)
+
+**[Open the Video 16 cheat sheet (PDF)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf)**
+
+### Video 17. The force that only turns
+
+[![Cheat sheet for Video 17, The force that only turns](images/video_17_cheat_sheet.png)](Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf)
+
+**[Open the Video 17 cheat sheet (PDF)](Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf)**
 
 ## Labs
 
@@ -204,8 +254,8 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
 | 10 | **Vectors, coordinates and the gradient** <br> [Cheat sheet (PDF)](Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf) | The gradient is the arrow that points straight uphill. | Gradient |
-| 11 | **Divergence: is there a source here?** | Put a tiny box in a flow. If more leaves than enters, there is a source inside. | Divergence as a measurement |
-| 12 | **Curl: does the field push you around a loop?** | Put a tiny paddle wheel in a flow. If it spins, there is curl. | Curl as a measurement |
+| 11 | **Divergence: is there a source here?** <br> [Cheat sheet (PDF)](Video_11_Divergence_Is_There_a_Source_Here_cheat_sheet.pdf) | Put a tiny box in a flow. If more leaves than enters, there is a source inside. | Divergence as a measurement |
+| 12 | **Curl: does the field push you around a loop?** <br> [Cheat sheet (PDF)](Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_cheat_sheet.pdf) | Put a tiny paddle wheel in a flow. If it spins, there is curl. | Curl as a measurement |
 
 ### D. Electrostatics
 
@@ -213,14 +263,14 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 | --- | --- | --- | --- |
 | 13 | **Coulomb and Gauss: two views of one law** | Charge is where field lines begin and end. | Gauss's law |
 | 14 | **Potential: the landscape behind the field** | A static electric field is the slope of a landscape. | Field from potential |
-| 15 | **Fields inside matter** | A conductor removes the field inside it. A dielectric only weakens it. | Boundary conditions |
-| 16 | **Capacitance, energy and the mirror trick** | Capacitance depends only on geometry and material, and the energy sits in the field. | Capacitance |
+| 15 | **Fields inside matter** <br> [Cheat sheet (PDF)](Video_15_Fields_Inside_Matter_cheat_sheet.pdf) | A conductor removes the field inside it. A dielectric only weakens it. | Boundary conditions |
+| 16 | **Capacitance, energy and the mirror trick** <br> [Cheat sheet (PDF)](Video_16_Capacitance_Energy_and_the_Mirror_Trick_cheat_sheet.pdf) | Capacitance depends only on geometry and material, and the energy sits in the field. | Capacitance |
 
 ### E. Magnetostatics
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 17 | **The force that only turns** | A magnetic field never speeds a charge up. It pushes sideways. | Lorentz force |
+| 17 | **The force that only turns** <br> [Cheat sheet (PDF)](Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf) | A magnetic field never speeds a charge up. It pushes sideways. | Lorentz force |
 | 18 | **Currents make swirls: Biot–Savart and Ampère** | Magnetic field lines never start or end. They loop around current. | Ampère's law for steady currents |
 | 19 | **Magnetic matter, inductance and energy** | Inductance measures how much flux a current links, and that flux is stored energy. | Inductance |
 
