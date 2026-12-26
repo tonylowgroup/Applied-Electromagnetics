@@ -92,6 +92,10 @@ $$
 
 **Lecture 19, coming soon to YouTube.** Slide an iron rod into a long coil, and the magnetic field in the middle grows about 1800 times. The current stays the same. Look for the magnets inside iron, then ask how much field, and how much energy, a current can hold.
 
+![Lecture 20: Strong magnet. Zero volts?](images/video_20_thumbnail.png)
+
+**Lecture 20, coming soon to YouTube.** Put a strong magnet into a coil and hold it still: the meter shows nothing at all. Pull it out, and the needle kicks. A magnetic field doesn't drive a current. A change does, and that is Faraday's law.
+
 ## Cheat sheets
 
 The key equations from a video on one page, with their units, the main takeaways and numbers worth remembering. Each new sheet is added here with its video.
@@ -210,6 +214,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 19 cheat sheet (PDF)](Video_19_Magnetic_Matter_Inductance_and_Energy_cheat_sheet.pdf)**
 
+### Video 20. Faraday: a changing magnetic field drives current
+
+[![Cheat sheet for Video 20, Faraday: a changing magnetic field drives current](images/video_20_cheat_sheet.png)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf)
+
+**[Open the Video 20 cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf)**
+
 ## Labs
 
 Set the values yourself, watch what happens, and compare it with the equations. The labs run in your browser, with nothing to install.
@@ -308,7 +318,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 20 | **Faraday: a changing magnetic field drives current** | What matters is the change of flux through the loop, not the flux itself. | Faraday's law |
+| 20 | **Faraday: a changing magnetic field drives current** <br> [Cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf) | What matters is the change of flux through the loop, not the flux itself. | Faraday's law |
 | 21 | **The missing term, and Maxwell's four equations** | A changing E makes H, so fields can sustain each other with no charge nearby. | Maxwell's equations |
 
 ### G. Plane waves
