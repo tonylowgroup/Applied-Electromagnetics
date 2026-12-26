@@ -96,6 +96,10 @@ $$
 
 **Lecture 20, coming soon to YouTube.** Put a strong magnet into a coil and hold it still: the meter shows nothing at all. Pull it out, and the needle kicks. A magnetic field doesn't drive a current. A change does, and that is Faraday's law.
 
+![Lecture 25: Make the echo vanish](images/video_25_thumbnail.png)
+
+**Lecture 25, coming soon to YouTube.** In the evening, with the lamp on, you see your own face in the window. Glass is clear, so why does any light turn around, and why four percent? Answer it with one formula you already know from cables, then make the echo vanish.
+
 ![Lecture 26: 100% back. No mirror?](images/video_26_thumbnail.png)
 
 **Lecture 26, coming soon to YouTube.** Send light through a piece of bare glass and tilt the beam. At one angle, nearly all of it gets out. At another, every bit comes back, with no silver and no coating. Find out why, then use the answer to build an optical fibre.
@@ -224,6 +228,12 @@ One page to print and draw on, for Videos 7 and 8 and for your own problems.
 
 **[Open the Video 20 cheat sheet (PDF)](Video_20_Faraday_a_Changing_Magnetic_Field_Drives_Current_cheat_sheet.pdf)**
 
+### Video 25. Light meets glass head-on
+
+[![Cheat sheet for Video 25, Light meets glass head-on](images/video_25_cheat_sheet.png)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf)
+
+**[Open the Video 25 cheat sheet (PDF)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf)**
+
 ### Video 26. Light at an angle: Snell, Brewster and fibres
 
 [![Cheat sheet for Video 26, Light at an angle: Snell, Brewster and fibres](images/video_26_cheat_sheet.png)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_cheat_sheet.pdf)
@@ -343,7 +353,7 @@ Pen-and-paper problems on the ideas of each video, with worked solutions in a se
 
 | # | Lecture | Key idea | Headline equation |
 | --- | --- | --- | --- |
-| 25 | **Light meets glass head-on** | This is the cable from Video 5 again, with new names. | Reflection and transmission coefficients |
+| 25 | **Light meets glass head-on** <br> [Cheat sheet (PDF)](Video_25_Light_Meets_Glass_Head_On_cheat_sheet.pdf) | This is the cable from Video 5 again, with new names. | Reflection and transmission coefficients |
 | 26 | **Light at an angle: Snell, Brewster and fibres** <br> [Cheat sheet (PDF)](Video_26_Light_at_an_Angle_Snell_Brewster_and_Fibres_cheat_sheet.pdf) | Wave crests on both sides must line up along the surface. | Snell's laws |
 | 27 | **Waves in a box: guides and cavities** | A guided wave is a plane wave bouncing between walls, and only certain angles fit. | Cutoff frequency |
 
