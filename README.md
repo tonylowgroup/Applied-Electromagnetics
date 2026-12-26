@@ -378,6 +378,26 @@ Set the values yourself, watch what happens, and compare it with the equations. 
 
 **[Open Lab 11: Build an antenna array](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/antenna-array.html)**
 
+[![Lab 12: a white charge that is shaken up and down, with twenty amber field lines whose kinks run outwards as a wave, and a probe that shows the electric field](images/lab_12_shake_a_charge.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/shake-a-charge.html)
+
+**[Open Lab 12: Shake a charge](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/shake-a-charge.html)**
+
+[![Lab 13: a pond seen from above, with drifting dots and arrows. A spring, a drain and two stirrers are marked with circles, and a small paddle wheel turns inside one of them](images/lab_13_source_and_swirl.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/source-and-swirl.html)
+
+**[Open Lab 13: Find the source, find the swirl](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/source-and-swirl.html)**
+
+[![Lab 14: a metal pipe seen from above, with a wave that zigzags between its two walls. Amber patches show where the electric field points at you, and a strip above shows the same wave without the walls](images/lab_14_waves_in_a_pipe.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/waves-in-a-pipe.html)
+
+**[Open Lab 14: Waves in a pipe](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/waves-in-a-pipe.html)**
+
+[![Lab 15: a piece of metal at 10 volts beside a curved piece at 0 volts, with a round piece of glass in between. Amber field lines run from the plus signs to the minus signs, and some of them end on the glass](images/lab_15_draw_a_capacitor.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/draw-a-capacitor.html)
+
+**[Open Lab 15: Draw your own capacitor](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/draw-a-capacitor.html)**
+
+[![Lab 16: on the left, a proton winds up along the magnetic field in a helix, in 3D, with a right hand that shows the push. On the right, a proton spirals outwards in a cyclotron](images/lab_16_charge_in_a_field.png)](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/charge-in-a-field.html)
+
+**[Open Lab 16: A charge in a magnetic field](https://tonylowgroup.github.io/Applied-Electromagnetics/labs/charge-in-a-field.html)**
+
 ## Homework
 
 Pen-and-paper problems on the ideas of each video, with worked solutions in a separate file. Try the problems first.

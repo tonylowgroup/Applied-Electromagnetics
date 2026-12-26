@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 16: A charge in a magnetic field</title>
+<meta name="claude:search" content="Interactive 3D lab on the magnetic force, part of the Applied Electromagnetics lecture course. Students send protons, electrons and alpha particles through a magnetic field, tune a cyclotron, make an electron fly straight on between two fields, and turn a loop of wire into a motor. Radius, lap time and pitch are read from the path and compared with the equations. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Send a charge through a magnetic field, and see a push that only turns. With a cyclotron, a filter for speeds, a wire, and a loop that becomes a motor.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 16: A charge in a magnetic field">
+<meta property="og:description" content="A push that only turns: circles, helices, the cyclotron and the motor.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/charge-in-a-field.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_16_charge_in_a_field.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields turning" id="lab">
+    <header>
+      <h1>Lab 16: A charge in a magnetic field</h1>
+      <p>Send a charge through a magnetic field, and see a push that only turns. Then build a motor with it. With the magnetic force from <a href="../#lecture-17">lecture 17</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="Experiment">
+        <button type="button" data-shape="one" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M31.500 11A12 12 0 1 0 32 16"/><circle class="full" cx="20" cy="3.500" r="2.800"/><path d="M27.500 11.500 31.700 10.700 33.500 14.700"/><path d="M20 15v.01" stroke-width="3"/></svg><span>One charge</span></button>
+        <button type="button" data-shape="two" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="9" r="7"/><circle cx="20" cy="15.500" r="13.500"/><circle class="full" cx="20" cy="2.200" r="2"/></svg><span>Two charges</span></button>
+        <button type="button" data-shape="cyclotron" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M18 2.500v25a12.500 12.500 0 0 1 0-25zM22 2.500v25a12.500 12.500 0 0 0 0-25z"/><path d="M20 15c2-2 4.500-.5 4 2-.7 3-5 4-8 2-3.700-2.600-3-9 2-11 5-1.900 11 1 11.500 6"/></svg><span>Cyclotron</span></button>
+        <button type="button" data-shape="filter" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M7 4h20M7 26h20M34 2v10M34 18v10" stroke-width="2.600"/><path d="M2 15h23M21 11.500 25 15l-4 3.500"/></svg><span>Speed filter</span></button>
+        <button type="button" data-shape="wire" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 24 36 6" stroke-width="3.400"/><path d="M20 15 13 4M12.500 8.500 13 4l4.300 1.700"/></svg><span>A wire</span></button>
+        <button type="button" data-shape="loop" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M11 8h18v14H11z" stroke-width="2.600"/><path d="M20 22v7M20 8V1"/><path d="M34 9c3 4 3 8 0 12M34 21l.5-4M34 21l4-.8"/></svg><span>A loop</span></button>
+      </div>
+
+      <div class="board">
+        <div class="do">
+          <h2 class="sr">What moves, and how</h2>
+          <div class="quick" id="ways" role="group" aria-label="Which one"></div>
+          <div class="knobs" id="main"></div>
+        </div>
+        <figure class="view" id="picture">
+          <div class="space"><canvas id="space" tabindex="0" role="img" aria-label="The experiment in 3D. Drag to turn it, or use the arrow keys. Drag the tip of the violet arrow, an end of the wire or the loop to change them."></canvas>
+            <div class="far" role="group" aria-label="How far you see"><button type="button" id="nearer" aria-label="Closer">+</button><button type="button" id="further" aria-label="Further away">−</button></div></div>
+          <p class="note" id="space-note" aria-live="polite"></p>
+          <div class="under">
+            <details id="look"><summary>Look from another side</summary>
+              <div class="quick look" role="group" aria-label="Look from"><button type="button" data-view="other">above</button> <button type="button" data-view="angle">an angle</button> <button type="button" data-view="side">the side</button> <button type="button" id="turn" aria-pressed="false">Turn it</button></div>
+              <div class="keys">
+                <button type="button" class="k-blue" data-key="field" aria-pressed="true">magnetic field</button>
+                <button type="button" class="k-pale" data-key="force" aria-pressed="true">push</button>
+                <button type="button" class="k-hand" data-key="hand" aria-pressed="true">right hand</button>
+                <span class="k-violet" id="legend-u">velocity and path</span>
+                <span class="k-e" id="legend-e" hidden>electric field</span>
+                <span class="k-orchid" id="legend-m" hidden>magnetic moment</span>
+              </div>
+            </details>
+            <button type="button" class="swap" data-key="plus" aria-pressed="false" hidden>plus charges instead</button>
+          </div>
+        </figure>
+        <figure class="view of-time">
+          <figcaption><h2 id="graph-title">How far from the start</h2><span class="quick" id="of-graph" role="group" aria-label="What the graph shows"><button type="button" data-graph="far" aria-label="Distance from the start">Distance</button><button type="button" data-graph="speed">Speed</button></span><button type="button" id="keep" hidden>Remove the grey run</button></figcaption>
+          <canvas id="graph" role="img" aria-label="A graph that belongs to the experiment. Its numbers are in the readings below."></canvas>
+          <p class="note" id="link"></p>
+          <p class="veil" id="veil" hidden>The answer is hidden. <button type="button" id="unveil">Show me anyway</button></p>
+        </figure>
+        <details class="set" id="more">
+          <summary>More settings</summary>
+          <div class="knobs" id="knobs"></div>
+        </details>
+        <details class="now" id="now">
+          <summary>All readings, right now</summary>
+          <table class="reads" id="reads"></table>
+        </details>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="all-eq"><summary>All equations</summary><ol id="more-eq"></ol></details>
+        <p class="small">★ the one to remember. A tick means that the lab and the equation agree within 0.2%. (17.1) is equation 1 of lecture 17, as on its cheat sheet. <i class="tex" data-tex="T"></i> is the torque, not a time. <i class="tex" data-tex="\omega"></i> is how fast the loop turns, in rad/s.</p>
+      </section>
+      <details class="how" id="how">
+        <summary>How to find the push, and which way it points</summary>
+        <ol>
+          <li>Take the right hand. Point the fingers along the velocity <i class="tex" data-tex="\mathbf{u}"></i>, or along the current.</li>
+          <li>Curl them towards <i class="tex" data-tex="\mathbf{B}"></i>. Your thumb shows the push on a plus charge.</li>
+          <li>For a minus charge, turn the result round.</li>
+          <li>Only the part across the field counts: multiply by <i class="tex" data-tex="\sin\theta"></i>.</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th>what’s in the field</th><th>the push or torque</th><th>what it does</th></tr></thead>
+          <tbody>
+            <tr><th>a charge</th><td><i class="tex" data-tex="q\,\mathbf{u}\times\mathbf{B}"></i></td><td>turns it, never faster</td></tr>
+            <tr><th>a straight wire</th><td><i class="tex" data-tex="I\,L\,B\sin\theta"></i></td><td>pushes it sideways</td></tr>
+            <tr><th>a closed loop</th><td><i class="tex" data-tex="\mathbf{m}\times\mathbf{B}"></i></td><td>turns <i class="tex" data-tex="\mathbf{m}"></i> towards <i class="tex" data-tex="\mathbf{B}"></i></td></tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock" id="clock">
+        <button type="button" class="main" id="go">Play</button>
+        <button type="button" class="step" id="left" aria-label="A moment earlier">‹</button>
+        <label class="scrub"><span class="sr">Time</span><input type="range" id="time" min="0" max="1000" step="1"></label>
+        <button type="button" class="step" id="right" aria-label="A moment later">›</button>
+        <output id="time-out"><b id="clock-out"></b> <small id="slow"></small></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"shape":"one","look":"other","cover":true}' data-guess="Straight on|A curve like a thrown ball’s|A circle" data-right="2" data-why="The proton moves across the field, and then the field does push it.|That’s right between two charged plates, where the push always points the same way. Here, the push turns with the proton.|">
+        <h3>A proton comes back</h3>
+        <p class="q">A proton flies to the right, at 10⁶ m/s. The magnetic field, 0.1 T, points straight towards you. Predict: what’s its path?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A circle, 10.4 cm in radius. The push is always at a right angle to the way the proton goes, so when the proton turns, the push turns, too. <span class="more">It’s back at its start after 0.656 μs, and then it goes round again. Drag the tip of the violet arrow: a faster proton flies on a wider circle, and the grey one shows the path before.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: a proton that comes back, and a puzzle about motors</p>
+      </li>
+      <li data-task='{"shape":"one","way":"electron","look":"other","cover":true,"still":true}' data-guess="Up|Down|Towards you" data-right="0" data-why="|The right hand does give “down”. But for which charge?|That’s the way the field points. The push is always at a right angle to the field.">
+        <h3>Which way first?</h3>
+        <p class="q">Now an electron flies to the right, at the same speed. The field still points towards you. Use your right hand, and predict: which way is the electron pushed first?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Up. The fingers of the right hand point along <i>u</i>, and curl towards <i>B</i>. The thumb points down, but that’s for a plus charge. For an electron, it’s the other way round. <span class="more">The hand in the corner of the picture shows it. Now choose “Proton”: it’s pushed down. Then open “More settings”, and turn the magnetic field round: up again. Two changes of sign cancel, and one doesn’t.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: a proton that comes back, and a puzzle about motors</p>
+      </li>
+      <li data-task='{"shape":"one","a":150,"look":"angle","cover":true,"still":true,"open":"more"}' data-guess="Half as strong|Just as strong|Stronger, because the angle is larger" data-right="0" data-why="|It’s just as fast, but not all of its motion goes across the field.|Beyond 90°, the velocity turns back towards the field line. So what’s left of it across the field?">
+        <h3>At 150° to the field</h3>
+        <p class="q">Straight across the field, the push on the proton is 1.60 × 10⁻¹⁴ N. Now it starts at 150° to the field, just as fast. Predict: how strong is the push?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Half as strong, 0.801 × 10⁻¹⁴ N. Only the part of the motion that goes across the field counts, and sin 150° is one half, just like sin 30°. <span class="more">The thin arrow, “across”, shows this part. The other part runs against the field, and feels nothing. Turn the angle to 180°, and the push is gone.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: only the motion across the field counts</p>
+      </li>
+      <li data-task='{"shape":"one","B":0.2,"look":"other","speed":true,"cover":true,"was":{"B":0.1}}' data-guess="Twice as fast|A little faster|Just as fast" data-right="2" data-why="The push is twice as strong. But ask which way it points, and which way the proton moves.|That’s right between two charged plates, where the push has a part along the way.|">
+        <h3>Twice the field</h3>
+        <p class="q">The grey circle is the proton’s path at 0.1 T. Now the field is 0.2 T, so the push is twice as strong. Predict: how fast is the proton after four laps?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Just as fast, 1.000 × 10⁶ m/s. The push stands at a right angle to the way at every moment, so it does no work. <span class="more">What changes is the circle: it’s half as wide, 5.22 cm. Now add an electric field, in “More settings”: only then does the curve go up and down.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: why the speed never changes</p>
+      </li>
+      <li data-task='{"shape":"two","way":"alpha","w":1,"cover":true}' data-guess="Half as wide|Just as wide|Twice as wide|Four times as wide" data-right="2" data-why="You counted its charge, which is twice as large. But it’s also harder to turn.|The speed is the same. But the push and the mass aren’t.||You counted its mass. But with twice the charge, the push on it is twice as strong, too.">
+        <h3>A heavier one</h3>
+        <p class="q">An alpha particle has twice the charge of a proton, and almost four times its mass. Both start at 10⁶ m/s. Predict: how wide is the alpha’s circle, next to the proton’s?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Twice as wide, 20.7 cm in radius against 10.4 cm. Four times the mass makes it four times wider, and twice the charge makes it half as wide. <span class="more">That’s how one can weigh atoms: send them through a magnetic field at a known speed, and measure the circle.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: how wide is the circle?</p>
+      </li>
+      <li data-task='{"shape":"two","way":"alpha","w":0.5,"cover":true}' data-guess="The proton|The alpha particle|Both together" data-right="0" data-why="|Its circle is just as wide as the proton’s. And how fast is it?|That’s right for two protons, at any two speeds. But the alpha has almost four times the mass, and only twice the charge.">
+        <h3>Who’s back first?</h3>
+        <p class="q">Now the alpha particle flies at half the speed of the proton. So both circles are equally wide, 10.4 cm. Predict: who’s back at the start first?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">The proton, after 0.656 μs. The alpha has just as far to go, at half the speed, so it takes 1.30 μs. <span class="more">Now make the alpha faster, or slower. Its circle changes, but one lap still takes 1.30 μs: the time doesn’t depend on the speed, as long as it’s much slower than light. Only the field, the charge and the mass can change it.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: twice as fast, the same lap time</p>
+      </li>
+      <li data-task='{"shape":"cyclotron","f":1.3,"cover":"no","then":{"f":1.52}}' data-guess="0.66 MHz|1.52 MHz|3.05 MHz" data-right="1" data-why="0.656 is the time for one lap, in microseconds. How many laps fit into one second?||The proton does cross the gap twice in each lap. But it crosses once to the right, and once to the left.">
+        <h3>Tune the cyclotron</h3>
+        <p class="q">A proton starts in the gap. The voltage swings 1.3 million times a second, and that’s wrong: it gets faster, and then slower again. One lap takes 0.656 μs. Predict: how often should the voltage swing?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">1.52 MHz, one full swing in each lap. Whenever the proton comes back to the gap, the voltage has turned round, so every trip pushes it on. <span class="more">Each trip adds 2 keV, and 13 trips take it to the rim, at 2.19 × 10⁶ m/s. This rhythm stays right all the way, because every lap takes the same time. Now double the voltage: the proton needs only half as many trips, but at the rim it’s hardly any faster. The size of the machine sets the speed there, and its magnetic field.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: the cyclotron</p>
+      </li>
+      <li data-task='{"shape":"one","a":60,"look":"angle","cover":true,"open":"more"}' data-guess="A circle, but tilted|A helix, like a corkscrew|A straight line" data-right="1" data-why="The part of its motion across the field does go round in a circle. What about the other part?||That’s only the part along the field. The part across it still feels a push.">
+        <h3>A start at a slant</h3>
+        <p class="q">Now the proton starts at 60° to the field. Predict: what’s its path?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A helix. The part of the motion across the field goes round in a circle, and the part along the field just carries on. <span class="more">The radius is 9.04 cm, and it moves 32.8 cm forward in each turn. One turn still takes 0.656 μs, and the speed is still the same. High above the Earth, electrons wind down along the field lines like this, and where they hit the air, it glows. That’s the aurora.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: starting at a slant: the helix</p>
+      </li>
+      <li data-task='{"shape":"wire","cover":true}' data-guess="The opposite way|The same way|Nowhere, because the pushes cancel" data-right="1" data-why="They do run the other way. But something else is the other way round, too.||All the electrons run the same way, so all their pushes point the same way.">
+        <h3>The electrons run backwards</h3>
+        <p class="q">A wire carries 1 A across the field. If plus charges ran along the current, the field would push them to one side of the wire. But really, electrons run against the current. Predict: which way are they pushed?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">The same way. They run the other way, but they’re also minus charges, and two minus signs cancel. <span class="more">Press “plus charges instead”: the grey arrows stay as they are. Each electron creeps along at 0.0735 mm/s, and feels only 1.18 × 10⁻²⁴ N. But 10 cm of the wire hold 8.49 × 10²¹ of them, and together that makes 0.01 N, the weight of one gram.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: from one electron to the force on a wire</p>
+      </li>
+      <li data-task='{"shape":"wire","way":"bent","cover":true}' data-guess="Stronger, because it’s longer|Just as strong|Weaker, because of the bends" data-right="1" data-why="There are more pieces to push. But do they all push the same way?||The bends do push to other sides. But every bend to the left is made up for by one to the right.">
+        <h3>A bent wire</h3>
+        <p class="q">A straight wire, 10 cm long, feels 0.01 N. This one is bent, and there are 12.7 cm of it. But its ends are still 10 cm apart. Predict: how strong is the push on the whole wire?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Just as strong, 0.01 N. When you add up the steps along the wire, only the line from the first end to the last one is left. <span class="more">The drawing of the pushes shows it: many small arrows, tip to tail, and the white one is their sum. Now press “Closed loop”. Its first end is also its last one, so the sum is zero: an even field can’t carry a closed loop away.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: a closed loop in an even field</p>
+      </li>
+      <li data-task='{"shape":"loop","way":"swing","cover":true}' data-guess="It keeps turning|It swings, and comes to rest along the field|It doesn’t move at all" data-right="1" data-why="That’s what we want from a motor. But what does the torque do when <i>m</i> has gone past <i>B</i>?||The whole loop isn’t pushed anywhere. But one side is pushed up, and the other one down.">
+        <h3>Let the loop go</h3>
+        <p class="q">A loop with 100 turns lies along the field, on an axle, and carries 1 A. Its magnetic moment <i>m</i> stands across the field. Predict: what does it do when you let it go?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It swings past <i>B</i>, comes back, and settles with <i>m</i> along <i>B</i>, like a compass needle. There, the two pushes only try to stretch it. <span class="more">At the start, the torque is 20 mN·m. After a quarter turn it’s zero, and beyond that, it turns the loop back. Choose “By hand”, and follow the curve all the way round.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: a quarter turn later</p>
+      </li>
+      <li data-task='{"shape":"loop","way":"motor","cover":true}' data-guess="It gets smaller|It stays the same|It gets larger" data-right="2" data-why="A turning motor does need no more torque than a slow one. But the wires fly through the field, faster and faster.|The current is the same all the time. But the wires fly through the field, faster and faster.|">
+        <h3>Who pays for the motor?</h3>
+        <p class="q">Whenever <i>m</i> passes <i>B</i>, the commutator turns the current round, so the loop keeps turning, and it drives a load. The battery keeps the current at 1 A. Predict: while the loop gets faster, what happens to the voltage that the battery has to add?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It gets larger, up to about 2 V. The charges in the turning wire also fly across the field, and that push points back along the wire, against the current. <span class="more">Voltage times current is what the battery adds, and it’s just what the turning needs, at every moment: up to 2 W. So the battery pays for all the work, and the magnet for none. Look at the brushes, too: each time <i>m</i> passes <i>B</i>, a gap of the ring slides under them, and the two halves change over.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: who does the work?</p>
+      </li>
+      <li data-task='{"shape":"filter","u":3,"E":0,"cover":"no","then":{"E":15}}' data-guess="15 kV/m, pointing up|15 kV/m, pointing down|No electric field can do that" data-right="1" data-why="That pushes a plus charge up. But the electron is a minus charge.||The magnetic push points straight down at the start. An electric push can point straight up.">
+        <h3>Your turn: a speed filter</h3>
+        <p class="q">An electron flies in at 3 × 10⁶ m/s. The magnetic field, 5 mT, points away from you, and it bends the electron down, onto the plate. Predict: which electric field makes it fly straight through the slit?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">15 kV/m, pointing down. It pushes the electron up, just as hard as the magnetic field pushes it down. <span class="more">Both pushes are 2.40 × 10⁻¹⁵ N. The charge drops out, and only one speed flies straight on: <i>u</i> = <i>E</i>/<i>B</i>. Send electrons at 2.6 and 3.4, and see where they land. Then choose “Unknown speed”, and find it with the electric field.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-17">17</a>: your turn: make an electron fly straight on</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>Two ways to one number.</strong> The lab knows only the push, <i class="tex" data-tex="\mathbf{F}=q(\mathbf{E}+\mathbf{u}\times\mathbf{B})"></i>, and that a push changes the velocity of a mass. With that, it steps each path through time, several hundred steps for each lap. The radius, the time for one lap and the way forward are then measured on the path, as you would do with a ruler and a stopwatch. For the wire, it adds up the pushes on 240 short pieces. For the loop, it adds up the pushes on the four sides, each times its arm. The equations on the white sheet are worked out on their own, and nothing makes the two agree.</p>
+      <p><strong>The battery’s part.</strong> When the loop turns, the charges in its wire also move with the wire. The lab adds up <i class="tex" data-tex="\mathbf{u}\times\mathbf{B}"></i> along the wire, and that’s the voltage which the battery has to add. Times the current, it’s always the power that turns the loop.</p>
+      <p><strong>Slowed down, and to scale.</strong> A lap of the proton takes less than a millionth of a second, so the clock runs slower, and says how much. The arrows and the picture keep their scale, so a circle that’s twice as wide also looks twice as wide. When something doesn’t fit, the scale doubles, and the note below the picture says so. The electron’s circles are so small that the lab looks 2,000 times closer.</p>
+      <p><strong>Much slower than light.</strong> The equations hold for speeds far below the speed of light. The lab stops a run at 4% of it. Up to there, Einstein’s corrections are smaller than 0.3%.</p>
+      <p><strong>The machines.</strong> The cyclotron is 50 cm wide, with a gap of 1 cm. The plates of the speed filter are 4.4 mm long and 4 mm apart, and the slit is 0.2 mm wide. The wire is copper, 1 mm² thick. The loop is wound from thinner wire, 0.2 mm², its sides are as 5 to 4, and a load brakes it, twice as strongly at twice the speed. The dots in the wire are drawn much faster than the electrons really creep.</p>
+      <p><strong>Left out:</strong> weight, which is about a million million times weaker than the push on the proton. Also the push of the two charges on each other, the field that the current itself makes, the resistance of the wires, the edges of the fields, and the light that a charge sends out when it’s turned. Cheat sheet: <a href="../Video_17_The_Force_That_Only_Turns_cheat_sheet.pdf">17, the magnetic force</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/path-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/path-lab.js"></script>
+</body>
+</html>

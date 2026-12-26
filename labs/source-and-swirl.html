@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 13: Find the source, find the swirl</title>
+<meta name="claude:search" content="Interactive lab on gradient, divergence and curl, part of the Applied Electromagnetics lecture course. Students drag a robot with two thermometers over a warm plate, a small box through electric fields and flows, and a loop with a paddle wheel through a river, a whirlpool and the magnetic field of a wire. The lab adds up what goes through the walls and along the rim, next to the equations with slopes, Gauss’s and Stokes’s theorems, a flow of one’s own and a pond with hidden springs and swirls. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drag a tiny box and a paddle wheel through ten fields, and find out where a field begins and where it swirls. With the gradient, divergence and curl, and your own numbers in every equation.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 13: Find the source, find the swirl">
+<meta property="og:description" content="Drag a tiny box and a paddle wheel through a field, and find its sources and its swirls.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/source-and-swirl.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_13_source_and_swirl.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields flows" id="lab">
+    <header>
+      <h1>Lab 13: Find the source, find the swirl</h1>
+      <p>Drag a small tool through a field, and find where it climbs, begins and swirls: gradient (<a href="../#lecture-10">lecture 10</a>), divergence (<a href="../#lecture-11">11</a>) and curl (<a href="../#lecture-12">12</a>).</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="The field">
+        <button type="button" data-field="plate" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="4" y="4" width="32" height="22"/><path d="M12 26c-1-9 6-15 17-15h7"/><path d="M21 26c0-5 4-8 9-8h6"/></svg><span>Warm plate</span></button>
+        <button type="button" data-field="point" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="3.4" class="full"/><path d="M26 15L35 15M31.0 12.4L35 15L31.0 17.6"/><path d="M14 15L5 15M9.0 17.6L5 15L9.0 12.4"/><path d="M20 9L20 1.5M17.4 5.5L20 1.5L22.6 5.5"/><path d="M20 21L20 28.5M22.6 24.5L20 28.5L17.4 24.5"/></svg><span>Point charge</span></button>
+        <button type="button" data-field="ball" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="11" stroke-dasharray="2 3"/><path d="M23 15L29 15M25.0 12.4L29 15L25.0 17.6"/><path d="M17 15L11 15M15.0 17.6L11 15L15.0 12.4"/><path d="M20 12L20 6M17.4 10.0L20 6L22.6 10.0"/><path d="M20 18L20 24M22.6 20.0L20 24L17.4 20.0"/></svg><span>Hidden charge</span></button>
+        <button type="button" data-field="grow" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 8L10 8M6.0 5.4L10 8L6.0 10.6"/><path d="M4 15L10 15M6.0 12.4L10 15L6.0 17.6"/><path d="M4 22L10 22M6.0 19.4L10 22L6.0 24.6"/><path d="M15 8L36 8M32.0 5.4L36 8L32.0 10.6"/><path d="M15 15L36 15M32.0 12.4L36 15L32.0 17.6"/><path d="M15 22L36 22M32.0 19.4L36 22L32.0 24.6"/></svg><span>Growing arrows</span></button>
+        <button type="button" data-field="river" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 3h34M3 27h34"/><path d="M9 8.5L18 8.5M14.0 5.9L18 8.5L14.0 11.1"/><path d="M9 15L34 15M30.0 12.4L34 15L30.0 17.6"/><path d="M9 21.5L18 21.5M14.0 18.9L18 21.5L14.0 24.1"/></svg><span>River</span></button>
+        <button type="button" data-field="whirl" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 15a3 3 0 1 1 3 3c-6 1-10-3-9-8 1-6 8-9 14-6 7 4 7 13 1 18-7 5-17 4-21-3"/></svg><span>Whirlpool</span></button>
+        <button type="button" data-field="bowl" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="12.5"/><path d="M20 15h9M20 15 15.5 22.8M20 15 15.5 7.2"/><circle cx="20" cy="15" r="1.6" class="full"/></svg><span>Turntable</span></button>
+        <button type="button" data-field="wire" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle cx="20" cy="15" r="4.5" class="full"/><circle cx="20" cy="15" r="1"/><circle cx="20" cy="15" r="11.5"/><path d="M5.5 14l3-3 3 3"/></svg><span>Thick wire</span></button>
+        <button type="button" data-field="own" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M6 24L17 13M12.3 14.0L17 13L16.0 17.7"/><path d="M20 25L34 25M30.0 22.4L34 25L30.0 27.6"/><path d="M24 17L24 5M21.4 9.0L24 5L26.6 9.0"/><path d="M31 6v8M27 10h8"/></svg><span>Your own</span></button>
+        <button type="button" data-field="pond" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M5 15c0-6 7-11 16-11s15 5 14 11-7 11-16 11S5 21 5 15z"/><path d="M17 12a3.3 3.3 0 1 1 4.5 3c-1.2.6-1.5 1.2-1.5 2.5M20 21v.3"/></svg><span>Mystery pond</span></button>
+      </div>
+
+      <div class="board">
+        <figure class="view" id="picture">
+          <canvas id="scene" tabindex="0" role="img" aria-label="The field, with the tool in it. Drag the tool, or move it with the arrow keys. Plus and minus change its size, or turn the robot."></canvas>
+          <div id="dock"></div>
+          <div class="quick see">
+            <button type="button" id="find" data-if="plate">Find the steepest way</button>
+            <button type="button" id="climb" data-if="plate">Climb to the top</button>
+            <button type="button" id="drift" data-if="water">Let it drift</button>
+            <button type="button" id="paint-all" data-if="flow">Paint everything</button>
+          </div>
+          <div class="keys">
+            <button type="button" class="k-hue" data-key="arrows" data-if="flow" aria-pressed="true">arrows</button>
+            <button type="button" class="k-dots" data-key="dots" data-if="water" aria-pressed="true">drifting dots</button>
+            <button type="button" data-key="map" data-if="plate" aria-pressed="true">temperature</button>
+            <button type="button" class="k-charge" data-key="charge" data-if="ball" aria-pressed="false">the charge</button>
+            <span class="k-out" data-if="box">out, plus</span><span class="k-in" data-if="box">in, minus</span>
+            <span class="k-out" data-if="loop">with you ↺, plus</span><span class="k-in" data-if="loop">against you, minus</span>
+            <span class="k-unit" id="key-unit" data-if="flow"></span>
+          </div>
+          <p class="note" id="scene-note" aria-live="polite"></p>
+        </figure>
+        <div class="set">
+          <section class="of-tool">
+            <h2 class="sr">Your tool</h2>
+            <div id="tools-home"><div class="quick" id="tools" role="group" aria-label="Your tool" data-if="flow"><button type="button" data-tool="box">A small box</button> <button type="button" data-tool="loop">A loop<span data-if="water">, with a wheel</span></button></div></div>
+            <div class="knobs">
+              <div data-if="flow"><label for="a">Side</label><span class="val"><input id="a" inputmode="text" autocomplete="off"><em>cm</em></span><input type="range" id="a-r" min="1" max="20" step="0.5" aria-label="Side"></div>
+              <div data-if="plate"><label for="way">Faces, from x</label><span class="val"><input id="way" inputmode="text" autocomplete="off"><em>°</em></span><input type="range" id="way-r" min="0" max="360" step="1" aria-label="Faces, from x"></div>
+            </div>
+          </section>
+          <section class="of-own" id="own-home" data-if="own"><div id="own" data-if="own">
+            <h2>Your own flow, in m/s</h2>
+            <div class="six-grid">
+              <small>everywhere</small><small>more per metre along <i class="tex" data-tex="x"></i></small><small>more per metre along <i class="tex" data-tex="y"></i></small>
+              <span class="six"><i class="tex" data-tex="v_x"></i><button type="button" data-more="0,-1" aria-label="v x, everywhere: less">−</button><input data-k="0" inputmode="text" autocomplete="off" aria-label="v x, everywhere"><button type="button" data-more="0,1" aria-label="v x, everywhere: more">+</button></span><span class="six"><i class="tex" data-tex="\partial v_x/\partial x"></i><button type="button" data-more="1,-1" aria-label="v x, more per metre along x: less">−</button><input data-k="1" inputmode="text" autocomplete="off" aria-label="v x, more per metre along x"><button type="button" data-more="1,1" aria-label="v x, more per metre along x: more">+</button></span><span class="six"><i class="tex" data-tex="\partial v_x/\partial y"></i><button type="button" data-more="2,-1" aria-label="v x, more per metre along y: less">−</button><input data-k="2" inputmode="text" autocomplete="off" aria-label="v x, more per metre along y"><button type="button" data-more="2,1" aria-label="v x, more per metre along y: more">+</button></span>
+              <span class="six"><i class="tex" data-tex="v_y"></i><button type="button" data-more="3,-1" aria-label="v y, everywhere: less">−</button><input data-k="3" inputmode="text" autocomplete="off" aria-label="v y, everywhere"><button type="button" data-more="3,1" aria-label="v y, everywhere: more">+</button></span><span class="six"><i class="tex" data-tex="\partial v_y/\partial x"></i><button type="button" data-more="4,-1" aria-label="v y, more per metre along x: less">−</button><input data-k="4" inputmode="text" autocomplete="off" aria-label="v y, more per metre along x"><button type="button" data-more="4,1" aria-label="v y, more per metre along x: more">+</button></span><span class="six"><i class="tex" data-tex="\partial v_y/\partial y"></i><button type="button" data-more="5,-1" aria-label="v y, more per metre along y: less">−</button><input data-k="5" inputmode="text" autocomplete="off" aria-label="v y, more per metre along y"><button type="button" data-more="5,1" aria-label="v y, more per metre along y: more">+</button></span>
+            </div>
+            <p class="is aim" id="goal" aria-live="polite" hidden></p>
+          </div></section>
+          <section class="of-reads">
+            <table class="reads" id="reads"><tbody></tbody></table>
+            <p class="veil" id="veil" hidden><span id="veil-is"></span> <button type="button" id="unveil">Show me anyway</button></p>
+          </section>
+          <section class="of-pond" id="pond-home" data-if="pond"><div id="pond" data-if="pond">
+            <h2>What’s here, under your <span data-if="box">box</span><span data-if="loop">wheel</span>?</h2>
+            <div class="quick" role="group" aria-label="Mark what you found"><button type="button" data-mark="source" data-if="box">+ spring</button> <button type="button" data-mark="drain" data-if="box">− drain</button> <button type="button" data-mark="left" data-if="loop">↺ turns left</button> <button type="button" data-mark="right" data-if="loop">↻ turns right</button> <button type="button" id="check">Check</button></div>
+            <p class="is" id="pond-is" aria-live="polite"></p>
+            <div class="quick"><button type="button" id="harder" aria-pressed="false">Harder</button> <button type="button" id="next-pond">Another pond</button> <button type="button" id="reveal">Show all four</button></div>
+          </div></section>
+          <figure class="view of-graph" id="of-graph">
+            <figcaption><h2><span data-if="plate">1 cm further, in every direction</span><span data-if="box">Per volume, against the side</span><span data-if="loop">Per area, against the side</span></h2></figcaption>
+            <canvas id="graph" role="img" aria-label="What the tool reads, against its size or its direction"></canvas>
+          </figure>
+          <details class="of-place">
+            <summary><span data-if="plate">Type the place</span><span data-if="flow">Place, paint and pieces</span></summary>
+            <div class="knobs two">
+              <div><label for="x">Place</label><span class="val"><i class="tex" data-tex="x"></i><input id="x" inputmode="text" autocomplete="off"><em>cm</em></span><input type="range" id="x-r" min="-20" max="20" step="0.5" aria-label="Place"></div>
+              <div><label for="y">Place</label><span class="val"><i class="tex" data-tex="y"></i><input id="y" inputmode="text" autocomplete="off"><em>cm</em></span><input type="range" id="y-r" min="-20" max="20" step="0.5" aria-label="Place"></div>
+            </div>
+            <div class="quick cut" role="group" aria-label="Paint" data-if="flow"><span>Paint</span> <button type="button" id="brush" aria-pressed="false">as I drag</button> <button type="button" id="wipe">Wipe it off</button></div>
+            <div class="quick cut" role="group" aria-label="Cut into pieces" data-if="flow"><span>Pieces</span> <button type="button" data-n="1">1</button> <button type="button" data-n="2">2 × 2</button> <button type="button" data-n="4">4 × 4</button></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="rest"><summary>All the other equations</summary><ol id="others"></ol>
+        <p class="small">★ the ones to remember. A tick means that the lab and the equation agree within 0.2%. (11.2) is equation 2 of lecture 11, as on its cheat sheet. The dark boxes come from adding up along walls and sides, and the equations from the slopes.</p></details>
+      </section>
+      <details class="how" id="how">
+        <summary>How to find a source or a swirl</summary>
+        <ol>
+          <li>Source? Put a tiny box there, and add up what goes out through its walls. Swirl? Go once around a tiny loop: the field with you counts plus, against you minus.</li>
+          <li>Divide by the volume or the area. Then make the tool smaller, until the number settles.</li>
+          <li>With a formula for the field, take slopes instead. Each part along its own direction makes the divergence. Each part along the other directions makes the curl.</li>
+          <li>Don’t trust the look of the arrows:</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th>the arrows</th><th>source?</th><th>swirl?</th></tr></thead>
+          <tbody>
+            <tr><th>spread in all directions, as 1/R²</th><td>no</td><td>no</td></tr>
+            <tr><th>spread, the same at every depth, as 1/r</th><td>no</td><td>no</td></tr>
+            <tr><th>parallel, but growing ahead</th><td>yes</td><td>no</td></tr>
+            <tr><th>parallel, faster on one side</th><td>no</td><td>yes</td></tr>
+            <tr><th>circle, as 1/r</th><td>no</td><td>no, except in the middle</td></tr>
+            <tr><th>circle, like a plate</th><td>no</td><td>yes</td></tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Shrink it</button>
+        <button type="button" class="step" id="left" aria-label="A little smaller">‹</button>
+        <label class="scrub"><span class="sr" id="walk-name">Side</span><input type="range" id="walk" min="1" max="20" step="0.5"></label>
+        <button type="button" class="step" id="right" aria-label="A little larger">›</button>
+        <output id="walk-out"></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All twelve tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"field":"plate","way":0,"then":"find","keys":"","lift":true}' data-guess="0.40 K|0.50 K|0.70 K" data-right="1" data-why="That’s the best of the two directions you’ve tried. But the robot can also face between them.||You’d get that by going 1 cm along x and then 1 cm along y. That’s a walk of 2 cm, not a straight centimetre." data-group="The robot: the gradient, lecture 10">
+        <h3>The best single step</h3>
+        <p class="q">A robot stands in fog. Facing along x, its front thermometer reads 0.30 K more than the one 1 cm behind. Facing along y, it’s 0.40 K more. Predict: what’s the most it can read, in the best direction?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">0.50 K, at 53° from x. The two slopes add up like the sides of a right triangle: √(0.30² + 0.40²) = 0.50. <span class="more">That’s the gradient: an arrow of 50 K/m that points in the steepest direction. Now press “Climb to the top”. The robot asks for the best direction at every step, until every direction goes down. That’s a top, but not always the highest one: put the robot at the far left, and let it climb from there.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-10">10</a>: The arrow that points uphill</p>
+      </li>
+      <li data-task='{"field":"plate","way":53,"then":"map","keys":"map"}' data-guess="Straight back, at 233°|Straight across, at 143° or 323°|In none: on a slope, every step changes something" data-right="1" data-why="Straight back, it’s the steepest way down: −0.50 K.||Turn a little to the left of the steepest way, and you still climb. Turn far enough, and you go down. In between, there’s a direction where you do neither.">
+        <h3>A step that changes nothing</h3>
+        <p class="q">The steepest way is at 53°, with 0.50 K for each centimetre. Predict: in which direction does a step change nothing? Then turn the robot and check.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Straight across the steepest way, at 143° or 323°. A step only counts by its part along the gradient, and here that part is zero. <span class="more">The fog has lifted, so you can see why: a line of equal temperature runs exactly that way. At 60° from the steepest way, cos 60° = 0.5, so you still get half of it, 0.25 K.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-10">10</a>: How much along?</p>
+      </li>
+      <li data-task='{"field":"point","tool":"box","x":0.12,"y":0,"a":0.04,"then":"paint"}' data-guess="More comes out than goes in|Exactly as much comes out as goes in|More goes in than comes out" data-right="1" data-why="The arrows do spread. But they also get weaker, and the two together cancel exactly.||The wall that faces the charge has the strongest field, that’s true. But the wall behind it, and the four at the sides, all let something out." data-group="The box: divergence, lecture 11">
+        <h3>A box beside a charge</h3>
+        <p class="q">The arrows of a point charge spread out, and get weaker. A box with sides of 4 cm stands beside the charge, and the field goes in on its left. Predict: what about all six walls together?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Exactly as much comes out as goes in. 1.38 V·m goes in on the left. 0.719 comes out on the right, and 0.166 through each of the other four walls: 1.38 again. <span class="more">The lab has now moved the box everywhere. It only reads something where it holds the charge, and that’s always 113 V·m, however large the box is. So arrows that spread aren’t enough for a source.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-11">11</a>: Spreading isn’t enough</p>
+      </li>
+      <li data-task='{"field":"ball","tool":"box","x":0,"y":0,"a":0.02,"slopes":true}' data-guess="Zero, because there’s no field|Less than elsewhere in the charge|As much as anywhere in the charge" data-right="2" data-why="The field is zero only at the very middle. On all six walls of the box, it already points outwards.|The arrows are short there, that’s true. But what counts is how fast they grow from wall to wall, not how long they are.|">
+        <h3>Where the field is zero</h3>
+        <p class="q">A charge of 1 nC is spread evenly through a ball that you can’t see. In its very middle, the field is zero, and there sits a box with sides of 2 cm. Predict: how much comes out of it, per volume?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">As much as anywhere in the charge: 27 000 V/m². The field is zero in the middle, but it grows from there in every direction, so it leaves through all six walls. <span class="more">Drag the box to the side, as far as 8 cm: the same number. The arrows get longer, but their slopes stay the same. And the slopes are all that counts.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-11">11</a>: Only the change counts</p>
+      </li>
+      <li data-task='{"field":"ball","tool":"box","x":-0.15,"y":-0.12,"a":0.02,"then":"paint"}' data-guess="Only close to the middle|Out to where the arrows are longest|As far as there are arrows" data-right="1" data-why="Close to the middle, the arrows are short, but they keep growing outwards for quite a while. Growing arrows need a source.||Far out, the arrows still spread, but they get weaker. That’s like the field of a point charge: as much goes in as comes out.">
+        <h3>How far does the source reach?</h3>
+        <p class="q">You only see the arrows, not the charge. Predict: how far out does it reach? Then the lab moves the box over the whole picture, and paints teal wherever more comes out than goes in.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Out to where the arrows are longest, 10 cm from the middle. Inside, the field grows with the distance, and every box finds a source. Outside, it falls as 1/R², and no box finds anything. <span class="more">At the edge, the paint is a little blurred, because a box of 2 cm covers both sides there. Paint it again with a box of 1 cm, and then with 6 cm.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-11">11</a>: Spreading isn’t enough</p>
+      </li>
+      <li data-task='{"field":"ball","tool":"box","x":0.15,"y":0,"a":0.2,"cover":"next","then":"shrink","keys":"arrows,dots,map,charge"}' data-guess="It goes to zero|It settles at 27 000 V/m²|It grows without end" data-right="0" data-why="|That’s what a tiny box reads inside the charge. But the middle of this box is outside it.|That only happens around a single point that holds all the charge. Here, the charge is spread out.">
+        <h3>Shrink the box</h3>
+        <p class="q">The charge fills a ball with a radius of 10 cm. A box with sides of 20 cm has its middle 15 cm from the ball’s middle, so it holds a slice of the charge. Predict: what does it read per volume as it gets smaller and smaller?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It goes to zero. The box shrinks towards its own middle, and there’s no charge there. From a side of 10 cm on, as much comes out as goes in. <span class="more">So the number at which it settles belongs to the point in its middle, not to the box. That’s the divergence: 27 000 V/m² at every point in the charge, and zero at every point outside. Drag the small box into the charge, and let it shrink there, too.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-11">11</a>: Shrink the box</p>
+      </li>
+      <li data-task='{"field":"grow","tool":"box","x":0.18,"y":0,"a":0.06,"slopes":true}' data-guess="There’s no source: the arrows don’t spread|There’s a source everywhere, equally strong|There’s a source, and it’s stronger on the right" data-right="1" data-why="They don’t spread, but they grow. So more comes out through the right wall than goes in through the left one.||The arrows are longer on the right, but the difference between two walls is the same everywhere: 2 V/m for each centimetre.">
+        <h3>Arrows that don’t spread</h3>
+        <p class="q">All these arrows are parallel. They only get longer to the right, by 2 V/m for each centimetre. Predict: is there a source in this field? Then drag the box.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">There’s a source everywhere, 200 V/m², and it’s equally strong at every place. More comes out on the right than goes in on the left, wherever the box stands. <span class="more">Together with the point charge, that shows it: a field can spread without a source, and have a source without spreading. Only the sum of the three slopes tells.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-11">11</a>: Spreading isn’t enough</p>
+      </li>
+      <li data-task='{"field":"river","tool":"loop","x":0,"y":-0.75,"a":0.4,"slopes":true}' data-guess="It doesn’t turn: the river is straight|Clockwise|Anticlockwise" data-right="1" data-why="The water does run straight. But the paddles on the two sides of the wheel don’t get the same push.||The faster water is on the upper side of the wheel, and it runs to the right." data-group="The wheel: curl, lecture 12">
+        <h3>A wheel in a straight river</h3>
+        <p class="q">The river runs straight to the right. It’s fast in the middle, and slow at the banks. A small paddle wheel is held in place near the lower bank. Predict: what does it do?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It turns clockwise. The water above the wheel is faster than the water below it, and the faster side wins. <span class="more">Drag it to the other bank: there it turns the other way. In the middle, where the water is fastest, it doesn’t turn at all. So it isn’t the speed that counts, but how the speed changes across the river.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-12">12</a>: Straight, and still it turns</p>
+      </li>
+      <li data-task='{"field":"whirl","tool":"loop","x":0.15,"y":0,"a":0.08,"then":"drift"}' data-guess="It turns once for each lap|It keeps pointing the same way|It turns several times for each lap" data-right="1" data-why="That’s how it would be if all the water turned together, like a plate. Here the outer water is slower.||The inner paddles do get faster water. But the way on the inner side is shorter, and the two even out.">
+        <h3>A wheel in a whirlpool</h3>
+        <p class="q">In this whirlpool, twice as far out the water is half as fast. The wheel drifts round with it. Predict: what does its orange paddle do during one lap?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It keeps pointing the same way. The wheel goes round the middle, but it doesn’t turn about its own axle, so there’s no curl here. <span class="more">Now choose “Turntable”, and let the wheel drift there. In that bowl, the wheel turns once for each lap, and the curl is 4 per second everywhere. Both flows circle, but only one of them swirls at every point.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-12">12</a>: Circling isn’t enough</p>
+      </li>
+      <li data-task='{"field":"wire","tool":"loop","x":0,"y":0,"a":0.04,"n":4,"cover":"sum"}' data-guess="0, they cancel|12.6 μT·m, the same as the large one|201 μT·m, 16 times as much" data-right="1" data-why="Between two loops they do cancel. But nothing cancels along the outer rim.||Then every small loop would have to read as much as the large one. But most of them don’t even touch the wire.">
+        <h3>Sixteen small loops</h3>
+        <p class="q">A thick wire carries 10 A towards you. A loop with sides of 4 cm around it reads 12.6 μT·m. Now 16 small loops fill the large one. Predict: what do the sixteen add up to?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">The same: 12.6 μT·m. Where two small loops touch, one goes up along the shared side and the other goes down. So all inner sides cancel, and only the outer rim is left. <span class="more">That’s Stokes’s theorem. And look which loops read anything at all: only the four that hold a piece of the wire, 3.14 μT·m each. The field reaches everywhere, but its swirl sits in the wire.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-12">12</a>: Add up the loops</p>
+      </li>
+      <li data-task='{"field":"own","tool":"loop","x":0,"y":0,"a":0.5,"k":[0,0,0,0,0,0],"goal":[0,4]}' data-guess="∂v<sub>x</sub>/∂x and ∂v<sub>y</sub>/∂y|∂v<sub>y</sub>/∂x and ∂v<sub>x</sub>/∂y|Any two of the four" data-right="1" data-why="These two make the water spread out. They add up to the divergence, and that should stay zero.||Two of the four only make the water spread out. A wheel doesn’t notice them." data-group="Your turn">
+        <h3>Build a swirl</h3>
+        <p class="q">The water is yours now, and still at rest. Build a flow with a curl of +4 per second, but without a source anywhere. Predict: which slopes do you need? Then set them.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">∂v<sub>y</sub>/∂x and ∂v<sub>x</sub>/∂y, for example +2 and −2. The curl compares how each part of the flow changes sideways: 2 − (−2) = 4. The other two make the divergence, so leave them at zero. <span class="more">Then try +4 and 0: the curl is the same, but now all the water runs up or down, and nothing circles. And change the two numbers without a slope: nothing happens to the readings at all.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-12">12</a>: Slopes across, not along</p>
+      </li>
+      <li data-task='{"field":"pond","seed":1,"tool":"box","x":0,"y":0,"a":0.08}' data-guess="Where the water is fastest|Where the box or the wheel doesn’t read zero|In the middle of every circle, and nowhere else" data-right="1" data-why="In fast water, a box still reads zero, as long as as much comes out as goes in. And the water is fastest at the rim of a spring or a stirrer, not in it.||Stirrers do sit there, but springs and drains don’t make circles. And the drift moves the middle of the circles a little.">
+        <h3>What’s under the pond?</h3>
+        <p class="q">Four things are hidden under this pond: springs, where water comes in, drains, where it leaves, and stirrers, which turn it. Predict: how can you tell where they are? Then find all four.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Only where the box or the wheel doesn’t read zero. The box finds springs and drains, and the wheel finds stirrers. <span class="more">All the water around them only passes on what they do. Drag the tool across the pond: it paints where it has been. A larger one covers more ground at once. Where you find something, press what it is, and then press “Check”. For the next pond, try “Harder”: without arrows and dots.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-12">12</a>: Shrink the loop, and lecture <a href="../#lecture-11">11</a>: What’s in the box?</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The lab adds up, and doesn’t take slopes.</strong> The box is a real cube. Its six walls are cut into small patches, and the lab adds up how much of the field goes through each of them. The loop works in the same way, with short pieces of its four sides. Paint keeps, for each place, what the tool read when its middle was nearest to it. The wheel turns as fast as the water along its rim does on average. The robot only knows its two thermometers, which are 1 cm apart, and finds the steepest way by trying all directions. The equations on the white sheet are worked out separately, from slopes and from the known sources.</p>
+      <p><strong>Read the picture with care.</strong> It’s a flat cut through the middle of the tool. The arrow at the upper left shows the scale. Arrows that would be too long, close to a charge or to the middle of the whirlpool, are left out. The dots only drift in water. They come in at the edges as the water does. Only a spring makes new ones, and only a drain takes them. Nothing moves along the arrows of an electric or a magnetic field, and no paddle wheel would turn there. For them, the lab just shows the sum around the loop.</p>
+      <p><strong>Left out:</strong> the third direction of the curl. All swirls here turn about an axis that points at you. The whirlpool is ideal, so all of its curl sits in one point in the middle. A real one has a small core that turns like a plate. All water here flows in the same way at every depth, and the tools are so light that they never disturb it. Cheat sheets: <a href="../Video_10_Vectors_Coordinates_and_the_Gradient_cheat_sheet.pdf">10, the gradient</a>, <a href="../Video_11_Divergence_Is_There_a_Source_Here_cheat_sheet.pdf">11, divergence</a>, <a href="../Video_12_Curl_Does_the_Field_Push_You_Around_a_Loop_cheat_sheet.pdf">12, curl</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/flow-engine.js"></script>
+<script src="../assets/flow-lab.js"></script>
+</body>
+</html>

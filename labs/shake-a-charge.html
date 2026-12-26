@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 12: Shake a charge</title>
+<meta name="claude:search" content="Interactive lab on how electromagnetic waves begin, part of the Applied Electromagnetics lecture course. Students drag one charge up and down, give it a single kick, or shake it, and watch the kinks in its field lines run away with the speed of light. A probe shows the outward field and the kink against time and distance. Then a short wire lets go of its loops: near and far field, the doughnut in 3D, the power through a sphere, and the radiation resistance. Every reading is compared with the equations of lecture 28. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drag a charge, kick it or shake it, and watch the kinks in its field lines run away as a wave. Then see a short wire let go of its loops, and compare the field, the power and the radiation resistance with the equations.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 12: Shake a charge">
+<meta property="og:description" content="Drag one charge up and down, and watch a wave leave it. Then see a short wire let go of its loops.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/shake-a-charge.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_12_shake_a_charge.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields shake" id="lab">
+    <header>
+      <h1>Lab 12: Shake a charge</h1>
+      <p>Where does a wave come from? Move one charge, and watch the news run out along its field lines. Then let a short wire send out a real wave. With the kink, the short wire and the radiation resistance from <a href="../#lecture-28">lecture 28</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="shapes" role="group" aria-label="What the charge does">
+        <button type="button" data-shape="hand" aria-pressed="true"><svg viewBox="0 0 40 30" aria-hidden="true"><circle class="full" cx="20" cy="15" r="4.500"/><path d="M20 8V1M17 4l3-3 3 3M20 22v7M17 26l3 3 3-3M28 15h9M12 15H3"/></svg><span>By hand</span></button>
+        <button type="button" data-shape="steady" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle class="full" cx="14" cy="15" r="4"/><path d="M14 8V2M14 22v6M9 10 5 6M9 20l-4 4M19 10l4-4M19 20l4 4"/><path d="M26 15h11M33 11l4 4-4 4" stroke-width="2.200"/></svg><span>Steady speed</span></button>
+        <button type="button" data-shape="kick" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle class="full" cx="9" cy="10" r="4"/><path d="M14 10h9l5 11h10M9 15v13"/><path d="M27 4c6 7 7 15 3 24" stroke-dasharray="2 3"/></svg><span>One kick</span></button>
+        <button type="button" data-shape="shake" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><circle class="full" cx="6" cy="15" r="4"/><path d="M11 15c3-12 6-12 9 0s6 12 9 0 4-9 8-7"/></svg><span>Shake it</span></button>
+        <button type="button" data-shape="wire" aria-pressed="false"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 9v12" stroke-width="2.800"/><path d="M25 15c0-9 12-9 12 0s-12 9-12 0zM15 15c0-9-12-9-12 0s12 9 12 0zM29 15c0-3 5-3 5 0s-5 3-5 0zM11 15c0-3-5-3-5 0s5 3 5 0z"/></svg><span>A short wire</span></button>
+      </div>
+      <div class="board" id="board">
+        <figure class="view" id="picture">
+          <figcaption><h2 id="pic-title">The charge and its field lines</h2><span class="quick tabs" id="pics" role="group" aria-label="Picture" hidden><button type="button" data-pic="cut" aria-pressed="true">Lines</button> <button type="button" data-pic="donut" aria-pressed="false">Doughnut in 3D</button></span></figcaption>
+          <div class="space"><canvas id="space" tabindex="0" role="img" aria-label="The charge or the wire with its electric field lines, and the probe. Drag the charge or the probe. With the arrow keys, up and down moves the charge in By hand, and the probe elsewhere."></canvas>
+            <div class="far" id="zoom" role="group" aria-label="How far you see"><button type="button" data-zoom="-1" aria-label="Closer">+</button><button type="button" data-zoom="1" aria-label="Further away">−</button></div></div>
+          <div class="keys"><span class="k-field" id="k-lines">field lines, <b>E</b></span> <span class="k-skin" id="k-skin" hidden>power for each direction</span> <button type="button" class="k-news" id="k-news" data-key="news" aria-pressed="true">the news</button> <button type="button" class="k-lens" id="k-lens" data-key="lens" aria-pressed="true" hidden>the magnifier</button> <button type="button" class="k-H" id="k-H" data-key="H" aria-pressed="true"><span><b>H</b>, into and out of the picture</span></button> <button type="button" class="k-turn" id="turn" aria-pressed="false">Turn it</button></div>
+          <p class="note" id="space-note" aria-live="polite"></p>
+        </figure>
+        <div class="set">
+          <section id="of-set">
+            <div class="top"><h2 id="set-title">The charge</h2><button type="button" id="switch" hidden>Stop shaking</button><button type="button" id="lecture" hidden>The lecture’s kick</button></div>
+            <div class="knobs">
+              <div class="k-u"><label for="u">Speed</label><span class="val"><i class="tex" data-tex="u"></i><input id="u" inputmode="decimal" autocomplete="off"><em>% of <i>c</i></em></span><input type="range" id="u-r" min="-50" max="50" step="1" aria-label="Speed, upwards"></div>
+              <div class="k-u0"><label for="u0">Speed before</label><span class="val"><i class="tex" data-tex="u_1"></i><input id="u0" inputmode="decimal" autocomplete="off"><em>% of <i>c</i></em></span><input type="range" id="u0-r" min="-50" max="50" step="1" aria-label="Speed before the kick, upwards"></div>
+              <div class="k-u1"><label for="u1">Speed after</label><span class="val"><i class="tex" data-tex="u_2"></i><input id="u1" inputmode="decimal" autocomplete="off"><em>% of <i>c</i></em></span><input type="range" id="u1-r" min="-50" max="50" step="1" aria-label="Speed after the kick, upwards"></div>
+              <div class="k-T"><label for="T">The kick lasts</label><span class="val"><i class="tex" data-tex="\tau"></i><input id="T" inputmode="decimal" autocomplete="off"><em>ns</em></span><input type="range" id="T-r" min="0.2" max="5" step="0.1" aria-label="The kick lasts"></div>
+              <div class="k-f"><label for="f">Frequency</label><span class="val"><i class="tex" data-tex="f"></i><input id="f" inputmode="decimal" autocomplete="off"><em>MHz</em></span><input type="range" id="f-r" min="30" max="300" step="1" aria-label="Frequency"></div>
+              <div class="k-d"><label for="d">Swing</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="d-r" min="1" max="50" step="0.5" aria-label="Swing, from the middle"></div>
+              <div class="k-l"><label for="l">Length</label><span class="val"><i class="tex" data-tex="\ell"></i><input id="l" inputmode="decimal" autocomplete="off"><em>cm</em></span><input type="range" id="l-r" min="1" max="20" step="0.5" aria-label="Length of the wire"></div>
+              <div class="k-I"><label for="I">Peak current</label><span class="val"><i class="tex" data-tex="I_0"></i><input id="I" inputmode="decimal" autocomplete="off"><em>A</em></span><input type="range" id="I-r" min="0.1" max="5" step="0.1" aria-label="Peak current"></div>
+            </div>
+            <p class="note" id="set-note"></p>
+            <p class="wish" id="goal" aria-live="polite" hidden></p>
+          </section>
+          <section class="of-probe">
+            <h2>The probe</h2>
+            <div class="knobs">
+              <div class="k-R"><label for="R">Distance</label><span class="val"><i class="tex" data-tex="R"></i><input id="R" inputmode="decimal" autocomplete="off"><em>m</em></span><input type="range" id="R-r" min="0" max="1000" step="1" aria-label="Distance of the probe"></div>
+              <div class="k-th"><label for="th">From the line up</label><span class="val"><i class="tex" data-tex="\theta"></i><input id="th" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="th-r" min="0" max="180" step="1" aria-label="Angle of the probe"></div>
+            </div>
+            <table class="reads"><tbody id="reads"></tbody></table>
+            <p class="veil" id="veil" hidden>First your prediction, in the task. <button type="button" id="unveil">Show me anyway</button></p>
+          </section>
+        </div>
+      </div>
+
+      <div class="side">
+      <figure class="view of-height">
+          <figcaption><h2>At the probe</h2><span class="quick tabs" id="graphs" role="group" aria-label="Graph"><button type="button" data-graph="time" aria-pressed="true">With time</button> <button type="button" id="graph-far" data-graph="far" aria-pressed="false">With distance</button> <button type="button" id="graph-power" data-graph="power" aria-pressed="false">Power</button> <button type="button" id="graph-reach" data-graph="reach" aria-pressed="false">Power with distance</button></span></figcaption>
+          <canvas id="graph" role="img" aria-label="What the probe measures: the electric field against time or distance, or the power through a sphere around the wire"></canvas>
+        </figure>
+      <section class="paper-sheet" id="paper" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="more-eq"><summary id="more-name">More equations</summary><ol id="more-equations"></ol></details>
+        <details class="fine"><summary>What the numbers and ticks mean</summary>
+        <p class="small">★ the one to remember. A tick means that the lab and the equation agree within 0.2%. (28.2) is equation 2 of lecture 28, as on its cheat sheet. The charge is <i class="tex" data-tex="q=1\,\text{nC}"></i>, so <i class="tex" data-tex="q/(4\pi\varepsilon_0)=8.99\;\text{V}\,\text{m}"></i>. The place, the speed and the acceleration are always the ones from when the news left. A plus for “sideways” means that E points away from the top: straight to the side, that’s down.</p></details>
+      </section>
+      <details class="how" id="how">
+        <summary>How to tell whether a wave leaves</summary>
+        <ol>
+          <li><b>Does the speed change?</b> Only then do the lines get a kink. A harder kick makes a stronger one.</li>
+          <li><b>When does it arrive?</b> The news needs <i class="tex" data-tex="R/c"></i>, and that’s 1 ns for every 30 cm. Until then, you see what was.</li>
+          <li><b>Do you see the charge move across?</b> Only the part of the motion across your line of sight counts: <i class="tex" data-tex="\sin\theta"></i>.</li>
+          <li><b>Are you far enough away?</b> The kink falls as <i class="tex" data-tex="1/R"></i>, and all the rest falls faster. Far away, only the kink is left.</li>
+        </ol>
+        <table class="fits">
+          <thead><tr><th>the charge</th><th>its lines</th><th>what leaves</th></tr></thead>
+          <tbody>
+            <tr><th>rests</th><td>straight</td><td>nothing</td></tr>
+            <tr><th>has a steady speed</th><td>straight, and move along</td><td>nothing</td></tr>
+            <tr><th>is kicked once, or stopped</th><td>one kink</td><td>one short pulse</td></tr>
+            <tr><th>is shaken</th><td>kink after kink</td><td>a wave</td></tr>
+          </tbody>
+        </table>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Play</button>
+        <button type="button" class="step" id="left" aria-label="A moment earlier">‹</button>
+        <label class="scrub" id="scrub"><span class="sr">Time</span><input type="range" id="time" min="0" max="1000" step="1"></label>
+        <button type="button" class="step" id="right" aria-label="A moment later">›</button>
+        <output id="time-out"><b id="clock-out"></b> <small id="slow"></small></output>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"kind":"steady","cover":"all"}' data-guess="Bent backwards, like hair in the wind|Straight, and they move along with it|Wavy, because it moves" data-right="1" data-why="Wind pushes on hair. Nothing pushes on the lines, and the news on them says how fast the charge moves.||Waves come from a change of speed. This charge never changes its speed." data-group="One charge">
+        <h3>A charge that flies past</h3>
+        <p class="q">This charge flies at a steady 45% of the speed of light. Predict: what do its field lines look like?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Straight, and they move along with the charge. The news says where the charge was and how fast it moved, so the line points to where it is now. <span class="more">That works as long as the speed stays the same. So no kink ever forms, nothing leaves, and there’s no wave. A probe that flies along sees only a charge at rest, and that doesn’t send out a wave either. The lines crowd to the sides here because the charge is so fast. Set the speed to 5%, and that’s gone.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: three charges: which one sends out a wave?</p>
+      </li>
+      <li data-task='{"kind":"kick","cover":"hold"}' data-guess="At once|10 ns after the kick begins|When the kick is over, after 1 ns" data-right="1" data-why="Then the news would run faster than light. The line out there doesn’t know yet that its charge has moved.||That’s how long the kick lasts. But then the news has come only 30 cm far.">
+        <h3>One kick</h3>
+        <p class="q">A charge rests. Then it gets one kick upwards that lasts 1 ns, and flies on at 10% of the speed of light. The probe stands 3 m to the side. Predict: when does the probe notice?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">After 10 ns. The news runs with the speed of light, and that’s 30 cm in each nanosecond, so it needs 10 ns for 3 m. <span class="more">Until then, the lines out there still point to where the charge was, although it left long ago. You always see what was. When the kink comes, its E points down, against the kick. Now drag the probe to a place where it notices after 15 ns. All these places lie on a circle, 4.5 m around the start.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: kick a charge, once</p>
+      </li>
+      <li data-task='{"kind":"kick","at":"kink","cover":"graph","then":{"R":6,"keep":"at 3 m"},"eq":"kink|larger"}' data-guess="0.25 V/m, a quarter|0.5 V/m, half|1 V/m, the same" data-right="1" data-why="That’s how the outward part falls, as 1/R². The kink falls more slowly.||A kink gets longer on its way, and its field gets weaker.">
+        <h3>Twice as far</h3>
+        <p class="q">3 m to the side, the kink’s E is 1 V/m, and so is the outward part. Predict: how strong is the kink’s E twice as far away, at 6 m?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">0.5 V/m, half as much. The outward part falls as 1/R². But in the kink, the line runs twice as far sideways at 6 m, and that makes up for one R. <span class="more">Look into the magnifier. Outwards, the kink is always 30 cm long, because the kick lasted 1 ns. Sideways, it’s 30 cm at 3 m, and 60 cm at 6 m. So at 6 m, the kink’s E is twice as strong as the outward part, which has fallen to 0.25 V/m. Open “With distance” and you see both lines cross at 3 m. Then press “The lecture’s kick”. It’s 10 times slower, so the two parts are equal 10 times as far away, at 30 m.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: twice as far: how strong is it there?</p>
+      </li>
+      <li data-task='{"kind":"kick","th":0,"cover":"hold"}' data-guess="The strongest kink, because the charge comes towards it|Just as strong as from the side|No kink at all" data-right="2" data-why="The charge comes closer, and so the outward part gets stronger. But a line that points along the motion isn’t bent by it.|The kink goes with sin θ. Look at the lines: some are bent a lot, and some not at all.|">
+        <h3>Look at it from above</h3>
+        <p class="q">The probe now stands 3 m above the charge, right on the line of its motion. The charge gets the same kick, upwards. Predict: what kink does the probe see?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">None. The charge moves along this line, so the line only slides along itself and stays straight. <span class="more">To see a kink, you have to see the charge move across your line of sight. That’s the sin θ in the equation: full strength to the side, and nothing above or below. The outward part does change here, because the charge comes closer. Drag the probe around the charge and compare.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: the kink with letters</p>
+      </li>
+      <li data-task='{"kind":"kick","u0":10,"u1":0,"cover":"hold"}' data-guess="No, it only gets slower|Yes, just as strong as from a start|Yes, but much weaker" data-right="1" data-why="Every change of speed bends the lines, and slowing down is one, too.||The same change of speed in the same time makes the same kink. Only its direction is turned round.">
+        <h3>Hit the brakes</h3>
+        <p class="q">A charge flies up steadily, at 10% of the speed of light. Then it’s stopped within 1 ns. Predict: does a kink leave it?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Yes, and straight to the side, it’s just as strong as from a start: 1 V/m at 3 m. Only its direction is turned round, because this kick points down, and the kink’s E always points against the kick. <span class="more">So it’s not the speed that makes a wave, it’s the change of speed. That’s how an X-ray tube works: fast electrons hit a piece of metal, and stop at once. Now make the kick last 2 ns instead of 1. The kink gets twice as thick, and half as strong.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: the kink with letters</p>
+      </li>
+      <li data-task='{"kind":"shake","d":6,"cover":"graph","then":{"f":200,"keep":"at 100 MHz"}}' data-guess="Just as strong|Twice as strong|4 times as strong" data-right="2" data-why="The swing is the same, but the charge has only half the time for it. It needs much harder kicks.|The speed is twice as large. But the wave goes with the acceleration, and the charge has to reach that speed in half the time as well.|">
+        <h3>Twice as fast</h3>
+        <p class="q">A charge is shaken 100 million times a second, 6 cm up and 6 cm down. At the crests, the probe sees 0.79 V/m. Now it’s shaken twice as often, with the same swing. Predict: how strong are the crests?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">4 times as strong: 3.2 V/m. Twice the speed in half the time is 4 times the acceleration, and the kinks go with the acceleration. <span class="more">The power goes with E², so it’s 16 times as large. That’s why the sky is blue. Sunlight shakes the charges in the air, and blue light shakes them faster than red light does, so they send out much more blue.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: a bonus: why the sky is blue</p>
+      </li>
+      <li data-task='{"kind":"shake","d":6,"cover":"no","goal":{"L":2,"E":3,"R":3}}' data-guess="How far it swings|How often it swings|How far away the probe is" data-right="1" data-why="The swing makes the kinks stronger or weaker. But the next crest leaves when the next swing begins.||The probe only watches. The crests are just as far apart everywhere.">
+        <h3>Make your own wave</h3>
+        <p class="q">Make a wave with crests 2 m apart, and with 3 V/m at the probe, 3 m to the side. Predict first: what decides how far apart the crests are? Then set both sliders.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">How often it swings. While one crest runs on by 2 m, the next one has to leave, and light needs 6.7 ns for 2 m. That’s 150 MHz. <span class="more">Then set the swing to 10 cm. Its top speed is now 31% of c. Nothing moves with the wave all the way to the probe: the charge never gets further than 10 cm.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: the kink with letters</p>
+      </li>
+      <li data-task='{"kind":"wire","cover":"all"}' data-guess="They shrink back into the wire|They close into loops, and fly away|They break, and end in space" data-right="1" data-why="The ones close to the wire really do. But the news of the change comes too late for those further out.||A line can only end on a charge, and out there, there’s none." data-group="A short wire">
+        <h3>The wire lets go</h3>
+        <p class="q">In a short wire, the current runs up and down, so plus and minus keep changing ends. The lines run from plus to minus. Predict: what happens to them when plus and minus meet?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">They close into loops, and fly away. The lines have lost their charges, so the only way left is to close on themselves. <span class="more">Half a cycle later, the next loops follow, with their arrows turned round. So two loops, one after the other, are one wavelength: 3 m. Between them, H runs in rings around the wire, into the picture on one side and out of it on the other.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: the wire lets go</p>
+      </li>
+      <li data-task='{"kind":"wire","cover":"next","then":{"off":1}}' data-guess="They fall back to the wire|They fade away at once|They fly on" data-right="2" data-why="They don’t hang on the wire any more. Nothing pulls them back.|Then the news would have to be everywhere at once.|">
+        <h3>Switch it off</h3>
+        <p class="q">Loops fly away from the wire. Now somebody switches the current off. Predict: what happens to the loops that are already out there?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">They fly on. They’ve let go of the wire, so it doesn’t matter to them any more what the wire does. <span class="more">That’s how the light of a star can reach you although the star has gone. A changing E makes H, and a changing H makes E: the loops carry themselves. Watch the probe: it feels the wave until the last loop has passed.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: now we switch the current off</p>
+      </li>
+      <li data-task='{"kind":"wire","R":0.2,"zoom":-3,"graph":"power","cover":"graph"}' data-guess="It only goes out|Most of it comes back|All of it comes back" data-right="1" data-why="That’s right far away. Here, the lines hang on the ends of the wire, and they shrink back with every change.||Then no loop would ever get away.">
+        <h3>Out, and back again</h3>
+        <p class="q">Put a sphere around the wire, only 20 cm from it, and watch the power that goes through it. Predict: which way does it go?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Most of it comes back, twice in each cycle: up to 2.3 W go out, and then up to 2.0 W come back. Only the average, 0.16 W, leaves for good. <span class="more">That’s the near field, where E falls as 1/R² and 1/R³. A bank card works with it. Now set the probe to 3 m: hardly anything comes back, and the average is still 0.16 W. Near and far are equal at 48 cm, which is λ/2π.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: near field and far field</p>
+      </li>
+      <li data-task='{"kind":"wire","pic":"donut","R":1000,"cover":"all","then":{"th":30}}' data-guess="Half as much|A quarter|Nothing" data-right="1" data-why="E is half as strong, because sin 30° is a half. But the power goes with E².||Nothing leaves only right along the wire, at 0°.">
+        <h3>The doughnut</h3>
+        <p class="q">1 km straight to the side of this wire, 19 nW arrive on each m². Predict: how much arrives 1 km away in a direction 30° from the wire?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">A quarter: 4.7 nW/m². From there, the wire looks half as long, so E is half as strong, and the power goes with E². <span class="more">The skin shows it for all directions, like a doughnut around the wire. It isn’t out in space, it’s a map of directions. Try 45°, and you get half of the power. And hold the wire of your receiver along E, or it hears nothing.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: the power, and the doughnut</p>
+      </li>
+      <li data-task='{"kind":"wire","R":1000,"graph":"reach","cover":"graph","then":{"R":2000,"keep":"at 1 km"},"eq":"every sphere"}' data-guess="A quarter: 0.04 W|Half: 0.08 W|Just as much: 0.16 W" data-right="2" data-why="That’s right for each m². But the sphere now has 4 times as many m².|Each m² gets a quarter, and the sphere has 4 times the area.|">
+        <h3>A larger sphere</h3>
+        <p class="q">0.16 W go through a sphere with a radius of 1 km around the wire. Predict: how much goes through a sphere of 2 km?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Just as much: 0.16 W. Each m² gets only a quarter, but the sphere has 4 times as many of them. <span class="more">So nothing gets lost on the way, and on average, nothing comes back. This only works because the wave falls as 1/R. If it fell as 1/R², less would go through each larger sphere, and that part would never have left. For every point on the graph, the lab adds up the power over the whole sphere, ring by ring, with E and H in every direction.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: all the power, added up</p>
+      </li>
+      <li data-task='{"kind":"wire","graph":"power","cover":"graph","then":{"f":200,"keep":"at 100 MHz"},"eq":"who pays"}' data-guess="Just as much: 0.16 W|Twice as much: 0.32 W|4 times as much: 0.63 W" data-right="2" data-why="The current is the same, but it now turns round twice as fast. So it gives the charges harder kicks.|E is twice as strong. But the power goes with E².|">
+        <h3>Who pays?</h3>
+        <p class="q">A current of 1 A runs in this wire, 6 cm long, at 100 MHz. It sends out 0.16 W. Now the current stays 1 A, but it changes twice as fast. Predict: how much does the wire send out?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">4 times as much: 0.63 W. Measured in wavelengths, the wire is now twice as long. So E is twice as strong, and the power goes with E². <span class="more">In task 6, twice as fast gave 16 times the power. There, the swing stayed the same. With the same current, the charges swing only half as far, because they have half the time. That’s half the E, and a quarter of the power. The source has to pay for all this. It feels the wire as if it were a resistor, with 1.3 Ω now instead of 0.32 Ω. That’s the radiation resistance, and it doesn’t get warm: the power flies away. Your turn: 10 cm, 0.5 A and 30 MHz. You should get 0.079 Ω and 9.9 mW.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-28">28</a>: who pays? The radiation resistance</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The lines are drawn from old news.</strong> At every moment, the charge sends out the news of where it is and how fast it moves. Each bit of news flies straight on, with the speed of light. A field line joins the bits that left in the same direction, as the charge itself sees it. For a charge that moves on one straight line, that’s exact, at any speed.</p>
+      <p><strong>The probe goes another way.</strong> It takes the potentials <i>V</i> and <i>A</i>, as they were when the news left, and gets <b>E</b> and <b>H</b> from their slopes. Lecture 28 calls them retarded potentials (28.1). The equations beside it use the acceleration, the distance and the angle. Nothing in the lab makes the two agree. For the wire, <i>V</i> comes from the charge on its two ends, and <i>A</i> from the current in all its pieces. The power is added up over the sphere in 60 rings, with <b>E</b> and <b>H</b> in every one.</p>
+      <p><strong>Outward and sideways.</strong> The lab splits <b>E</b> into two parts. The outward one points away from the place where the charge would be now if its speed had stayed as it was when the news left. The sideways one runs straight across the way on which the news came, and it’s there only while a kink passes.</p>
+      <p><strong>Faster than in the lecture.</strong> The lecture’s kick goes to 1% of the speed of light. That kink is far too fine to see at this scale, so the lab starts with 10%. The button “The lecture’s kick” sets the lecture’s own numbers: at 30 m, the kink runs 30 cm outwards and 30 cm sideways, and both parts of <b>E</b> are 10 mV/m. The lab goes up to 50%. The equation of the kink wants a charge that’s much slower than light, so where it’s off by more than 0.2%, there’s no tick, and “At any speed” takes over. Time is slowed down, and the lab says how much.</p>
+      <p><strong>By hand,</strong> the charge follows your pointer as if on a rubber band, and never faster than half the speed of light. <strong>The wire</strong> is drawn too long, because 6 cm would be a dot at this scale, and its lines are those of a very short wire. All of them are drawn equally bright, so look at the probe to see how strong the field is.</p>
+      <p><strong>Left out:</strong> the force that the wave puts back on the charge, the thickness of the wire, the wires that feed it, and the ground. The current is the same all along the wire, which is only true for a wire much shorter than the wavelength, about λ/50. Up to about 3% of a wavelength, the lab puts its ticks. Beyond that, it says so. All equations are on <a href="../Video_28_How_a_Wire_Lets_Go_of_a_Wave_cheat_sheet.pdf">the cheat sheet of lecture 28</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/shake-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/shake-lab.js"></script>
+</body>
+</html>
