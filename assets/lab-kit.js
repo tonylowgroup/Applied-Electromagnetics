@@ -318,19 +318,23 @@ const LabKit = (() => {
     const tasks = [...$('tries').children], html = (id, x) => { $(id).innerHTML = x; };
     let task = 0, ready = -1;                                             // the task that the lab is set up for
     const answer = open => {
-      $('task-a').hidden = !open; $('task-check').setAttribute('aria-expanded', open); put($('task-check'), open ? 'Hide the answer' : 'Check your answer'); $('task-guess').classList.toggle('checked', open);
+      $('task-a').hidden = !open; $('task-check').setAttribute('aria-expanded', open); put($('task-check'), open ? 'Hide the answer' : 'Check your answer'); $('task-guess').classList.toggle('checked', open); $('task').classList.toggle('open', open);
+      const li = tasks[task], mine = [...$('task-guess').children].findIndex(b => b.getAttribute('aria-pressed') === 'true'), why = mine < 0 || mine === +li.dataset.right ? '' : (li.dataset.why || '').split('|')[mine]; $('task-a').querySelector('.why')?.remove();
+      if (open && why) $('task-a').insertAdjacentHTML('afterbegin', `<p class="why">You said “${$('task-guess').children[mine].innerHTML}”. ${why}</p>`);      // why that was tempting
     };
     const fold = shut => { $('task').classList.toggle('shut', shut); $('task-fold').setAttribute('aria-expanded', !shut); put($('task-fold'), shut ? 'Show' : 'Hide'); };
     const showTask = j => {
       task = j; const li = tasks[j], { guess, right } = li.dataset;
       html('task-name', `<small>Task ${j + 1} of ${tasks.length}</small> ${li.querySelector('h3').innerHTML}`); html('task-q', li.querySelector('.q').innerHTML);
       html('task-a', `<p>${li.querySelector('.a').innerHTML}</p><p class="from">${li.querySelector('.from').innerHTML}</p>`);
+      const rest = $('task-a').querySelector('.more'), show = document.createElement('button');
+      if (rest) { show.type = 'button'; show.className = 'read-on'; show.textContent = 'Read on'; rest.hidden = true; rest.before(show); show.addEventListener('click', () => { rest.hidden = false; show.remove(); }); }     // the picture stays in view until more is asked for
       html('task-guess', guess ? guess.split('|').map((x, k) => `<button type="button" aria-pressed="false"${k === +right ? ' data-right' : ''}>${x}</button>`).join('') : '');
       $('task-prev').disabled = !j; $('task-next').disabled = j === tasks.length - 1; answer(false);
     };
     const begin = byGuess => { ready = task; setUp(tasks[task].dataset, byGuess); };
     $('task-set').addEventListener('click', () => begin(false));
-    $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); if (ready !== task) begin(true); });
+    $('task-guess').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('task-guess').children) x.setAttribute('aria-pressed', x === b); if (ready !== task) begin(true); if (!$('task-a').hidden) answer(true); });
     $('task-check').addEventListener('click', () => answer($('task-a').hidden));
     $('task-prev').addEventListener('click', () => showTask(task - 1));
     $('task-next').addEventListener('click', () => showTask(task + 1));

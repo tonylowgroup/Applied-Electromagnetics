@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 10: Light meets a surface</title>
+<meta name="claude:search" content="Interactive lab on reflection and refraction, part of the Applied Electromagnetics lecture course. Students choose two materials (air, water, glass, diamond, metal), a layer between them, an angle and a polarization, and see the moving waves, Snell’s law, the reflection coefficient, Brewster’s angle, total internal reflection, evanescent fields and antireflection coatings. Every reading is compared with its equation. Dark bench beside a white sheet of equations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Send light onto a surface. Change the angle, the materials and the polarization, find Brewster’s angle and total reflection, and coat the glass so that the echo vanishes.">
+<meta name="theme-color" content="#191a1d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab 10: Light meets a surface">
+<meta property="og:description" content="Change the angle and the material, and see how much of the light comes back.">
+<meta property="og:url" content="https://tonylowgroup.github.io/Applied-Electromagnetics/labs/light-at-a-surface.html">
+<meta property="og:image" content="https://tonylowgroup.github.io/Applied-Electromagnetics/images/lab_10_light_at_a_surface.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23191a1d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/labs.css">
+</head>
+<body>
+<nav class="band wide">
+  <a class="brand" href="../">Applied Electromagnetics</a>
+  <span><a href="../#cheat-sheets">Cheat sheets</a><a href="../#lectures">Lectures</a><a href="./" aria-current="true">Labs</a></span>
+</nav>
+
+<main>
+  <div class="lab match fields light" id="lab">
+    <header>
+      <h1>Lab 10: Light meets a surface</h1>
+      <p>Send light onto a surface, change the angle and the materials, and see how much comes back. Head-on, from <a href="../#lecture-25">lecture 25</a>, and at an angle, from <a href="../#lecture-26">lecture 26</a>.</p>
+    </header>
+
+    <div class="bench" id="bench">
+      <div class="matter">
+        <div class="stack">
+          <section>
+            <h2>The light comes from</h2>
+            <div class="quick" role="group" aria-label="The first material"><button type="button" data-for="n1" data-n="1" aria-pressed="false">Air</button> <button type="button" data-for="n1" data-n="1.33" aria-pressed="false">Water</button> <button type="button" data-for="n1" data-n="1.5" aria-pressed="false">Glass</button> <button type="button" data-for="n1" data-n="2.42" aria-pressed="false">Diamond</button> </div>
+            <div class="knobs">
+              <div><label for="n1">Index</label><span class="val"><i class="tex" data-tex="n_1"></i><input id="n1" inputmode="decimal" autocomplete="off"><em></em></span><input type="range" id="n1-r" min="1" max="3" step="0.01" aria-label="Index"></div>
+            </div>
+          </section>
+          <section>
+            <div class="row"><h2>It runs into</h2><button type="button" class="link" id="other-way">swap the two</button></div>
+            <div class="quick" role="group" aria-label="The last material"><button type="button" data-for="n2" data-n="1" aria-pressed="false">Air</button> <button type="button" data-for="n2" data-n="1.33" aria-pressed="false">Water</button> <button type="button" data-for="n2" data-n="1.5" aria-pressed="false">Glass</button> <button type="button" data-for="n2" data-n="2.42" aria-pressed="false">Diamond</button> <button type="button" data-for="n2" data-n="metal" aria-pressed="false">Metal</button> </div>
+            <div class="knobs">
+              <div><label for="n2">Index</label><span class="val"><i class="tex" data-tex="n_2"></i><input id="n2" inputmode="text" autocomplete="off"><em></em></span><input type="range" id="n2-r" min="1" max="3" step="0.01" aria-label="Index"></div>
+            </div>
+          </section>
+        </div>
+        <details id="between">
+          <summary>Add a thin layer in between, or change the wavelength</summary>
+          <div class="stack">
+            <section>
+              <h2>The layer</h2>
+              <div class="quick" role="group" aria-label="A layer between the two"><button type="button" data-layer="none">None</button> <button type="button" data-layer="quarter">¼ wave</button> <button type="button" data-layer="mgf">MgF₂</button> <button type="button" data-layer="gap">Air gap</button></div>
+              <div class="knobs two">
+                <div><label for="nl">Index</label><span class="val"><i class="tex" data-tex="n_2"></i><input id="nl" inputmode="decimal" autocomplete="off"><em></em></span><input type="range" id="nl-r" min="1" max="3" step="0.01" aria-label="Index"></div>
+                <div><label for="d">Thickness</label><span class="val"><i class="tex" data-tex="d"></i><input id="d" inputmode="decimal" autocomplete="off"><em>nm</em></span><input type="range" id="d-r" min="0" max="600" step="1" aria-label="Thickness"></div>
+              </div>
+            </section>
+            <section>
+              <h2>The light</h2>
+              <div class="knobs">
+                <div><label for="w">Wavelength in empty space</label><span class="val"><i class="tex" data-tex="\lambda_0"></i><input id="w" inputmode="decimal" autocomplete="off"><em>nm</em></span><input type="range" id="w-r" min="380" max="780" step="1" aria-label="Wavelength in empty space"></div>
+              </div>
+            </section>
+          </div>
+        </details>
+      </div>
+
+      <div class="board">
+        <figure class="view" id="picture">
+          <div class="space"><canvas id="scene" tabindex="0" role="img" aria-label="The surface, seen from the side, with the incoming wave, its echo and the wave that goes on. Drag the incoming ray to tilt it, or use the arrow keys."></canvas></div>
+          <div class="quick see"><span role="group" aria-label="The picture"><button type="button" data-look="flat"><span class="full">From the side</span><span class="brief">Side</span></button> <button type="button" data-look="3d"><span class="full">In 3D</span><span class="brief">3D</span></button></span> <button type="button" data-wave="flash" aria-pressed="false"><span class="full">Short flash</span><span class="brief">Flash</span></button> <button type="button" id="own" aria-pressed="false">Turn the crests</button> <span class="zoom" role="group" aria-label="How far you see"><button type="button" id="further" aria-label="Further away">−</button><button type="button" id="nearer" aria-label="Closer">+</button></span></div>
+          <div class="keys">
+            <button type="button" class="k-fwd" data-key="rays" aria-pressed="true">rays</button>
+            <button type="button" class="k-field" data-key="fields" aria-pressed="true">E and H</button>
+            <button type="button" class="k-dots" data-key="meet" aria-pressed="false">where crests meet</button>
+            <button type="button" data-key="wide" aria-pressed="false">wide wave</button>
+          </div>
+          <p class="note" id="scene-note" aria-live="polite"></p>
+        </figure>
+        <div class="set">
+          <section class="of-light">
+            <h2 class="sr">The light</h2>
+            <div class="quick swing" role="group" aria-label="Polarization: how E swings"><button type="button" data-pol="across"><b>⊥</b> in and out</button> <button type="button" data-pol="plane"><b>∥</b> within</button> <button type="button" data-pol="both">both</button></div>
+            <p class="is" id="pol-is"></p>
+            <div class="knobs">
+              <div><label for="t">Angle<span class="more"> from the normal</span></label><span class="val"><i class="tex" data-tex="\theta_i"></i><input id="t" inputmode="decimal" autocomplete="off"><em>°</em></span><input type="range" id="t-r" min="0" max="89" step="0.1" aria-label="Angle from the normal"></div>
+            </div>
+            <p class="veil" id="veil" hidden><span id="veil-is"></span> <button type="button" id="unveil">Show me anyway</button></p>
+          </section>
+          <section class="bars" id="bars">
+            <h2>Two impedances along the surface</h2>
+            <div class="bar across at-1" id="z-across-1"><span class="tex"></span><i><b></b></i><output></output></div><div class="bar across at-2" id="z-across-2"><span class="tex"></span><i><b></b></i><output></output></div><div class="bar plane at-1" id="z-plane-1"><span class="tex"></span><i><b></b></i><output></output></div><div class="bar plane at-2" id="z-plane-2"><span class="tex"></span><i><b></b></i><output></output></div>
+            <p class="is" id="bars-say"></p>
+          </section>
+          <figure class="view of-walk">
+            <figcaption><h2>What comes back</h2><span class="keys"><button type="button" class="k-plain" data-key="close" aria-pressed="false">look closer</button></span></figcaption>
+            <canvas id="graph" role="img" aria-label="The share of the power that comes back, against the angle, the wavelength or the thickness of the layer"></canvas>
+            <div class="quick against" role="group" aria-label="The graph runs along the"><button type="button" data-x="t">angle</button> <button type="button" data-x="w">wavelength</button> <button type="button" data-x="nl">index</button> <button type="button" data-x="d">thickness</button></div>
+          </figure>
+          <section class="of-numbers" id="reads">
+            <table class="reads">
+              <tbody>
+                <tr class="e"><th>comes back</th><td id="q-R"></td></tr>
+                <tr><th>goes on, at <i class="tex" data-tex="\theta_t"></i></th><td><span id="q-T"></span> <span id="q-t"></span></td></tr>
+                <tr><th><i class="tex" data-tex="E"></i> <small>along the surface</small></th><td id="q-E"></td></tr>
+                <tr><th><i class="tex" data-tex="H"></i> <small>along the surface</small></th><td id="q-H"></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+
+      <div class="twin">
+        <section>
+          <h2>The same echo on a cable</h2>
+          <p id="cable-is" aria-live="polite"></p>
+          <table class="fits">
+            <thead><tr><th>on the cable</th><th>at the surface</th></tr></thead>
+            <tbody>
+              <tr><th>voltage <i class="tex" data-tex="V"></i>, current <i class="tex" data-tex="I"></i></th><td><i class="tex" data-tex="E"></i> and <i class="tex" data-tex="H"></i>, along the surface</td></tr>
+              <tr><th>line <i class="tex" data-tex="Z_0"></i>, load <i class="tex" data-tex="Z_L"></i></th><td>impedances <span class="tex" id="fit-z"></span></td></tr>
+              <tr><th>short circuit</th><td>metal</td></tr>
+              <tr><th>matching section</th><td>a layer, a quarter wavelength thick</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <details id="special">
+          <summary>Two special angles</summary>
+          <table class="fits">
+            <thead><tr><th></th><th>critical angle</th><th>Brewster’s angle</th></tr></thead>
+            <tbody>
+              <tr><th>What’s missing?</th><td>the light that goes on</td><td>the echo</td></tr>
+              <tr><th>For which light?</th><td>⊥ and ∥</td><td>only ∥</td></tr>
+              <tr><th>Which way?</th><td>only into a smaller n</td><td>both ways</td></tr>
+              <tr><th>Glass and air</th><td>41.8° in the glass</td><td>56.3° in the air, 33.7° in the glass</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+
+      <div class="side">
+      <section class="paper-sheet" aria-labelledby="eq-title">
+        <h2 id="eq-title">The equations, with your numbers</h2>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <ol id="equations"></ol>
+        <details id="rest"><summary>All the other equations</summary><ol id="others"></ol></details>
+        <p class="small">★ the ones to remember. A tick means that the lab and the equation agree within 0.2%. (26.1) is equation 1 of lecture 26, as on its cheat sheet. The incoming wave always has a peak of 100 V/m. In empty space, <span class="tex" data-tex="\eta_0=377\;\Omega"></span></p>
+      </section>
+      <details class="how" id="how">
+        <summary>How to find what a surface does</summary>
+        <ol>
+          <li>Draw the normal, and count every angle from it.</li>
+          <li>Snell: at which angle does the light go on? If its sine comes out above 1, no wave goes on, and all of the light comes back.</li>
+          <li>Find the impedance along the surface on both sides. It’s <i class="tex" data-tex="\eta/\cos\theta"></i> if E swings in and out of the screen (⊥, perpendicular), and <i class="tex" data-tex="\eta\cos\theta"></i> if E swings within it (∥, parallel). Head-on, both are <i class="tex" data-tex="\eta"></i>.</li>
+          <li>Load minus line, over load plus line. That’s <i class="tex" data-tex="\Gamma"></i>, the echo of E. Its square is the share of the power.</li>
+        </ol>
+      </details>
+      </div>
+    </div>
+
+    <div class="foot">
+      <section class="task" id="task" aria-labelledby="task-name">
+        <h2 id="task-name"></h2>
+        <div class="task-q"><p id="task-q"></p><div class="guess" id="task-guess" role="group" aria-label="Your prediction"></div></div>
+        <div class="task-go">
+          <button type="button" id="task-set">Set it up</button>
+          <button type="button" id="task-check" aria-expanded="false" aria-controls="task-a">Check your answer</button>
+          <button type="button" id="task-prev" aria-label="Previous task">‹</button>
+          <button type="button" id="task-next" aria-label="Next task">›</button>
+          <button type="button" id="task-fold" aria-expanded="true">Hide</button>
+        </div>
+        <div class="task-a" id="task-a" aria-live="polite" hidden></div>
+      </section>
+      <div class="clock">
+        <button type="button" class="main" id="go">Sweep</button>
+        <button type="button" class="step" id="left" aria-label="A little less">‹</button>
+        <label class="scrub"><span class="sr" id="walk-name">Angle</span><input type="range" id="walk" min="0" max="89" step="0.1"></label>
+        <button type="button" class="step" id="right" aria-label="A little more">›</button>
+        <output id="walk-out"></output>
+        <button type="button" id="play" aria-pressed="false">Hold<span class="long"> the waves</span></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="tries band" aria-labelledby="tries-title">
+    <div><h2 id="tries-title">All thirteen tasks</h2>
+    <p>The same tasks as at the foot of the lab. Make your prediction first, and then see whether the lab agrees with you.</p></div>
+    <ol id="tries">
+      <li data-task='{"n2":1.5,"t":0}' data-guess="About 4%|About 20%|About 33%" data-right="0" data-why="|That’s the echo of the field: 20 V/m for every 100 V/m. The power goes with the square of that.|That’s the difference of the two impedances over the larger one. It has to go over their sum, and then the power needs the square.">
+        <h3>Your face in the window</h3>
+        <p class="q">Light runs straight into a piece of glass. Predict: which share of its power comes back?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">4%. The impedance of glass is only 251 Ω, and that of air is 377 Ω. So the echo of E is (251 − 377)/(251 + 377) = −0.2 of the wave that came in. <span class="more">The power goes with the square: 0.04. A window pane has two surfaces, so about 8% comes back. At night, that’s your own face in the window.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-25">25</a>: your own face in the window</p>
+      </li>
+      <li data-task='{"n2":1.5,"t":0}' data-guess="40 Ω|60 Ω|90 Ω" data-right="0" data-why="|That’s a matched load, and it sends nothing back. This glass sends back 4%.|Then 4% would come back too, but upright. The impedance of glass is smaller than that of air, so the load has to be smaller than the line.">
+        <h3>The same echo on a cable</h3>
+        <p class="q">Here’s the glass again. Now take a cable of 60 Ω, with a load at its end. Predict: which load sends back the same echo as the glass?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">40 Ω. The impedance falls from 377 Ω to 251 Ω at the glass, and from 60 Ω to 40 Ω on the cable. The ratio is the same, so Γ is −0.2 for both. <span class="more">E takes the place of the voltage, and H the place of the current. Everything you know about cables works here. Below the picture, a link opens this cable in Lab 1. Look at Γ and S there.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-25">25</a>: the cable from lecture 5</p>
+      </li>
+      <li data-task='{"n1":1.5,"n2":1,"t":0}' data-guess="80 V/m|100 V/m|120 V/m" data-right="2" data-why="That’s right on the way into the glass, where the echo is upside down. On the way out, load minus line is above zero.|Then there would be no echo. But the two impedances are still different.|">
+        <h3>Out of the glass</h3>
+        <p class="q">Now the light is inside the glass, with 100 V/m, and runs out into the air. Predict: how strong is E just outside?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">120 V/m. This time the echo is upright, 20 V/m, and the two add up. <span class="more">Still, no power is made, because in air the same E carries less power: 19.9 W/m² comes in, and 19.1 W/m² goes out. So 4% comes back, just as on the way in.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-25">25</a>: from glass into air</p>
+      </li>
+      <li data-task='{"n2":"metal","t":0}' data-guess="It’s zero too|It’s as large as in the incoming wave|It’s twice as large" data-right="2" data-why="If both were zero, nothing would be left at the surface. But all of the light is on its way back.|There’s an echo of the same size, and it changes H as well.|">
+        <h3>Why metal is a mirror</h3>
+        <p class="q">Light runs straight into a good metal. At the surface of the metal, E has to be zero. Predict: what about H there?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Twice as large: 531 mA/m instead of 265 mA/m. The echo of E is upside down, so it cancels E at the surface. But the echo runs the other way, and that turns its H round again. So the two H add up. <span class="more">See the curves beside the picture: E in amber is zero at the metal, and H in teal is at its largest. A quarter of a wavelength in front of the metal, at 150 nm, it’s the other way round. For the light, the metal is a short circuit.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-25">25</a>: why metal is a mirror</p>
+      </li>
+      <li data-task='{"n2":1.5,"t":0,"w":550,"nl":1.5,"d":112,"B":1000,"x":"nl","keys":"rays,close","cover":"layer"}' data-to="between" data-guess="Between air and glass|The same as glass|Larger than glass" data-right="0" data-why="|That’s what it has now. Then the light doesn’t notice the layer, and the old echo is still there.|Then the first surface sends back even more. At n = 2 it’s nearly 10%, and with another thickness up to 21%.">
+        <h3>Make the echo vanish</h3>
+        <p class="q">The glass has a thin layer on it, 112 nm thick. For now the layer has the n of glass too, so 4% comes back, as before. Predict: which n must it have, so that nothing comes back? Then try it, with the slider at the foot.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Between the two: n = 1.22, the square root of 1.5. Then the layer is a quarter of a wavelength thick, and the echo from its back cancels the echo from its front. <span class="more">In this layer, the wavelength is 550 nm ÷ 1.22 = 449 nm. The echo from the back has half a wavelength more to go, so it comes half a period late. The light isn’t lost: now all of it goes into the glass. Then make the layer twice as thick: 4% again.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-25">25</a>: a layer that stops the echo</p>
+      </li>
+      <li data-task='{"n2":1.5,"t":45,"keys":"rays,meet","cover":"turn"}' data-guess="It goes straight on|Closer to the normal|Further from the normal" data-right="1" data-why="Then the crests in the glass would meet the surface at the wrong places, because they’re closer together than in the air.||In the glass, the crests are closer together. To meet the crests of the air along the surface, they have to lie flatter, and that turns the beam the other way.">
+        <h3>Which way does it bend?</h3>
+        <p class="q">A beam comes down onto glass, at 45° from the dashed line, the normal. Predict: which way does it go on? Then test it: turn the crests in the glass, by dragging them or with the slider at the foot, until every one meets a white dot.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Closer to the normal, at 28.1°. Only at this tilt do the crests on the two sides meet one by one. <span class="more">Along the surface, the crests in the air are 849 nm apart. In the glass, the wavelength is only 400 nm. So the crests have to lie flatter there, and the beam bends towards the normal. That’s Snell’s law.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: the crests must meet along the surface</p>
+      </li>
+      <li data-task='{"n1":1.5,"n2":1,"t":60}' data-guess="Still about 4%|About half|All of it" data-right="2" data-why="That’s right straight on. But now the beam is tilted, and the crests in the air can’t keep up with those in the glass.|Near 41° it’s about half. But at 60°, no wave in the air fits any more.|">
+        <h3>The beam that can’t get out</h3>
+        <p class="q">A beam is inside the glass, 60° from the normal, and there’s air behind the surface. Straight on, 4% came back. Predict: how much comes back now?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">All of it. Along the surface, the crests are 462 nm apart. In air, they’re at least 600 nm apart, so no wave can carry the light away. <span class="more">Try it: press “Turn the crests”. Whatever the tilt, they never fit. Then tilt the beam back. Below 41.8°, the critical angle, light begins to get out, nearly flat along the surface.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: bare glass that sends all the light back</p>
+      </li>
+      <li data-task='{"n1":1.5,"n2":1,"t":50,"B":2000,"cover":"behind"}' data-guess="0 V/m|Less than 100 V/m|More than 100 V/m" data-right="2" data-why="No power gets out. But E along the surface has to be the same on both sides, and in the glass it isn’t zero.|The echo is as strong as the wave that came in. At the surface, the two add up to more than one of them alone.|">
+        <h3>Is it dark behind the surface?</h3>
+        <p class="q">All of the light comes back, and no wave gets out. The light that comes in has 100 V/m. Predict: how strong is E in the air, right behind the surface?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">172 V/m, more than in the wave that came in. E along the surface has to be the same on both sides, and in the glass, the wave and its echo add up to this. <span class="more">But this field only hugs the surface: after 169 nm, it’s down to about a third. It runs along the surface, and carries no power away from it.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: the field that hugs the surface</p>
+      </li>
+      <li data-task='{"n1":1.5,"nl":1,"d":100,"n2":1.5,"t":60,"pol":"both","B":2000,"x":"d"}' data-guess="None of it|Some of it|All of it" data-right="1" data-why="The field that hugs the surface doesn’t end suddenly. It fades, and after 100 nm there’s still plenty left.||The field has become weaker on its way across the gap.|">
+        <h3>A gap of 100 nm</h3>
+        <p class="q">A second piece of glass comes close to the first, until only 100 nm of air are left between them. They don’t touch. Predict: does light get into the second glass?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Some of it: 42%. The field that hugs the surface reaches across, and in the second glass the crests fit again. So a wave takes off from there, at 60°. <span class="more">Now make the gap wider, with the slider at the foot. At 600 nm, only one part in ten thousand gets across.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: light crosses a gap of 100 nm</p>
+      </li>
+      <li data-task='{"n2":1.5,"t":45,"pol":"plane","keys":"rays,fields,close","cover":"next"}' data-guess="It turns, and grows|It levels off|It falls to nothing" data-right="2" data-why="It does, but later. At 45° the two impedances, 267 Ω and 222 Ω, are still moving towards each other.|The two impedances, 267 Ω and 222 Ω at 45°, keep moving towards each other until they meet.|">
+        <h3>What does the ∥ echo do next?</h3>
+        <p class="q">Here, E swings within the screen. That’s parallel polarization, ∥. From 0° to 45°, its echo has fallen from 4% to 0.85%. Predict: what does it do next? Then tilt the beam further.</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">It falls to nothing, at 56.3°. This is Brewster’s angle. Watch the two bars: here η cos θ is 209 Ω on both sides of the surface. That’s a matched load, so there’s no echo. <span class="more">After that, the echo grows, and nearly flat almost all of the light comes back. Then try ⊥: its two impedances only move apart, so it has no such angle.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: the angle without an echo</p>
+      </li>
+      <li data-task='{"n2":1.5,"t":56.3099,"pol":"across","keys":"rays"}' data-guess="Less than 90°|Exactly 90°|More than 90°" data-right="1" data-why="Count from the normal: the echo leaves at 56.3°, and the other beam goes on at 33.7° on the other side. What’s left of the 180° between the two ends of the normal?||Count from the normal: the echo leaves at 56.3°, and the other beam goes on at 33.7° on the other side. What’s left of the 180° between the two ends of the normal?">
+        <h3>The angle between the beams</h3>
+        <p class="q">The beam comes in at Brewster’s angle, but with ⊥, so there is an echo. Predict: how large is the angle between the echo and the light that goes on in the glass?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Exactly 90°. The light goes on at 33.7°, and 56.3° + 33.7° = 90°. Now press ∥, and the echo is gone. <span class="more">The echo is made by electrons in the glass, shaken by the light. With ∥, they would shake exactly along the direction of the echo, and a shaken charge sends nothing out along that line.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: the angle without an echo</p>
+      </li>
+      <li data-task='{"n2":1.5,"t":56.3099,"pol":"both","keys":"rays"}' data-guess="As much ⊥ as ∥|Only ⊥|Only ∥" data-right="1" data-why="That’s right for the light that comes in. But the surface doesn’t send the two back alike.||At this angle, ∥ is the one without an echo.">
+        <h3>What’s in the glare?</h3>
+        <p class="q">Daylight is an even mix of ⊥ and ∥. It falls onto a glass table at 56.3°. Predict: what’s in the glare, the light that comes back?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Only ⊥. 14.8% of it comes back, and nothing of ∥. <span class="more">Of the daylight as a whole, that’s 7.4%. The table is level, so E of the glare is level too. Polarized sunglasses only let E through if it swings up and down. So the glare is gone, and you can see through the table.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: how polarized sunglasses stop glare</p>
+      </li>
+      <li data-task='{"n1":1.48,"n2":1.46,"t":70,"pol":"both","keys":"rays"}' data-guess="Light that hits the wall straight on|Light that runs nearly along the wall|All of it" data-right="1" data-why="Straight on, nearly all of it goes through. The two kinds of glass are so alike that there’s hardly any echo.||Look at 70°, where the beam is now: almost all of it gets out.">
+        <h3>A pipe for light</h3>
+        <p class="q">In a fibre, light runs in a core with n = 1.48. Around it is a cladding with n = 1.46. The surface here is the wall between the two. Predict: which light stays in the core?</p>
+        <button type="button">Open this task</button>
+        <details><summary>Check your answer</summary><p class="a">Light that runs nearly along the wall. All of it comes back only from 80.6° on. Tilt the beam beyond that, and see. <span class="more">So its path may lean off the wall by 9.4° at most. Followed back to the end of the fibre and out into the air, that gives a cone of 14.0° to each side. This is the acceptance angle: light from within this cone stays in the fibre.</span></p></details>
+        <p class="from">Lecture <a href="../#lecture-26">26</a>: core and cladding</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="method band" aria-labelledby="how-title">
+    <h2 id="how-title">What the lab does, and what it leaves out</h2>
+    <div>
+      <p><strong>The lab matches fields.</strong> It doesn’t know the finished formulas. At every surface, it only asks that E and H along the surface are the same on both sides, and solves these equations for all waves at once. Then it adds up the waves, and reads its numbers from the sum: the power from E and H, the angle from the way in which the power flows, and the distances from the crests. It finds the critical angle and Brewster’s angle by trying angles. The equations on the white sheet are worked out separately.</p>
+      <p><strong>Read the picture with care.</strong> The waves are drawn as beams with straight edges, so that you can tell them apart. A real beam as narrow as this would spread. All numbers, and the curve beside the picture, are for a wide wave, where the wave and its echo overlap everywhere: press “wide wave” to see it. The waves are to scale, but slowed down about 10¹⁵ times. ⊥ light is shown by its E, and ∥ light by its H: the field that points straight at you. The markers for E and H on the rays stand a whole number of wavelengths from the surface wherever there’s room, so all of them swing in step with the fields at the surface. Small ones are drawn a little larger than they are.</p>
+      <p><strong>Left out:</strong> loss, magnetic materials, and rough surfaces. In real glass, n changes a little with the colour. Here it doesn’t. The metal is perfect: it lets no field in. Apart from the short flash, everything is shown in the steady state, long after the light was switched on.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>Part of <a href="../">Applied Electromagnetics</a>, a lecture course in 30 videos by Professor Nano. SI units throughout.</p>
+  <p><a href="./">All labs</a><a href="https://professornano.me">professornano.me</a></p>
+</footer>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/lab-kit.js"></script>
+<script src="../assets/surface-engine.js"></script>
+<script src="../assets/space-view.js"></script>
+<script src="../assets/surface-lab.js"></script>
+</body>
+</html>
